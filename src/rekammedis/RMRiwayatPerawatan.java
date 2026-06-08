@@ -7400,14 +7400,14 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 htmlContent.append(                             
                                     "<tr class='isi'>").append(
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").append(
-                                        "<td valign='middle' bgcolor='#AA0000' color='ffffff' align='center'>Immediate/Segera</td>").append(
+                                        "<td valign='middle' bgcolor='#C62E2E' color='ffffff' align='center'>Immediate/Segera</td>").append(
                                     "</tr>"
                                 );
                                 do{
                                     htmlContent.append(                             
                                         "<tr class='isi'>").append(
                                             "<td valign='middle'>").append(rs3.getString("nama_pemeriksaan")).append("</td>").append(
-                                            "<td valign='middle' bgcolor='#AA0000' color='ffffff'>").append(
+                                            "<td valign='middle' bgcolor='#C62E2E' color='ffffff'>").append(
                                                 "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
                                     );
                                     try {
@@ -7419,7 +7419,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         while(rs4.next()){
                                             htmlContent.append(                             
                                                 "<tr class='isi'>").append(
-                                                    "<td border='0' valign='middle' bgcolor='#AA0000' color='ffffff' width='100%'>").append(rs4.getString("pengkajian_skala1")).append("</td>").append(
+                                                    "<td border='0' valign='middle' bgcolor='#C62E2E' color='ffffff' width='100%'>").append(rs4.getString("pengkajian_skala1")).append("</td>").append(
                                                 "</tr>"
                                             );
                                         }
@@ -7456,14 +7456,14 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 htmlContent.append(                             
                                     "<tr class='isi'>").append(
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").append(
-                                        "<td valign='middle' bgcolor='#FF0000' color='ffffff' align='center'>Emergensi</td>").append(
+                                        "<td valign='middle' bgcolor='#FCCD2A' color='ffffff' align='center'>Emergensi</td>").append(
                                     "</tr>"
                                 );
                                 do{
                                     htmlContent.append(                             
                                         "<tr class='isi'>").append(
                                             "<td valign='middle'>").append(rs3.getString("nama_pemeriksaan")).append("</td>").append(
-                                            "<td valign='middle' bgcolor='#FF0000' color='ffffff'>").append(
+                                            "<td valign='middle' bgcolor='#FCCD2A' color='ffffff'>").append(
                                                 "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
                                     );
                                     try {
@@ -7475,7 +7475,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         while(rs4.next()){
                                             htmlContent.append(                             
                                                 "<tr class='isi'>").append(
-                                                    "<td border='0' valign='middle' bgcolor='#FF0000' color='ffffff' width='100%'>").append(rs4.getString("pengkajian_skala2")).append("</td>").append(
+                                                    "<td border='0' valign='middle' bgcolor='#FCCD2A' color='ffffff' width='100%'>").append(rs4.getString("pengkajian_skala2")).append("</td>").append(
                                                 "</tr>"
                                             );
                                         }
@@ -7492,7 +7492,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                         "</tr>"
                                     );
                                 }while(rs3.next());
-                                keputusan="#FF0000";
+                                keputusan="#FCCD2A";
                             }
                         } catch (Exception e) {
                             System.out.println("Data Triase IGD Skala 2 : "+e);
@@ -7502,10 +7502,122 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                             }
                         }
 
+                        try {
+                            rs3 = koneksi.prepareStatement(
+                                    "select master_triase_pemeriksaan.kode_pemeriksaan,master_triase_pemeriksaan.nama_pemeriksaan "
+                                    + "from master_triase_pemeriksaan inner join master_triase_skala3 on master_triase_pemeriksaan.kode_pemeriksaan=master_triase_skala3.kode_pemeriksaan "
+                                    + "inner join data_triase_igddetail_skala3 on master_triase_skala3.kode_skala3=data_triase_igddetail_skala3.kode_skala3 where data_triase_igddetail_skala3.no_rawat='" + norawat + "' "
+                                    + "group by master_triase_pemeriksaan.kode_pemeriksaan order by master_triase_pemeriksaan.kode_pemeriksaan").executeQuery();
+                            if (rs3.next()) {
+                                htmlContent.append(
+                                        "<tr class='isi'>").append(
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").append(
+                                        "<td valign='middle' bgcolor='#118B50' color='ffffff' align='center'>Urgensi</td>").append(
+                                        "</tr>"
+                                );
+                                do{
+                                    htmlContent.append(
+                                            "<tr class='isi'>").append(
+                                            "<td valign='middle'>" + rs3.getString("nama_pemeriksaan") + "</td>").append(
+                                            "<td valign='middle' bgcolor='#118B50' color='ffffff'>").append(
+                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
+                                    );
+                                    try {
+                                        rs4 = koneksi.prepareStatement(
+                                                "select master_triase_skala3.pengkajian_skala3 from master_triase_skala3 inner join data_triase_igddetail_skala3 "
+                                                + "on master_triase_skala3.kode_skala3=data_triase_igddetail_skala3.kode_skala3 where "
+                                                + "master_triase_skala3.kode_pemeriksaan='" + rs3.getString("kode_pemeriksaan") + "' and data_triase_igddetail_skala3.no_rawat='" + norawat + "' "
+                                                + "order by data_triase_igddetail_skala3.kode_skala3").executeQuery();
+                                        while (rs4.next()) {
+                                            htmlContent.append(
+                                                    "<tr class='isi'>").append(
+                                                    "<td border='0' valign='middle' bgcolor='#118B50' color='ffffff' width='100%'>" + rs4.getString("pengkajian_skala3") + "</td>").append(
+                                                    "</tr>"
+                                            );
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif Master Triase Skala 3 : " + e);
+                                    } finally {
+                                        if (rs4 != null) {
+                                            rs4.close();
+                                        }
+                                    }
+                                    htmlContent.append(
+                                                    "</table>").append(
+                                                "</td>").append(
+                                            "</tr>"
+                                    );
+                                }while(rs3.next());
+                                keputusan = "#118B50";
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Data Triase IGD Skala 3 : " + e);
+                        } finally {
+                            if (rs3 != null) {
+                                rs3.close();
+                            }
+                        }
+                        
+                        try {
+                            rs3 = koneksi.prepareStatement(
+                                    "select master_triase_pemeriksaan.kode_pemeriksaan,master_triase_pemeriksaan.nama_pemeriksaan "
+                                    + "from master_triase_pemeriksaan inner join master_triase_skala4 on master_triase_pemeriksaan.kode_pemeriksaan=master_triase_skala4.kode_pemeriksaan "
+                                    + "inner join data_triase_igddetail_skala4 on master_triase_skala4.kode_skala4=data_triase_igddetail_skala4.kode_skala4 where data_triase_igddetail_skala4.no_rawat='" + norawat + "' "
+                                    + "group by master_triase_pemeriksaan.kode_pemeriksaan order by master_triase_pemeriksaan.kode_pemeriksaan").executeQuery();
+                            if (rs3.next()) {
+                                htmlContent.append(
+                                        "<tr class='isi'>").append(
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").append(
+                                        "<td valign='middle' bgcolor='#131010' color='ffffff' align='center'>Semi Urgensi/Urgensi Rendah</td>").append(
+                                        "</tr>"
+                                );
+                                do {
+                                    htmlContent.append(
+                                            "<tr class='isi'>").append(
+                                            "<td valign='middle'>" + rs3.getString("nama_pemeriksaan") + "</td>").append(
+                                            "<td valign='middle' bgcolor='#131010' color='ffffff'>").append(
+                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
+                                    );
+                                    try {
+                                        rs4 = koneksi.prepareStatement(
+                                                "select master_triase_skala4.pengkajian_skala4 from master_triase_skala4 inner join data_triase_igddetail_skala4 "
+                                                + "on master_triase_skala4.kode_skala4=data_triase_igddetail_skala4.kode_skala4 where "
+                                                + "master_triase_skala4.kode_pemeriksaan='" + rs3.getString("kode_pemeriksaan") + "' and data_triase_igddetail_skala4.no_rawat='" + norawat + "' "
+                                                + "order by data_triase_igddetail_skala4.kode_skala4").executeQuery();
+                                        while (rs4.next()) {
+                                            htmlContent.append(
+                                                    "<tr class='isi'>").append(
+                                                    "<td border='0' valign='middle' bgcolor='#131010' color='ffffff' width='100%'>" + rs4.getString("pengkajian_skala4") + "</td>").append(
+                                                    "</tr>"
+                                            );
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif Master Triase Skala 4 : " + e);
+                                    } finally {
+                                        if (rs4 != null) {
+                                            rs4.close();
+                                        }
+                                    }
+                                    htmlContent.append(
+                                                    "</table>").append(
+                                                "</td>").append(
+                                            "</tr>"
+                                    );
+                                }while(rs3.next());
+                                keputusan = "#131010";
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Data Triase IGD Skala 4 : " + e);
+                        } finally {
+                            if (rs3 != null) {
+                                rs3.close();
+                            }
+                        }
+
                         htmlContent.append(
                                 "<tr class='isi'>").append(
                                     "<td valign='middle'>Plan/Keputusan</td>").append(
-                                    "<td valign='middle' bgcolor='").append(keputusan).append("' color='ffffff'>Zona Merah ").append(rs2.getString("plan")).append("</td>").append(
+                                    "<td valign='middle' bgcolor='").append(keputusan).append("' color='ffffff'>").append(rs2.getString("plan")).append("</td>").append(
                                 "</tr>").append(                       
                                 "<tr class='isi'>").append(
                                     "<td valign='middle'>&nbsp;</td>").append(
@@ -17824,19 +17936,19 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         );
                         w=1;
                         do{
-                            if(rs2.getString("lokasi_file").toLowerCase().contains(".jpg")||rs2.getString("lokasi_file").toLowerCase().contains(".jpeg")){
-                                htmlContent.append(
-                                     "<tr>").append(
-                                        "<td valign='top' align='center'>").append(w).append("</td>").append(
-                                        "<td valign='top' align='center'>").append(rs2.getString("nama")).append("<br><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'><img alt='Berkas Digital' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("' width='450' height='450'/></a></td>").append(
-                                     "</tr>"); 
-                            }else{
+//                            if(rs2.getString("lokasi_file").toLowerCase().contains(".jpg")||rs2.getString("lokasi_file").toLowerCase().contains(".jpeg")){
+//                                htmlContent.append(
+//                                     "<tr>").append(
+//                                        "<td valign='top' align='center'>").append(w).append("</td>").append(
+//                                        "<td valign='top' align='center'>").append(rs2.getString("nama")).append("<br><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'><img alt='Berkas Digital' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("' width='450' height='450'/></a></td>").append(
+//                                     "</tr>"); 
+//                            }else{
                                 htmlContent.append(
                                      "<tr>").append(
                                         "<td valign='top' align='center'>").append(w).append("</td>").append(
                                         "<td valign='top'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'>").append(rs2.getString("nama")).append("_").append(rs2.getString("lokasi_file").replaceAll("pages/upload/","")).append("</a></td>").append(
                                      "</tr>"); 
-                            }
+//                            }
                             w++;
                         }while(rs2.next());
                         htmlContent.append(
@@ -36902,7 +37014,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         "select konsultasi_perawat.no_permintaan,konsultasi_perawat.tanggal as tanggalkonsultasi,konsultasi_perawat.nip,petugas.nama,"+
                         "konsultasi_perawat.kd_dokter_dikonsuli,dokter.nm_dokter,konsultasi_perawat.situation,konsultasi_perawat.background,konsultasi_perawat.assessment,"+
                         "konsultasi_perawat.recomendation,jawaban_konsultasi_perawat.tanggal as tanggaljawaban,jawaban_konsultasi_perawat.respon,"+
-                        "jawaban_konsultasi_perawat.instruksi,jawaban_konsultasi_perawat.rencana,"+
+                        "jawaban_konsultasi_perawat.instruksi,jawaban_konsultasi_perawat.rencana,jawaban_konsultasi_perawat.nip_penerima,"+
                         "jawaban_konsultasi_perawat_verifikasi.nik_validator,jawaban_konsultasi_perawat_verifikasi.tgl_verifikasi "+
                         "from konsultasi_perawat inner join petugas on konsultasi_perawat.nip=petugas.nip inner join dokter on konsultasi_perawat.kd_dokter_dikonsuli=dokter.kd_dokter "+
                         "left join jawaban_konsultasi_perawat on jawaban_konsultasi_perawat.no_permintaan=konsultasi_perawat.no_permintaan "+
@@ -36918,7 +37030,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         do{
                             String noPermintaan  = rs2.getString("no_permintaan");
                             String nikValidator  = rs2.getString("nik_validator");   // null jika belum verifikasi
-                            String tglVerifikasi = rs2.getString("tgl_verifikasi"); 
+                            String tglVerifikasi = rs2.getString("tgl_verifikasi");
+                            String nm_perawat_penerima = Sequel.cariIsi("select petugas.nama from petugas where petugas.nip=?",rs2.getString("nip_penerima"));
                             
                             htmlContent.append("<tr>").
                                             append("<td valign='top'>").
@@ -36957,18 +37070,19 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("JAWABAN KONSULTASI").
                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                     append("<tr>").
-                                                        append("<td width='30%'>Tanggal : ").append(rs2.getString("tanggaljawaban")).append("</td>").
-                                                        append("<td width='70%'>Respon : ").append(rs2.getString("respon")).append("</td>").
+                                                        append("<td width='40%'>Perawat Penerima : ").append(nm_perawat_penerima).append("</td>").
+                                                        append("<td width='40%'>Tanggal : ").append(rs2.getString("tanggaljawaban")).append("</td>").
+                                                        append("<td width='20%'>Respon : ").append(rs2.getString("respon")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='2'>Instruksi : ").append(rs2.getString("instruksi")).append("</td>").
+                                                        append("<td width='100%' colspan='3'>Instruksi : ").append(rs2.getString("instruksi")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>").
-                                                        append("<td width='100%' colspan='2'>Rencana : ").append(rs2.getString("rencana")).append("</td>").
+                                                        append("<td width='100%' colspan='3'>Rencana : ").append(rs2.getString("rencana")).append("</td>").
                                                     append("</tr>").
                                                     append("<tr>");
                                                     //CUSTOM RSIL SBAR -> TAMBAHAN KOLOM VERIFIKASI            
-                                                        htmlContent.append("<td width='100%' colspan='2' align='center'>");
+                                                        htmlContent.append("<td width='100%' colspan='3' align='center'>");
 
                                                         if (nikValidator == null) {
                                                             // ✅ Belum diverifikasi — tampil tombol hijau
@@ -36999,47 +37113,6 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
         } catch (Exception e) {
             System.out.println("Notif Konsultasi Perawat : "+e);
-        }
-    }
-    
-    //CUSTOM RSIL
-    private void PilihanRiwayatPenunjang(int pilihan) { //--> FULL CUSTOM
-        switch (pilihan) {
-            case 1:
-                chkSemua.setSelected(false);
-                chkSemuaItemStateChanged(null);
-
-                chkPemeriksaanRadiologi.setSelected(true);
-                chkPemeriksaanLaborat.setSelected(true);
-                chkBerkasDigital.setSelected(true);
-                break;
-
-            case 2:
-                chkSemua.setSelected(false);
-                chkSemuaItemStateChanged(null);
-
-                chkKonsultasiPerawat.setSelected(true);
-                break;
-
-            case 3:
-                chkSemua.setSelected(false);
-                chkSemuaItemStateChanged(null);
-
-                chkDiagnosaPenyakit.setSelected(true);
-                break;
-
-            case 4:
-                chkSemua.setSelected(false);
-                chkSemuaItemStateChanged(null);
-
-                chkOperasiVK.setSelected(true);
-                break;
-
-            case 5:
-                chkSemua.setSelected(true);
-                chkSemuaItemStateChanged(null);
-                break;
-
         }
     }
     
@@ -37099,6 +37172,9 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         chkSemuaItemStateChanged(null);
                         break;
                 }
+            } else {
+                chkSemua.setSelected(false);
+                chkSemuaItemStateChanged(null);
             }
         } catch (Exception e) {
             // do nothing
@@ -37107,26 +37183,17 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     
     //CUSTOM RSIL
     private void verifikasiSbarKonsul(String noPermintaan) { //--> FULL CUSTOM
-        String kdDokterDikonsuli = Sequel.cariIsi(
-                "select kd_dokter_dikonsuli from konsultasi_perawat where no_permintaan = '" + noPermintaan + "'"
+        String kdDokterDikonsuli = Sequel.cariIsi("select kd_dokter_dikonsuli from konsultasi_perawat where no_permintaan = '" + noPermintaan + "'"
         );
         if (!akses.getkode().equals(kdDokterDikonsuli)) {
-            JOptionPane.showMessageDialog(null,
-                    "Hanya dokter yang dikonsul yang dapat memverifikasi!",
-                    "Akses Ditolak", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(null,"Hanya dokter yang dikonsul yang dapat memverifikasi!","Akses Ditolak", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int konfirmasi = JOptionPane.showConfirmDialog(null,
-                "Verifikasi no permintaan " + noPermintaan + "?",
-                "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        int konfirmasi = JOptionPane.showConfirmDialog(null,"Verifikasi no permintaan " + noPermintaan + "?","Konfirmasi", JOptionPane.YES_NO_OPTION);
         if (konfirmasi == JOptionPane.YES_OPTION) {
             int scrollPos = Scroll.getVerticalScrollBar().getValue();
-            if (Sequel.menyimpantf("jawaban_konsultasi_perawat_verifikasi", "?,?,?",
-                    "Verifikasi Konsultasi Perawat", 3,
-                    new String[]{
-                        noPermintaan,
-                        new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date()),
-                        akses.getkode()
+            if (Sequel.menyimpantf("jawaban_konsultasi_perawat_verifikasi", "?,?,?","Verifikasi Konsultasi Perawat", 3,new String[]{
+                        noPermintaan,new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date()),akses.getkode()
                     })) {
                 tampilPerawatan();
                 SwingUtilities.invokeLater(() -> {
@@ -37140,18 +37207,14 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private void hapusVerifikasiSbarKonsul(String noPermintaan) { //--> FULL CUSTOM
         String kdDokterDikonsuli = Sequel.cariIsi("select kd_dokter_dikonsuli from konsultasi_perawat where no_permintaan = '" + noPermintaan + "'");
         if (!akses.getkode().equals(kdDokterDikonsuli)) {
-            JOptionPane.showMessageDialog(null,
-                    "Hanya dokter yang dikonsul yang dapat menghapus verifikasi!",
-                    "Akses Ditolak", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(null,"Hanya dokter yang dikonsul yang dapat menghapus verifikasi!","Akses Ditolak", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int konfirmasi = JOptionPane.showConfirmDialog(null,
-                "Hapus verifikasi no permintaan " + noPermintaan + "?",
-                "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        int konfirmasi = JOptionPane.showConfirmDialog(null,"Hapus verifikasi no permintaan " + noPermintaan + "?","Konfirmasi", JOptionPane.YES_NO_OPTION);
+        
         if (konfirmasi == JOptionPane.YES_OPTION) {
             int scrollPos = Scroll.getVerticalScrollBar().getValue();
-            Sequel.queryu2tf("delete from jawaban_konsultasi_perawat_verifikasi where no_permintaan=?",
-                    1, new String[]{noPermintaan});
+            Sequel.queryu2tf("delete from jawaban_konsultasi_perawat_verifikasi where no_permintaan=?",1, new String[]{noPermintaan});
             tampilPerawatan();
             SwingUtilities.invokeLater(() -> {
                 Scroll.getVerticalScrollBar().setValue(scrollPos);
@@ -37214,11 +37277,11 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 + "Gagal    : " + gagal + " data",
                                 "Selesai", JOptionPane.INFORMATION_MESSAGE);
                         
-                        //int scrollPos = Scroll.getVerticalScrollBar().getValue();
+                        int scrollPos = Scroll.getVerticalScrollBar().getValue();
                         tampilSoapi();
-                        //SwingUtilities.invokeLater(() -> {
-                            //Scroll.getVerticalScrollBar().setValue(scrollPos);
-                        //});
+                        SwingUtilities.invokeLater(() -> {
+                            Scroll.getVerticalScrollBar().setValue(scrollPos);
+                        });
 
                     } catch (Exception ex) {
                         JOptionPane.showMessageDialog(null, "Terjadi kesalahan!\nDetail: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -37252,7 +37315,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                       + "Tanggal SOAP : " + tglRawat + "\n"
                       + "Jam SOAP     : " + jamRawat + "\n"
                       + "Oleh         : " + nip + " - " + nama, "Verifikasi Berhasil", JOptionPane.INFORMATION_MESSAGE);
+                    
+                        int scrollPos = Scroll.getVerticalScrollBar().getValue();
                         tampilSoapi();
+                        SwingUtilities.invokeLater(() -> {
+                            Scroll.getVerticalScrollBar().setValue(scrollPos);
+                        });
                     } else {
                         JOptionPane.showMessageDialog(null, "Gagal menyimpan verifikasi!", "Error", JOptionPane.ERROR_MESSAGE);
                     }
@@ -37368,7 +37436,13 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                             JOptionPane.showMessageDialog(null,"Semua SOAPIE Ranap sudah diverifikasi!","Informasi",JOptionPane.INFORMATION_MESSAGE
                             );
                         }
+                        
+                        int scrollPos = Scroll.getVerticalScrollBar().getValue();
                         tampilSoapi();
+                        SwingUtilities.invokeLater(() -> {
+                            Scroll.getVerticalScrollBar().setValue(scrollPos);
+                        });
+                        
                     } catch (Exception ex) {
                         JOptionPane.showMessageDialog(null, "Terjadi kesalahan!\nDetail: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                     }
@@ -37395,7 +37469,13 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         JOptionPane.showMessageDialog(null,
                                 "Verifikasi SOAPIE Ranap berhasil!\n\nTanggal SOAP : " + tglRawat + "\nJam SOAP     : " + jamRawat + "\nOleh         : " + nip + " - " + nama,
                                 "Verifikasi Berhasil", JOptionPane.INFORMATION_MESSAGE);
+                        
+                        int scrollPos = Scroll.getVerticalScrollBar().getValue();
                         tampilSoapi();
+                        SwingUtilities.invokeLater(() -> {
+                            Scroll.getVerticalScrollBar().setValue(scrollPos);
+                        });
+                        
                     } else {
                         JOptionPane.showMessageDialog(null, "Gagal menyimpan verifikasi!", "Error", JOptionPane.ERROR_MESSAGE);
                     }
