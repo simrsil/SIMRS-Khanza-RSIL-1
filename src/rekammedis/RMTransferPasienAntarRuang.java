@@ -15,8 +15,8 @@ import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -27,18 +27,22 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import kepegawaian.DlgCariPetugas;
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPegawai;
-import kepegawaian.DlgCariPetugas;
-
 
 /**
  *
@@ -51,12 +55,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private int i=0,pilihan=0;
-    private DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-    //Custom (tambah popUp pegawai)
-    private DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-    //Custom (Tambah PopUp Dokter)
-    private DlgCariDokter dokter=new DlgCariDokter(null,false);
+    private int i=0;
+    private DlgCariPetugas petugas;
+    private DlgCariDokter dokter;
+    private DlgCariPegawai pegawai;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     
     /** Creates new form DlgRujuk
@@ -232,122 +236,6 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
 
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
-        if(koneksiDB.CARICEPAT().equals("aktif")){
-            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
-                @Override
-                public void insertUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        tampil();
-                    }
-                }
-                @Override
-                public void removeUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        tampil();
-                    }
-                }
-                @Override
-                public void changedUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        tampil();
-                    }
-                }
-            });
-        }
-        
-        //Custom (Menambahkan Petugas)
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(petugas.getTable().getSelectedRow()!= -1){
-                    //tambah petugas menyetujui dan dpjp
-                    if(pilihan==1){ //petugas menyerahkan
-                        KdPetugasMenyerahkan.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                        NmPetugasMenyerahkan.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                        KdPetugasMenyerahkan.requestFocus();
-                    }else if (pilihan==2){ //petugas menerima
-                        KdPetugasMenerima.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                        NmPetugasMenerima.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                        KdPetugasMenerima.requestFocus();
-                    }else if (pilihan==3){ //petugas Menyetujui
-                        KdPetugasMenyetujui.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                        NmPetugasMenyetujui.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                        KdPetugasMenyetujui.requestFocus();
-                    }
-                }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        //Custom tambah tarik ke Dokter
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    //tambah petugas menyetujui dan dpjp
-                    if(pilihan==1){ // Dokter DPJP
-                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                        KdDokter.requestFocus();
-                    }else if (pilihan==2){ // Dokter yang menetujui
-                        KdPetugasMenyetujui.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                        NmPetugasMenyetujui.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                        KdPetugasMenyetujui.requestFocus();
-                    }
-                }                
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        //custom tambah tarik pegawai
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pegawai.getTable().getSelectedRow()!= -1){
-                    //tambah petugas menyetujui dan dpjp
-                    if (pilihan == 1) { // Dokter DPJP
-                        KdPetugasMenyetujui.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(), 0).toString());
-                        NmPetugasMenyetujui.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(), 1).toString());
-                        KdPetugasMenyetujui.requestFocus();
-                    }
-                }           
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -372,6 +260,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         ChkAccor.setSelected(false);
         isPhoto();
     }
+
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -556,7 +446,6 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         MnCetakTransferPasienAntarRuang.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         MnCetakTransferPasienAntarRuang.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakTransferPasienAntarRuang.setText("Cetak Transfer Pasien Antar Ruang");
-        MnCetakTransferPasienAntarRuang.setComponentPopupMenu(jPopupMenu1);
         MnCetakTransferPasienAntarRuang.setName("MnCetakTransferPasienAntarRuang"); // NOI18N
         MnCetakTransferPasienAntarRuang.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -568,6 +457,11 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Transfer Pasien Antar Ruang ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
@@ -807,7 +701,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel11.setBounds(740, 10, 30, 23);
 
         TanggalMasuk.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalMasuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-09-2024 14:32:02" }));
+        TanggalMasuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-05-2026 08:53:36" }));
         TanggalMasuk.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalMasuk.setName("TanggalMasuk"); // NOI18N
         TanggalMasuk.setOpaque(false);
@@ -831,7 +725,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         label12.setBounds(201, 40, 55, 23);
 
         TanggalPindah.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-09-2024 14:32:02" }));
+        TanggalPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-05-2026 08:53:36" }));
         TanggalPindah.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPindah.setName("TanggalPindah"); // NOI18N
         TanggalPindah.setOpaque(false);
@@ -1823,24 +1717,10 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         internalFrame3.setName("internalFrame3"); // NOI18N
         internalFrame3.setLayout(new java.awt.BorderLayout(1, 1));
 
-        Scroll.setComponentPopupMenu(jPopupMenu1);
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
-        Scroll.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                ScrollMouseClicked(evt);
-            }
-        });
 
-        tbObat.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-
-            }
-        ));
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
@@ -1868,7 +1748,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-09-2024" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-05-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -1882,7 +1762,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-09-2024" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-05-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -2019,113 +1899,374 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if(TNoRM.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Nama Pasien");
-        }else if(NmPetugasMenyerahkan.getText().trim().equals("")){
-            Valid.textKosong(BtnDokter,"Petugas Yang Menyerahkan");
-        }else if(NmPetugasMenerima.getText().trim().equals("")){
-            Valid.textKosong(BtnMenerima,"Petugas Yang Menerima");
-        }else if(AsalRuang.getText().trim().equals("")){
-            Valid.textKosong(AsalRuang,"Asal Ruang");
-        }else if(RuangSelanjutnya.getText().trim().equals("")){
-            Valid.textKosong(RuangSelanjutnya,"Ruang Selanjutnya");
-        }else if(DiagnosaUtama.getText().trim().equals("")){
-            Valid.textKosong(DiagnosaUtama,"Diagnosa Utama");
-        }else if(ProsedurDilakukan.getText().trim().equals("")){
-            Valid.textKosong(ProsedurDilakukan,"Prosedur Dilakukan");
-        }else if(ObatYangDiberikan.getText().trim().equals("")){
-            Valid.textKosong(ObatYangDiberikan,"Obat Yang Diberikan");
-        }else if(TDSebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(TDSebelumTransfer,"TD Sebelum Transfer");
-        }else if(NadiSebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(NadiSebelumTransfer,"Nadi Sebelum Transfer");
-        }else if(RRSebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(RRSebelumTransfer,"RR Sebelum Transfer");
-        }else if(SuhuSebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(SuhuSebelumTransfer,"Suhu Sebelum Transfer");
-        }else if(KeluhanUtamaSebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(KeluhanUtamaSebelumTransfer,"Keluhan Utama Sebelum Transfer");
-//        }else if(TDSetelahTransfer.getText().trim().equals("")){
-//            Valid.textKosong(TDSetelahTransfer,"TD Setelah Transfer");
-//        }else if(NadiSetelahTransfer.getText().trim().equals("")){
-//            Valid.textKosong(NadiSetelahTransfer,"Nadi Setelah Transfer");
-//        }else if(RRSetelahTransfer.getText().trim().equals("")){
-//            Valid.textKosong(RRSetelahTransfer,"RR Setelah Transfer");
-//        }else if(SuhuSetelahTransfer.getText().trim().equals("")){
-//            Valid.textKosong(SuhuSetelahTransfer,"Suhu Setelah Transfer");
-//        }else if(KeluhanUtamaSetelahTransfer.getText().trim().equals("")){
-//            Valid.textKosong(KeluhanUtamaSetelahTransfer,"Keluhan Utama Setelah Transfer");
-        }else if(GDASebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(GDASebelumTransfer, "GDA Sebelum Transfer");
-        }else if(SPOSebelumTransfer.getText().trim().equals("")){
-            Valid.textKosong(SPOSebelumTransfer, "SpO2 Sebelum Transfer");
-        }else if(KdDokter.getText().trim().equals("")){
-            Valid.textKosong(KdDokter, "DPJP");
-        }else{
-            if(akses.getkode().equals("Admin Utama")){
-                    i = JOptionPane.showConfirmDialog(null, "Pastikan Data Sudah Benar, Yakin Mau disimpan ???", "Konfirmasi", JOptionPane.YES_NO_OPTION);
-                    if (i == JOptionPane.YES_OPTION) {
-                        simpan();
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        runBackground(() ->tampil());
                     }
-            }else {
-                if(akses.getkode().equals(KdPetugasMenerima.getText())||akses.getkode().equals(KdPetugasMenyerahkan.getText())){
-                    i = JOptionPane.showConfirmDialog(null, "Pastikan Data Sudah Benar, Yakin Mau disimpan ???", "Konfirmasi", JOptionPane.YES_NO_OPTION);
-                    if (i == JOptionPane.YES_OPTION) {
-                        simpan();
-                    }
-                }else{
-                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
                 }
-            }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        runBackground(() ->tampil());
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        runBackground(() ->tampil());
+                    }
+                }
+            });
         }
-}//GEN-LAST:event_BtnSimpanActionPerformed
+    }//GEN-LAST:event_formWindowOpened
 
-    private void BtnSimpanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSimpanKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnSimpanActionPerformed(null);
-        }else{
-            Valid.pindah(evt,BtnMenerima,BtnBatal);
+    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+        if(TabRawat.getSelectedIndex()==1){
+            runBackground(() ->tampil());
         }
-}//GEN-LAST:event_BtnSimpanKeyPressed
+    }//GEN-LAST:event_TabRawatMouseClicked
 
-    private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
-        emptTeks();
-}//GEN-LAST:event_BtnBatalActionPerformed
-
-    private void BtnBatalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnBatalKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            emptTeks();
-        }else{Valid.pindah(evt, BtnSimpan, BtnHapus);}
-}//GEN-LAST:event_BtnBatalKeyPressed
-
-    private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+    private void BtnRefreshPhoto1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRefreshPhoto1ActionPerformed
         if(tbObat.getSelectedRow()>-1){
-            if(akses.getkode().equals("Admin Utama")){
-                hapus();
-            }else {
-                if(akses.getkode().equals(KdPetugasMenyerahkan.getText())||akses.getkode().equals(KdPetugasMenerima.getText())){
-                    i = JOptionPane.showConfirmDialog(null, "Yakin Ingin Menghapus Data ini ???", "Konfirmasi", JOptionPane.YES_NO_OPTION);
-                    if (i == JOptionPane.YES_OPTION) {
-                        hapus();
-                    }
-                }else{
-                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+            panggilPhoto();
+        }else{
+            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih No.Pernyataan terlebih dahulu..!!");
+        }
+    }//GEN-LAST:event_BtnRefreshPhoto1ActionPerformed
+
+    private void btnAmbilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else{
+            if(tbObat.getSelectedRow()>-1){
+                Sequel.queryu("delete from antripersetujuantransferantarruang");
+                Sequel.queryu("insert into antripersetujuantransferantarruang values('"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"','"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+"')");
+                Sequel.queryu("delete from bukti_persetujuan_transfer_pasien_antar_ruang where no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' and tanggal_masuk='"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+"'");
+            }else{
+                JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
+            }
+        }
+    }//GEN-LAST:event_btnAmbilActionPerformed
+
+    private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
+        if(tbObat.getSelectedRow()!= -1){
+            isPhoto();
+            panggilPhoto();
+        }else{
+            ChkAccor.setSelected(false);
+            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pernyataan..!!!");
+        }
+    }//GEN-LAST:event_ChkAccorActionPerformed
+
+    private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnCariActionPerformed(null);
+        }else{
+            Valid.pindah(evt, TCari, BtnAll);
+        }
+    }//GEN-LAST:event_BtnCariKeyPressed
+
+    private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
+        runBackground(() ->tampil());
+    }//GEN-LAST:event_BtnCariActionPerformed
+
+    private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+            BtnCariActionPerformed(null);
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
+            BtnCari.requestFocus();
+        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+            BtnKeluar.requestFocus();
+        }
+    }//GEN-LAST:event_TCariKeyPressed
+
+    private void tbObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyPressed
+        if(tabMode.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                try {
+                    getData();
+                } catch (java.lang.NullPointerException e) {
+                }
+            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+                try {
+                    getData();
+                    TabRawat.setSelectedIndex(0);
+                } catch (java.lang.NullPointerException e) {
                 }
             }
-        }else{
-            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
-        }             
-            
-}//GEN-LAST:event_BtnHapusActionPerformed
-
-    private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnHapusActionPerformed(null);
-        }else{
-            Valid.pindah(evt, BtnBatal, BtnEdit);
         }
-}//GEN-LAST:event_BtnHapusKeyPressed
+    }//GEN-LAST:event_tbObatKeyPressed
+
+    private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
+        if(tabMode.getRowCount()!=0){
+            try {
+                isPhoto();
+                panggilPhoto();
+            } catch (java.lang.NullPointerException e) {
+            }
+            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
+                getData(); //CUSTOM RSIL --> TAMBAHAN
+                TabRawat.setSelectedIndex(0);
+            }
+        }
+    }//GEN-LAST:event_tbObatMouseClicked
+
+    private void BtnKeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKeluarKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnKeluarActionPerformed(null);
+        }else{Valid.pindah(evt,BtnEdit,TCari);}
+    }//GEN-LAST:event_BtnKeluarKeyPressed
+
+    private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
+        dispose();
+    }//GEN-LAST:event_BtnKeluarActionPerformed
+
+    private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            TCari.setText("");
+            runBackground(() ->tampil());
+        }else{
+            Valid.pindah(evt, BtnCari, TPasien);
+        }
+    }//GEN-LAST:event_BtnAllKeyPressed
+
+    private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
+        TCari.setText("");
+        runBackground(() ->tampil());
+    }//GEN-LAST:event_BtnAllActionPerformed
+
+    private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnPrintActionPerformed(null);
+        }else{
+            Valid.pindah(evt, BtnEdit, BtnKeluar);
+        }
+    }//GEN-LAST:event_BtnPrintKeyPressed
+
+    private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            try{
+                if(TCari.getText().trim().equals("")){
+                    ps=koneksi.prepareStatement(
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,"+
+                        "transfer_pasien_antar_ruang.tanggal_masuk,transfer_pasien_antar_ruang.tanggal_pindah,transfer_pasien_antar_ruang.asal_ruang,"+
+                        "transfer_pasien_antar_ruang.ruang_selanjutnya,transfer_pasien_antar_ruang.diagnosa_utama,transfer_pasien_antar_ruang.diagnosa_sekunder,"+
+                        "transfer_pasien_antar_ruang.indikasi_pindah_ruang,transfer_pasien_antar_ruang.keterangan_indikasi_pindah_ruang,"+
+                        "transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan,transfer_pasien_antar_ruang.obat_yang_telah_diberikan,"+
+                        "transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.peralatan_yang_menyertai,"+
+                        "transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,"+
+                        "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
+                        "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
+                        "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
+                        "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
+                        "petugasmenerima.nama as petugasmenerima "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join transfer_pasien_antar_ruang on reg_periksa.no_rawat=transfer_pasien_antar_ruang.no_rawat "+
+                        "inner join petugas as petugasmenyerahkan on transfer_pasien_antar_ruang.nip_menyerahkan=petugasmenyerahkan.nip "+
+                        "inner join petugas as petugasmenerima on transfer_pasien_antar_ruang.nip_menerima=petugasmenerima.nip where "+
+                        "transfer_pasien_antar_ruang.tanggal_pindah between ? and ? order by transfer_pasien_antar_ruang.tanggal_pindah");
+                }else{
+                    ps=koneksi.prepareStatement(
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,"+
+                        "transfer_pasien_antar_ruang.tanggal_masuk,transfer_pasien_antar_ruang.tanggal_pindah,transfer_pasien_antar_ruang.asal_ruang,"+
+                        "transfer_pasien_antar_ruang.ruang_selanjutnya,transfer_pasien_antar_ruang.diagnosa_utama,transfer_pasien_antar_ruang.diagnosa_sekunder,"+
+                        "transfer_pasien_antar_ruang.indikasi_pindah_ruang,transfer_pasien_antar_ruang.keterangan_indikasi_pindah_ruang,"+
+                        "transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan,transfer_pasien_antar_ruang.obat_yang_telah_diberikan,"+
+                        "transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.peralatan_yang_menyertai,"+
+                        "transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,"+
+                        "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
+                        "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
+                        "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
+                        "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
+                        "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
+                        "petugasmenerima.nama as petugasmenerima "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join transfer_pasien_antar_ruang on reg_periksa.no_rawat=transfer_pasien_antar_ruang.no_rawat "+
+                        "inner join petugas as petugasmenyerahkan on transfer_pasien_antar_ruang.nip_menyerahkan=petugasmenyerahkan.nip "+
+                        "inner join petugas as petugasmenerima on transfer_pasien_antar_ruang.nip_menerima=petugasmenerima.nip where "+
+                        "transfer_pasien_antar_ruang.tanggal_pindah between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
+                        "transfer_pasien_antar_ruang.nip_menyerahkan like ? or petugasmenyerahkan.nama like ?) order by transfer_pasien_antar_ruang.tanggal_pindah");
+                }
+
+                try {
+                    if(TCari.getText().trim().equals("")){
+                        ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                    }else{
+                        ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                        ps.setString(3,"%"+TCari.getText()+"%");
+                        ps.setString(4,"%"+TCari.getText()+"%");
+                        ps.setString(5,"%"+TCari.getText()+"%");
+                        ps.setString(6,"%"+TCari.getText()+"%");
+                        ps.setString(7,"%"+TCari.getText()+"%");
+                    }
+                    rs=ps.executeQuery();
+                    htmlContent = new StringBuilder();
+                    htmlContent.append(
+                        "<tr class='isi'>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal Masuk</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal Pindah</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Indikasi Pindah</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Indikasi Pindah</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asal Ruang Rawat / Poliklinik</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ruang Rawat Selanjutnya</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Metode Pemindahan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Utama</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Sekunder</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Prosedur Yang Sudah Dilakukan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Obat Yang Telah Diberikan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pemeriksaan Penunjang Yang Sudah Dilakukan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Peralatan Yang Menyertai</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Peralatan Menyertai</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Menyetujui Pemindahan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Keluarga/Penanggung Jawab</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hubungan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum SbT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD SbT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi SbT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>RR SbT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu Sbt</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama Sebelum Transfer</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum StT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD StT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi StT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>RR StT</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu Stt</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama Setelah Transfer</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP Menyerahkan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Petugas Yang Menyerahkan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP Menerima</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Petugas Yang Menerima</b></td>"+
+                        "</tr>"
+                    );
+                    while(rs.next()){
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
+                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
+                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
+                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
+                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
+                            "<td valign='top'>"+rs.getString("tanggal_masuk")+"</td>"+
+                            "<td valign='top'>"+rs.getString("tanggal_pindah")+"</td>"+
+                            "<td valign='top'>"+rs.getString("indikasi_pindah_ruang")+"</td>"+
+                            "<td valign='top'>"+rs.getString("keterangan_indikasi_pindah_ruang")+"</td>"+
+                            "<td valign='top'>"+rs.getString("asal_ruang")+"</td>"+
+                            "<td valign='top'>"+rs.getString("ruang_selanjutnya")+"</td>"+
+                            "<td valign='top'>"+rs.getString("metode_pemindahan_pasien")+"</td>"+
+                            "<td valign='top'>"+rs.getString("diagnosa_utama")+"</td>"+
+                            "<td valign='top'>"+rs.getString("diagnosa_sekunder")+"</td>"+
+                            "<td valign='top'>"+rs.getString("prosedur_yang_sudah_dilakukan")+"</td>"+
+                            "<td valign='top'>"+rs.getString("obat_yang_telah_diberikan")+"</td>"+
+                            "<td valign='top'>"+rs.getString("pemeriksaan_penunjang_yang_dilakukan")+"</td>"+
+                            "<td valign='top'>"+rs.getString("peralatan_yang_menyertai")+"</td>"+
+                            "<td valign='top'>"+rs.getString("keterangan_peralatan_yang_menyertai")+"</td>"+
+                            "<td valign='top'>"+rs.getString("pasien_keluarga_menyetujui")+"</td>"+
+                            "<td valign='top'>"+rs.getString("nama_menyetujui")+"</td>"+
+                            "<td valign='top'>"+rs.getString("hubungan_menyetujui")+"</td>"+
+                            "<td valign='top'>"+rs.getString("keadaan_umum_sebelum_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("td_sebelum_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("nadi_sebelum_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("rr_sebelum_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("suhu_sebelum_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("keluhan_utama_sebelum_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("keadaan_umum_sesudah_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("td_sesudah_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("nadi_sesudah_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("rr_sesudah_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("suhu_sesudah_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("keluhan_utama_sesudah_transfer")+"</td>"+
+                            "<td valign='top'>"+rs.getString("nip_menyerahkan")+"</td>"+
+                            "<td valign='top'>"+rs.getString("petugasmenyerahkan")+"</td>"+
+                            "<td valign='top'>"+rs.getString("nip_menerima")+"</td>"+
+                            "<td valign='top'>"+rs.getString("petugasmenerima")+"</td>"+
+                            "</tr>");
+                    }
+                    LoadHTML.setText(
+                        "<html>"+
+                        "<table width='4000' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                        htmlContent.toString()+
+                        "</table>"+
+                        "</html>"
+                    );
+
+                    File g = new File("file2.css");
+                    BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                    bg.write(
+                        ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                        ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                        ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                        ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                        ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                        ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                        ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                        ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                        ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                    );
+                    bg.close();
+
+                    File f = new File("TransferPasienAntarRuang.html");
+                    BufferedWriter bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                        "<table width='4000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                        "<tr class='isi2'>"+
+                        "<td valign='top' align='center'>"+
+                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                        "<font size='2' face='Tahoma'>DATA TRANSFER PASIEN ANTAR RUANG<br><br></font>"+
+                        "</td>"+
+                        "</tr>"+
+                        "</table>")
+                );
+                bw.close();
+                Desktop.getDesktop().browse(f.toURI());
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_BtnPrintActionPerformed
+
+    private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnEditKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnEditActionPerformed(null);
+        }else{
+            Valid.pindah(evt, BtnHapus, BtnPrint);
+        }
+    }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if (KdPetugasMenerima.getText().equals("-") && akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(), 51).toString())) {
@@ -2275,685 +2416,118 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         //                  JOptionPane.showMessageDialog(null,"Ini IF empat");
         //                    ganti();
   //                    } 
-}//GEN-LAST:event_BtnEditActionPerformed
+    }//GEN-LAST:event_BtnEditActionPerformed
 
-    private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnEditKeyPressed
+    private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnEditActionPerformed(null);
+            BtnHapusActionPerformed(null);
         }else{
-            Valid.pindah(evt, BtnHapus, BtnPrint);
+            Valid.pindah(evt, BtnBatal, BtnEdit);
         }
-}//GEN-LAST:event_BtnEditKeyPressed
+    }//GEN-LAST:event_BtnHapusKeyPressed
 
-    private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
-        dispose();
-}//GEN-LAST:event_BtnKeluarActionPerformed
-
-    private void BtnKeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKeluarKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnKeluarActionPerformed(null);
-        }else{Valid.pindah(evt,BtnEdit,TCari);}
-}//GEN-LAST:event_BtnKeluarKeyPressed
-
-    private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
-            BtnBatal.requestFocus();
-        }else if(tabMode.getRowCount()!=0){
-            try{
-                if(TCari.getText().trim().equals("")){
-                    ps=koneksi.prepareStatement(
-                            "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,"+
-                            "transfer_pasien_antar_ruang.tanggal_masuk,transfer_pasien_antar_ruang.tanggal_pindah,transfer_pasien_antar_ruang.asal_ruang,"+
-                            "transfer_pasien_antar_ruang.ruang_selanjutnya,transfer_pasien_antar_ruang.diagnosa_utama,transfer_pasien_antar_ruang.dpjp,"+
-                            "transfer_pasien_antar_ruang.indikasi_pindah_ruang,transfer_pasien_antar_ruang.keterangan_indikasi_pindah_ruang,"+
-                            "transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan,transfer_pasien_antar_ruang.obat_yang_telah_diberikan,"+
-                            "transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.peralatan_yang_menyertai,"+
-                            "transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,"+
-                            "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui,"+
-                            //tambah kewaspadaan_transmisi, perawatan_isolasi,keadaan_saat_transfer,resiko_jatuh,riwayat_alergi,catatan_khusus
-                             "transfer_pasien_antar_ruang.kewaspadaan_transmisi,transfer_pasien_antar_ruang.perawatan_isolasi,transfer_pasien_antar_ruang.keadaan_saat_transfer,"+
-                             "transfer_pasien_antar_ruang.resiko_jatuh,transfer_pasien_antar_ruang.riwayat_alergi,transfer_pasien_antar_ruang.catatan_khusus,"+
-                            //end tambah
-                            "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
-                            "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
-                            "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
-                            "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
-                            "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
-                            "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
-                            "petugasmenerima.nama as petugasmenerima, petugasmenyetujui.nama as menyetujui, transfer_pasien_antar_ruang.nip_menyetujui, dpj.nama as nm_dpjp "+
-                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join transfer_pasien_antar_ruang on reg_periksa.no_rawat=transfer_pasien_antar_ruang.no_rawat "+
-                            "inner join petugas as petugasmenyerahkan on transfer_pasien_antar_ruang.nip_menyerahkan=petugasmenyerahkan.nip "+
-                            "inner join petugas as petugasmenyetujui on petugasmenyetujui.nip=transfer_pasien_antar_ruang.nip_menyetujui "+
-                            "inner join petugas as dpj on dpj.nip=transfer_pasien_antar_ruang.dpjp "+
-                            "inner join petugas as petugasmenerima on transfer_pasien_antar_ruang.nip_menerima=petugasmenerima.nip where "+
-                            "transfer_pasien_antar_ruang.tanggal_pindah between ? and ? order by transfer_pasien_antar_ruang.tanggal_pindah");
-                }else{
-                    ps=koneksi.prepareStatement(
-                            "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,"+
-                            "transfer_pasien_antar_ruang.tanggal_masuk,transfer_pasien_antar_ruang.tanggal_pindah,transfer_pasien_antar_ruang.asal_ruang,"+
-                            "transfer_pasien_antar_ruang.ruang_selanjutnya,transfer_pasien_antar_ruang.diagnosa_utama,transfer_pasien_antar_ruang.dpjp,"+
-                            "transfer_pasien_antar_ruang.indikasi_pindah_ruang,transfer_pasien_antar_ruang.keterangan_indikasi_pindah_ruang,"+
-                            "transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan,transfer_pasien_antar_ruang.obat_yang_telah_diberikan,"+
-                            "transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.peralatan_yang_menyertai,"+
-                            "transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,"+
-                            "transfer_pasien_antar_ruang.pasien_keluarga_menyetujui,transfer_pasien_antar_ruang.nama_menyetujui,transfer_pasien_antar_ruang.hubungan_menyetujui, "+
-                            //tambah kewaspadaan_transmisi, perawatan_isolasi,keadaan_saat_transfer,resiko_jatuh,riwayat_alergi,catatan_khusus
-                             "transfer_pasien_antar_ruang.kewaspadaan_transmisi,transfer_pasien_antar_ruang.perawatan_isolasi,transfer_pasien_antar_ruang.keadaan_saat_transfer,"+
-                             "transfer_pasien_antar_ruang.resiko_jatuh,transfer_pasien_antar_ruang.riwayat_alergi,transfer_pasien_antar_ruang.catatan_khusus,"+
-                            //end tambah
-                            "transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer,transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer,"+
-                            "transfer_pasien_antar_ruang.td_sebelum_transfer,transfer_pasien_antar_ruang.nadi_sebelum_transfer,transfer_pasien_antar_ruang.rr_sebelum_transfer,"+
-                            "transfer_pasien_antar_ruang.suhu_sebelum_transfer,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer,"+
-                            "transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer,transfer_pasien_antar_ruang.td_sesudah_transfer,"+
-                            "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
-                            "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
-                            "petugasmenerima.nama as petugasmenerima, petugasmenyetujui.nama as menyetujui, transfer_pasien_antar_ruang.nip_menyetujui,dpj.nama as nm_dpjp"+
-                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                            "inner join transfer_pasien_antar_ruang on reg_periksa.no_rawat=transfer_pasien_antar_ruang.no_rawat "+
-                            "inner join petugas as petugasmenyerahkan on transfer_pasien_antar_ruang.nip_menyerahkan=petugasmenyerahkan.nip "+
-                            "inner join petugas as petugasmenyetujui on petugasmenyetujui.nip=transfer_pasien_antar_ruang.nip_menyetujui "+
-                            "inner join petugas as dpj on dpj.nip=transfer_pasien_antar_ruang.dpjp "+
-                            "inner join petugas as petugasmenerima on transfer_pasien_antar_ruang.nip_menerima=petugasmenerima.nip where "+
-                            "transfer_pasien_antar_ruang.tanggal_pindah between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
-                            "transfer_pasien_antar_ruang.nip_menyerahkan like ? or petugasmenyerahkan.nama like ?) order by transfer_pasien_antar_ruang.tanggal_pindah");
-                }
-
-                try {
-                    if(TCari.getText().trim().equals("")){
-                        ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
-                    }else{
-                        ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
-                        ps.setString(3,"%"+TCari.getText()+"%");
-                        ps.setString(4,"%"+TCari.getText()+"%");
-                        ps.setString(5,"%"+TCari.getText()+"%");
-                        ps.setString(6,"%"+TCari.getText()+"%");
-                        ps.setString(7,"%"+TCari.getText()+"%");
-                    }
-                    rs=ps.executeQuery();
-                    htmlContent = new StringBuilder();
-                    htmlContent.append(                             
-                        "<tr class='isi'>"+
-                           "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal Masuk</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal Pindah</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Indikasi Pindah</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Indikasi Pindah</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asal Ruang Rawat / Poliklinik</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ruang Rawat Selanjutnya</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Metode Pemindahan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diagnosa Utama</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>DPJP</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Prosedur Yang Sudah Dilakukan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Obat Yang Telah Diberikan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pemeriksaan Penunjang Yang Sudah Dilakukan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Peralatan Yang Menyertai</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Peralatan Menyertai</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Menyetujui Pemindahan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Keluarga/Penanggung Jawab</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hubungan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kewaspadaan Transmisi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Memerlukan Perawatan Isolasi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum SbT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD SbT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi SbT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>RR SbT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu Sbt</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama Sebelum Transfer</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keluhan Utama Setelah Transfer</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum StT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD StT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi StT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>RR StT</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu Stt</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Saat Transfer</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Resiko Jatuh</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Alergi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Catatan Khusus</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP Menyerahkan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Petugas Yang Menyerahkan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP Menerima</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Petugas Yang Menerima</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP Menyetujui</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Petugas Yang Menyetujui</b></td>"+
-                            
-                        "</tr>"
-                    );
-                    while(rs.next()){
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                               "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                               "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                               "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                               "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                               "<td valign='top'>"+rs.getString("tanggal_masuk")+"</td>"+
-                               "<td valign='top'>"+rs.getString("tanggal_pindah")+"</td>"+
-                               "<td valign='top'>"+rs.getString("indikasi_pindah_ruang")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keterangan_indikasi_pindah_ruang")+"</td>"+
-                               "<td valign='top'>"+rs.getString("asal_ruang")+"</td>"+
-                               "<td valign='top'>"+rs.getString("ruang_selanjutnya")+"</td>"+
-                               "<td valign='top'>"+rs.getString("metode_pemindahan_pasien")+"</td>"+
-                               "<td valign='top'>"+rs.getString("diagnosa_utama")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nm_dpjp")+"</td>"+
-                               "<td valign='top'>"+rs.getString("prosedur_yang_sudah_dilakukan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("obat_yang_telah_diberikan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("pemeriksaan_penunjang_yang_dilakukan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("peralatan_yang_menyertai")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keterangan_peralatan_yang_menyertai")+"</td>"+
-                               "<td valign='top'>"+rs.getString("pasien_keluarga_menyetujui")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nama_menyetujui")+"</td>"+
-                               "<td valign='top'>"+rs.getString("hubungan_menyetujui")+"</td>"+
-                               "<td valign='top'>"+rs.getString("kewaspadaan_transmisi")+"</td>"+
-                               "<td valign='top'>"+rs.getString("perawatan_isolasi")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keadaan_umum_sebelum_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("td_sebelum_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nadi_sebelum_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rr_sebelum_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("suhu_sebelum_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keluhan_utama_sebelum_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keadaan_saat_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keadaan_umum_sesudah_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("td_sesudah_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nadi_sesudah_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rr_sesudah_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("suhu_sesudah_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keluhan_utama_sesudah_transfer")+"</td>"+
-                               "<td valign='top'>"+rs.getString("resiko_jatuh")+"</td>"+
-                               "<td valign='top'>"+rs.getString("riwayat_alergi")+"</td>"+
-                               "<td valign='top'>"+rs.getString("catatan_khusus")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nip_menyerahkan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("petugasmenyerahkan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nip_menerima")+"</td>"+
-                               "<td valign='top'>"+rs.getString("petugasmenerima")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nip_menyetujui")+"</td>"+
-                               "<td valign='top'>"+rs.getString("menyetujui")+"</td>"+
-                               
-                            "</tr>");
-                    }
-                    LoadHTML.setText(
-                        "<html>"+
-                          "<table width='4000' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                           htmlContent.toString()+
-                          "</table>"+
-                        "</html>"
-                    );
-
-                    File g = new File("file2.css");            
-                    BufferedWriter bg = new BufferedWriter(new FileWriter(g));
-                    bg.write(
-                        ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
-                        ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
-                        ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
-                        ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
-                        ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
-                        ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
-                    );
-                    bg.close();
-
-                    File f = new File("TransferPasienAntarRuang.html");            
-                    BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                "<table width='4000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi2'>"+
-                                        "<td valign='top' align='center'>"+
-                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>DATA TRANSFER PASIEN ANTAR RUANG<br><br></font>"+        
-                                        "</td>"+
-                                   "</tr>"+
-                                "</table>")
-                    );
-                    bw.close();                         
-                    Desktop.getDesktop().browse(f.toURI());
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
-                }
-
-            }catch(Exception e){
-                System.out.println("Notifikasi : "+e);
-            }
-        }
-        this.setCursor(Cursor.getDefaultCursor());
-}//GEN-LAST:event_BtnPrintActionPerformed
-
-    private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnPrintActionPerformed(null);
-        }else{
-            Valid.pindah(evt, BtnEdit, BtnKeluar);
-        }
-}//GEN-LAST:event_BtnPrintKeyPressed
-
-    private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            BtnCariActionPerformed(null);
-        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            BtnCari.requestFocus();
-        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            BtnKeluar.requestFocus();
-        }
-}//GEN-LAST:event_TCariKeyPressed
-
-    private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        tampil();
-}//GEN-LAST:event_BtnCariActionPerformed
-
-    private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            BtnCariActionPerformed(null);
-        }else{
-            Valid.pindah(evt, TCari, BtnAll);
-        }
-}//GEN-LAST:event_BtnCariKeyPressed
-
-    private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-        TCari.setText("");
-        tampil();
-}//GEN-LAST:event_BtnAllActionPerformed
-
-    private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            TCari.setText("");
-            tampil();
-        }else{
-            Valid.pindah(evt, BtnCari, TPasien);
-        }
-}//GEN-LAST:event_BtnAllKeyPressed
-
-    private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
-
-        if (tabMode.getRowCount() != 0) {
-            try {
-                getData();
-            } catch (java.lang.NullPointerException e) {
-        }
-//            if ((evt.getClickCount() == 1) && (tbObat.getSelectedColumn() == 0)) {
-//                TabRawat.setSelectedIndex(0);
-//            }
-            if (evt.getClickCount()==2){
-                    i=tbObat.getSelectedColumn();
-                    if(i==0){
-                        TabRawat.setSelectedIndex(0);
-                    }else if(i==1){
-                        MnCetakTransferPasienAntarRuangActionPerformed(null);
-                }
-            }
-        }
-}//GEN-LAST:event_tbObatMouseClicked
-
-    private void tbObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyPressed
-        if(tabMode.getRowCount()!=0){
-            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
-                try {
-                    getData();
-                } catch (java.lang.NullPointerException e) {
-                }
-            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-                try {
-                    getData();
-                    TabRawat.setSelectedIndex(0);
-                } catch (java.lang.NullPointerException e) {
-                }
-            }
-        }
-}//GEN-LAST:event_tbObatKeyPressed
-
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
-        if(TabRawat.getSelectedIndex()==1){
-            tampil();
-        }
-    }//GEN-LAST:event_TabRawatMouseClicked
-
-    private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
-        if(tbObat.getSelectedRow()!= -1){
-            isPhoto();
-            panggilPhoto();
-        }else{
-            ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pernyataan..!!!");
-        }
-    }//GEN-LAST:event_ChkAccorActionPerformed
-
-    private void btnAmbilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilActionPerformed
-        if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
-            TCari.requestFocus();
-        }else{
-            if(tbObat.getSelectedRow()>-1){
-                Sequel.queryu("delete from antripersetujuantransferantarruang");
-                Sequel.queryu("insert into antripersetujuantransferantarruang values('"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"','"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+"')");
-                Sequel.queryu("delete from bukti_persetujuan_transfer_pasien_antar_ruang where no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' and tanggal_masuk='"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+"'");
-            }else{
-                JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih No.Pernyataan terlebih dahulu..!!");
-            }
-        }
-    }//GEN-LAST:event_btnAmbilActionPerformed
-
-    private void BtnRefreshPhoto1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRefreshPhoto1ActionPerformed
+    private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbObat.getSelectedRow()>-1){
-            panggilPhoto();
+            if(akses.getkode().equals("Admin Utama")){
+                hapus();
+            }else {
+                if(akses.getkode().equals(KdPetugasMenyerahkan.getText())||akses.getkode().equals(KdPetugasMenerima.getText())){
+                    i = JOptionPane.showConfirmDialog(null, "Yakin Ingin Menghapus Data ini ???", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+                    if (i == JOptionPane.YES_OPTION) {
+                        hapus();
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                }
+            }
         }else{
-            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih No.Pernyataan terlebih dahulu..!!");
+            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
         }
-    }//GEN-LAST:event_BtnRefreshPhoto1ActionPerformed
+    }//GEN-LAST:event_BtnHapusActionPerformed
 
-    private void ScrollMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ScrollMouseClicked
-        if(tabMode.getRowCount()!=0){
-            try {
-                getData();
-            } catch (java.lang.NullPointerException e) {
+    private void BtnBatalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnBatalKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            emptTeks();
+        }else{Valid.pindah(evt, BtnSimpan, BtnHapus);}
+    }//GEN-LAST:event_BtnBatalKeyPressed
+
+    private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
+        emptTeks();
+    }//GEN-LAST:event_BtnBatalActionPerformed
+
+    private void BtnSimpanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSimpanKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnSimpanActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnMenerima,BtnBatal);
+        }
+    }//GEN-LAST:event_BtnSimpanKeyPressed
+
+    private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if(TNoRM.getText().trim().equals("")){
+            Valid.textKosong(TNoRw,"Nama Pasien");
+        }else if(NmPetugasMenyerahkan.getText().trim().equals("")){
+            Valid.textKosong(BtnDokter,"Petugas Yang Menyerahkan");
+        }else if(NmPetugasMenerima.getText().trim().equals("")){
+            Valid.textKosong(BtnMenerima,"Petugas Yang Menerima");
+        }else if(AsalRuang.getText().trim().equals("")){
+            Valid.textKosong(AsalRuang,"Asal Ruang");
+        }else if(RuangSelanjutnya.getText().trim().equals("")){
+            Valid.textKosong(RuangSelanjutnya,"Ruang Selanjutnya");
+        }else if(DiagnosaUtama.getText().trim().equals("")){
+            Valid.textKosong(DiagnosaUtama,"Diagnosa Utama");
+        }else if(ProsedurDilakukan.getText().trim().equals("")){
+            Valid.textKosong(ProsedurDilakukan,"Prosedur Dilakukan");
+        }else if(ObatYangDiberikan.getText().trim().equals("")){
+            Valid.textKosong(ObatYangDiberikan,"Obat Yang Diberikan");
+        }else if(TDSebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(TDSebelumTransfer,"TD Sebelum Transfer");
+        }else if(NadiSebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(NadiSebelumTransfer,"Nadi Sebelum Transfer");
+        }else if(RRSebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(RRSebelumTransfer,"RR Sebelum Transfer");
+        }else if(SuhuSebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(SuhuSebelumTransfer,"Suhu Sebelum Transfer");
+        }else if(KeluhanUtamaSebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(KeluhanUtamaSebelumTransfer,"Keluhan Utama Sebelum Transfer");
+        //}else if(TDSetelahTransfer.getText().trim().equals("")){
+        //    Valid.textKosong(TDSetelahTransfer,"TD Setelah Transfer");
+        //}else if(NadiSetelahTransfer.getText().trim().equals("")){
+        //    Valid.textKosong(NadiSetelahTransfer,"Nadi Setelah Transfer");
+        //}else if(RRSetelahTransfer.getText().trim().equals("")){
+        //    Valid.textKosong(RRSetelahTransfer,"RR Setelah Transfer");
+        //  }else if(SuhuSetelahTransfer.getText().trim().equals("")){
+        //    Valid.textKosong(SuhuSetelahTransfer,"Suhu Setelah Transfer");
+        //}else if(KeluhanUtamaSetelahTransfer.getText().trim().equals("")){
+        //    Valid.textKosong(KeluhanUtamaSetelahTransfer,"Keluhan Utama Setelah Transfer");
+        }else if(GDASebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(GDASebelumTransfer, "GDA Sebelum Transfer");
+        }else if(SPOSebelumTransfer.getText().trim().equals("")){
+            Valid.textKosong(SPOSebelumTransfer, "SpO2 Sebelum Transfer");
+        }else if(KdDokter.getText().trim().equals("")){
+            Valid.textKosong(KdDokter, "DPJP");
+        }else{
+            if(akses.getkode().equals("Admin Utama")){
+                    i = JOptionPane.showConfirmDialog(null, "Pastikan Data Sudah Benar, Yakin Mau disimpan ???", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+                    if (i == JOptionPane.YES_OPTION) {
+                        simpan();
+                    }
+            }else {
+                if(akses.getkode().equals(KdPetugasMenerima.getText())||akses.getkode().equals(KdPetugasMenyerahkan.getText())){
+                    i = JOptionPane.showConfirmDialog(null, "Pastikan Data Sudah Benar, Yakin Mau disimpan ???", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+                    if (i == JOptionPane.YES_OPTION) {
+                        simpan();
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                }
             }
-            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
-                TabRawat.setSelectedIndex(0);
-            }
         }
-    }//GEN-LAST:event_ScrollMouseClicked
+    }//GEN-LAST:event_BtnSimpanActionPerformed
 
-    private void MnCetakTransferPasienAntarRuangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakTransferPasienAntarRuangActionPerformed
-//      if(tbObat.getSelectedRow()>-1){
-//            if(!tbObat.getValueAt(tbObat.getSelectedRow(),1).toString().equals("")){
-//                Map<String, Object> param = new HashMap<>();   
-//                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-//                param.put("norawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());  
-//                param.put("tanggal_pindah",tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());  
-//               
-//                Valid.MyReport("rptTransferAntarRuang.jasper","report","::[ Lembar Transfer Pasien Antar Ruang ]::",param);
-//            }else{
-//                JOptionPane.showMessageDialog(rootPane,"Silahkan pilih data, klik pada No.Rawat ..!!");
-//            } 
-//        }
-        
-//        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-//        tampil();
-//        if(tabMode.getRowCount()== 0){
-//            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
-//            BtnBatal.requestFocus();
-//        }else if(tabMode.getRowCount() != 0){
-//            //Locale locale = new Locale ("id", "ID"); 
-//            //Locale.setDefault(locale);
-//            Map<String, Object> param = new HashMap<>();
-//                param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
-//                param.put("tanggal_pindah",tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
-//                param.put("no_rawat",TNoRw.getText() );
-//                //param.put("no_rkm_medis",TNoRM.getText());
-//                Valid.MyReportqry("rptTransferAntarRuang.jasper", "report", "::[ Lembar Transfer Pasien Antar Ruang ]::", 
-//                        "SELECT petugas_menerima.nama as menerima, petugas_menyerahkan.nama as menyerahkan, pasien.no_rkm_medis, pasien.nm_pasien, pasien.tgl_lahir ,reg_periksa.no_rawat, transfer_pasien_antar_ruang.asal_ruang, transfer_pasien_antar_ruang.diagnosa_utama, transfer_pasien_antar_ruang.indikasi_pindah_ruang, "
-//                        + "transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer AS ku_sbtf, transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer as ku_sttf, transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer as ku_sb_tf,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer as ku_st_tf, transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.nadi_sebelum_transfer as nadi_sb_tf,transfer_pasien_antar_ruang.nadi_sesudah_transfer as nadi_st_tf, "
-//                        + "transfer_pasien_antar_ruang.obat_yang_telah_diberikan,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan, transfer_pasien_antar_ruang.rr_sebelum_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer, transfer_pasien_antar_ruang.ruang_selanjutnya, transfer_pasien_antar_ruang.suhu_sebelum_transfer as suhu_sbtf,transfer_pasien_antar_ruang.suhu_sesudah_transfer as suhu_sttf, "
-//                        + "transfer_pasien_antar_ruang.tanggal_masuk, transfer_pasien_antar_ruang.tanggal_pindah, transfer_pasien_antar_ruang.td_sebelum_transfer as td_sb_tf, transfer_pasien_antar_ruang.td_sesudah_transfer as td_st_tf,transfer_pasien_antar_ruang.dpjp,transfer_pasien_antar_ruang.ruang_selanjutnya, transfer_pasien_antar_ruang.peralatan_yang_menyertai as alat, transfer_pasien_antar_ruang.perawatan_isolasi as iso, transfer_pasien_antar_ruang.kewaspadaan_transmisi as transmisi, "
-//                        + "transfer_pasien_antar_ruang.keadaan_saat_transfer as saat_tf, transfer_pasien_antar_ruang.rr_sebelum_transfer as rr_sb_tf, transfer_pasien_antar_ruang.rr_sesudah_transfer as rr_st_tf,petugas_menyetujui.nama as menyetujui,dpj.nm_dokter as nm_dpjp,transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai as keterangan_alat, "
-//                        + "transfer_pasien_antar_ruang.suhu_sebelum_transfer as suhu_sb_tf,transfer_pasien_antar_ruang.suhu_sesudah_transfer as suhu_st_tf,transfer_pasien_antar_ruang.resiko_jatuh, transfer_pasien_antar_ruang.riwayat_alergi,transfer_pasien_antar_ruang.gda_sebelum_transfer as gda_SbT, transfer_pasien_antar_ruang.spo_sebelum_transfer as spo_SbT,transfer_pasien_antar_ruang.skala_nyeri_sebelum_transfer as sn_SbT,transfer_pasien_antar_ruang.gda_sesudah_transfer as gda_Stt,transfer_pasien_antar_ruang.spo_sesudah_transfer as spo_Stt,transfer_pasien_antar_ruang.skala_nyeri_sesudah_transfer as sn_Stt, "
-//                        + "transfer_pasien_antar_ruang.catatan_khusus, transfer_pasien_antar_ruang.nip_menerima,transfer_pasien_antar_ruang.nip_menyerahkan FROM transfer_pasien_antar_ruang INNER JOIN reg_periksa ON reg_periksa.no_rawat = transfer_pasien_antar_ruang.no_rawat INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis inner join petugas as petugas_menerima on petugas_menerima.nip = transfer_pasien_antar_ruang.nip_menerima inner join petugas as petugas_menyerahkan on petugas_menyerahkan.nip=transfer_pasien_antar_ruang.nip_menyerahkan "
-//                        + "inner join pegawai as petugas_menyetujui on petugas_menyetujui.nik=transfer_pasien_antar_ruang.nip_menyetujui inner join dokter as dpj on dpj.kd_dokter=transfer_pasien_antar_ruang.dpjp "
-//                        //+ "WHERE transfer_pasien_antar_ruang.no_rawat='"+TNoRw.getText()+"' and transfer_pasien_antar_ruang.tanggal_pindah='"+Tgl.getText()+"' ",param); 
-//                        + "WHERE transfer_pasien_antar_ruang.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' and transfer_pasien_antar_ruang.tanggal_pindah='"+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"' ",param); 
-//        }
-//        this.setCursor(Cursor.getDefaultCursor());
-
-            if(tbObat.getSelectedRow()>-1){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            param.put("tanggal_pindah",tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
-            param.put("no_rawat",TNoRw.getText());
-            
-            //finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            //param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
-
-            Valid.MyReportqry("rptTransferAntarRuang.jasper","report","::[ Lembar Transfer Pasien Antar Ruang ]::",
-                "SELECT petugas_menerima.nama as menerima, petugas_menyerahkan.nama as menyerahkan, pasien.no_rkm_medis, pasien.nm_pasien, pasien.tgl_lahir ,reg_periksa.no_rawat, transfer_pasien_antar_ruang.asal_ruang, transfer_pasien_antar_ruang.diagnosa_utama, transfer_pasien_antar_ruang.indikasi_pindah_ruang, "
-              + "transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer AS ku_sbtf, transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer as ku_sttf, transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer as ku_sb_tf,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer as ku_st_tf, transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.nadi_sebelum_transfer as nadi_sb_tf,transfer_pasien_antar_ruang.nadi_sesudah_transfer as nadi_st_tf, "
-              + "transfer_pasien_antar_ruang.obat_yang_telah_diberikan,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan, transfer_pasien_antar_ruang.rr_sebelum_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer, transfer_pasien_antar_ruang.ruang_selanjutnya, transfer_pasien_antar_ruang.suhu_sebelum_transfer as suhu_sbtf,transfer_pasien_antar_ruang.suhu_sesudah_transfer as suhu_sttf,transfer_pasien_antar_ruang.berat_badan_sbt,transfer_pasien_antar_ruang.tinggi_badan_sbt,transfer_pasien_antar_ruang.berat_badan_stt,transfer_pasien_antar_ruang.tinggi_badan_stt, "
-              + "transfer_pasien_antar_ruang.tanggal_masuk, transfer_pasien_antar_ruang.tanggal_pindah, transfer_pasien_antar_ruang.td_sebelum_transfer as td_sb_tf, transfer_pasien_antar_ruang.td_sesudah_transfer as td_st_tf,transfer_pasien_antar_ruang.dpjp,transfer_pasien_antar_ruang.ruang_selanjutnya, transfer_pasien_antar_ruang.peralatan_yang_menyertai as alat, transfer_pasien_antar_ruang.perawatan_isolasi as iso, transfer_pasien_antar_ruang.kewaspadaan_transmisi as transmisi, "
-              + "transfer_pasien_antar_ruang.keadaan_saat_transfer as saat_tf, transfer_pasien_antar_ruang.rr_sebelum_transfer as rr_sb_tf, transfer_pasien_antar_ruang.rr_sesudah_transfer as rr_st_tf,petugas_menyetujui.nama as menyetujui,dpj.nm_dokter as nm_dpjp,transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai as keterangan_alat, "
-              + "transfer_pasien_antar_ruang.suhu_sebelum_transfer as suhu_sb_tf,transfer_pasien_antar_ruang.suhu_sesudah_transfer as suhu_st_tf,transfer_pasien_antar_ruang.resiko_jatuh, transfer_pasien_antar_ruang.riwayat_alergi,transfer_pasien_antar_ruang.gda_sebelum_transfer as gda_SbT, transfer_pasien_antar_ruang.spo_sebelum_transfer as spo_SbT,transfer_pasien_antar_ruang.skala_nyeri_sebelum_transfer as sn_SbT,transfer_pasien_antar_ruang.gda_sesudah_transfer as gda_Stt,transfer_pasien_antar_ruang.spo_sesudah_transfer as spo_Stt,transfer_pasien_antar_ruang.skala_nyeri_sesudah_transfer as sn_Stt, "
-              + "transfer_pasien_antar_ruang.catatan_khusus, transfer_pasien_antar_ruang.nip_menerima,transfer_pasien_antar_ruang.nip_menyerahkan FROM transfer_pasien_antar_ruang INNER JOIN reg_periksa ON reg_periksa.no_rawat = transfer_pasien_antar_ruang.no_rawat INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis inner join petugas as petugas_menerima on petugas_menerima.nip = transfer_pasien_antar_ruang.nip_menerima inner join petugas as petugas_menyerahkan on petugas_menyerahkan.nip=transfer_pasien_antar_ruang.nip_menyerahkan "
-              + "inner join pegawai as petugas_menyetujui on petugas_menyetujui.nik=transfer_pasien_antar_ruang.nip_menyetujui inner join dokter as dpj on dpj.kd_dokter=transfer_pasien_antar_ruang.dpjp "
-              //+ "WHERE transfer_pasien_antar_ruang.no_rawat='"+TNoRw.getText()+"' and transfer_pasien_antar_ruang.tanggal_pindah='"+Tgl.getText()+"' ",param); 
-              + "WHERE transfer_pasien_antar_ruang.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' and transfer_pasien_antar_ruang.tanggal_pindah='"+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"'" ,param);
-        }
-    }//GEN-LAST:event_MnCetakTransferPasienAntarRuangActionPerformed
-
-    private void BtnDpjpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDpjpKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BtnDpjpKeyPressed
-
-    private void BtnDpjpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDpjpActionPerformed
-        pilihan=1;
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
-        dokter.setAlwaysOnTop(false);
-        dokter.setVisible(true);
-    }//GEN-LAST:event_BtnDpjpActionPerformed
-
-    private void KdDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KdDokterKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_KdDokterKeyPressed
-
-    private void KdDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KdDokterActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_KdDokterActionPerformed
-
-    private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmDokterKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_NmDokterKeyPressed
-
-    private void KdPetugasMenyetujuiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KdPetugasMenyetujuiActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_KdPetugasMenyetujuiActionPerformed
-
-    private void KewaspadaanTransmisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KewaspadaanTransmisiKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_KewaspadaanTransmisiKeyPressed
-
-    private void CatatanKhususKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CatatanKhususKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_CatatanKhususKeyPressed
-
-    private void CatatanKhususActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CatatanKhususActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_CatatanKhususActionPerformed
-
-    private void RiwayatAlergiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RiwayatAlergiKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_RiwayatAlergiKeyPressed
-
-    private void TDSaatTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TDSaatTransferActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TDSaatTransferActionPerformed
-
-    private void ResikoJatuhActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResikoJatuhActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_ResikoJatuhActionPerformed
-
-    private void BtnMenerimaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnMenerimaKeyPressed
-        Valid.pindah(evt,KeluhanUtamaSetelahTransfer,BtnSimpan);
-    }//GEN-LAST:event_BtnMenerimaKeyPressed
-
-    private void BtnMenerimaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMenerimaActionPerformed
-        pilihan=2;
-        petugas.isCek();
-        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
-        petugas.setVisible(true);
-    }//GEN-LAST:event_BtnMenerimaActionPerformed
-
-    private void BtnDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDokterKeyPressed
-        Valid.pindah(evt,KeluhanUtamaSetelahTransfer,BtnMenerima);
-    }//GEN-LAST:event_BtnDokterKeyPressed
-
-    private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
-        pilihan=1;
-        petugas.isCek();
-        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
-        petugas.setVisible(true);
-    }//GEN-LAST:event_BtnDokterActionPerformed
-
-    private void NmPetugasMenyerahkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NmPetugasMenyerahkanActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_NmPetugasMenyerahkanActionPerformed
-
-    private void KdPetugasMenyerahkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KdPetugasMenyerahkanActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_KdPetugasMenyerahkanActionPerformed
-
-    private void SuhuSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SuhuSetelahTransferKeyPressed
-        Valid.pindah(evt,RRSetelahTransfer,KeluhanUtamaSetelahTransfer);
-    }//GEN-LAST:event_SuhuSetelahTransferKeyPressed
-
-    private void RRSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RRSetelahTransferKeyPressed
-        Valid.pindah(evt,NadiSetelahTransfer,SuhuSetelahTransfer);
-    }//GEN-LAST:event_RRSetelahTransferKeyPressed
-
-    private void NadiSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NadiSetelahTransferKeyPressed
-        Valid.pindah(evt,TDSetelahTransfer,RRSetelahTransfer);
-    }//GEN-LAST:event_NadiSetelahTransferKeyPressed
-
-    private void KeluhanUtamaSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluhanUtamaSetelahTransferKeyPressed
-        Valid.pindah2(evt,SuhuSetelahTransfer,BtnDokter);
-    }//GEN-LAST:event_KeluhanUtamaSetelahTransferKeyPressed
-
-    private void TDSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TDSetelahTransferKeyPressed
-        Valid.pindah(evt,KeadaanUmumSetelahTransfer,NadiSetelahTransfer);
-    }//GEN-LAST:event_TDSetelahTransferKeyPressed
-
-    private void KeadaanUmumSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeadaanUmumSetelahTransferKeyPressed
-        Valid.pindah(evt,KeluhanUtamaSebelumTransfer,TDSetelahTransfer);
-    }//GEN-LAST:event_KeadaanUmumSetelahTransferKeyPressed
-
-    private void SuhuSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SuhuSebelumTransferKeyPressed
-        Valid.pindah(evt,RRSebelumTransfer,KeluhanUtamaSebelumTransfer);
-    }//GEN-LAST:event_SuhuSebelumTransferKeyPressed
-
-    private void RRSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RRSebelumTransferKeyPressed
-        Valid.pindah(evt,NadiSebelumTransfer,SuhuSebelumTransfer);
-    }//GEN-LAST:event_RRSebelumTransferKeyPressed
-
-    private void NadiSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NadiSebelumTransferKeyPressed
-        Valid.pindah(evt,TDSebelumTransfer,RRSebelumTransfer);
-    }//GEN-LAST:event_NadiSebelumTransferKeyPressed
-
-    private void TDSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TDSebelumTransferKeyPressed
-        Valid.pindah(evt,KeadaanUmumSebelumTransfer,NadiSebelumTransfer);
-    }//GEN-LAST:event_TDSebelumTransferKeyPressed
-
-    private void KeadaanUmumSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeadaanUmumSebelumTransferKeyPressed
-        Valid.pindah(evt,HubunganMenyetujui,TDSebelumTransfer);
-    }//GEN-LAST:event_KeadaanUmumSebelumTransferKeyPressed
-
-    private void KeluhanUtamaSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluhanUtamaSebelumTransferKeyPressed
-        Valid.pindah2(evt,SuhuSebelumTransfer,KeadaanUmumSetelahTransfer);
-    }//GEN-LAST:event_KeluhanUtamaSebelumTransferKeyPressed
-
-    private void HubunganMenyetujuiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_HubunganMenyetujuiKeyPressed
-        Valid.pindah(evt,NamaMenyetujui,KeadaanUmumSebelumTransfer);
-    }//GEN-LAST:event_HubunganMenyetujuiKeyPressed
-
-    private void NamaMenyetujuiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaMenyetujuiKeyPressed
-        Valid.pindah(evt,MenyetujuiPemindahan,HubunganMenyetujui);
-    }//GEN-LAST:event_NamaMenyetujuiKeyPressed
-
-    private void MetodePemindahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MetodePemindahanKeyPressed
-        Valid.pindah(evt,RuangSelanjutnya,DiagnosaUtama);
-    }//GEN-LAST:event_MetodePemindahanKeyPressed
-
-    private void AsalRuangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AsalRuangKeyPressed
-        Valid.pindah(evt,KeteranganIndikasiPindahRuang,RuangSelanjutnya);
-    }//GEN-LAST:event_AsalRuangKeyPressed
-
-    private void IndikasiPindahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_IndikasiPindahKeyPressed
-        Valid.pindah(evt,TanggalPindah,KeteranganIndikasiPindahRuang);
-    }//GEN-LAST:event_IndikasiPindahKeyPressed
-
-    private void IndikasiPindahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IndikasiPindahActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_IndikasiPindahActionPerformed
-
-    private void PemeriksaanPenunjangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PemeriksaanPenunjangKeyPressed
-        Valid.pindah2(evt,ObatYangDiberikan,PeralatanMenyertai);
-    }//GEN-LAST:event_PemeriksaanPenunjangKeyPressed
-
-    private void ObatYangDiberikanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ObatYangDiberikanKeyPressed
-        Valid.pindah2(evt,ProsedurDilakukan,PemeriksaanPenunjang);
-    }//GEN-LAST:event_ObatYangDiberikanKeyPressed
-
-    private void ProsedurDilakukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ProsedurDilakukanKeyPressed
-        Valid.pindah2(evt,KdDokter,ObatYangDiberikan);
-    }//GEN-LAST:event_ProsedurDilakukanKeyPressed
-
-    private void DiagnosaUtamaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosaUtamaKeyPressed
-        Valid.pindah(evt,MetodePemindahan,KdDokter);
-    }//GEN-LAST:event_DiagnosaUtamaKeyPressed
-
-    private void PeralatanMenyertaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PeralatanMenyertaiKeyPressed
-        //        Valid.pindah(evt,PemeriksaanPenunjang,KeteranganPeralatan);
-    }//GEN-LAST:event_PeralatanMenyertaiKeyPressed
-
-    private void PeralatanMenyertaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PeralatanMenyertaiActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PeralatanMenyertaiActionPerformed
-
-    private void RuangSelanjutnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RuangSelanjutnyaKeyPressed
-        Valid.pindah(evt,AsalRuang,MetodePemindahan);
-    }//GEN-LAST:event_RuangSelanjutnyaKeyPressed
-
-    private void RuangSelanjutnyaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RuangSelanjutnyaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_RuangSelanjutnyaActionPerformed
-
-    private void KeteranganPeralatanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganPeralatanKeyPressed
-        Valid.pindah(evt,PeralatanMenyertai,MenyetujuiPemindahan);
-    }//GEN-LAST:event_KeteranganPeralatanKeyPressed
-
-    private void KeteranganIndikasiPindahRuangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganIndikasiPindahRuangKeyPressed
-        Valid.pindah(evt,IndikasiPindah,AsalRuang);
-    }//GEN-LAST:event_KeteranganIndikasiPindahRuangKeyPressed
-
-    private void TanggalPindahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalPindahKeyPressed
-        Valid.pindah2(evt,TanggalMasuk,IndikasiPindah);
-    }//GEN-LAST:event_TanggalPindahKeyPressed
-
-    private void TanggalPindahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TanggalPindahActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TanggalPindahActionPerformed
-
-    private void TanggalMasukKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalMasukKeyPressed
-        Valid.pindah2(evt,TNoRw,TanggalPindah);
-    }//GEN-LAST:event_TanggalMasukKeyPressed
-
-    private void TanggalMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TanggalMasukActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TanggalMasukActionPerformed
+    private void MenyetujuiPemindahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MenyetujuiPemindahanKeyPressed
+        //        Valid.pindah(evt,KeteranganPeralatan,NamaMenyetujui);
+    }//GEN-LAST:event_MenyetujuiPemindahanKeyPressed
 
     private void TNoRwKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoRwKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
@@ -2963,13 +2537,349 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TNoRwKeyPressed
 
-    private void MenyetujuiPemindahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MenyetujuiPemindahanKeyPressed
-        //        Valid.pindah(evt,KeteranganPeralatan,NamaMenyetujui);
-    }//GEN-LAST:event_MenyetujuiPemindahanKeyPressed
+    private void TanggalMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TanggalMasukActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TanggalMasukActionPerformed
+
+    private void TanggalMasukKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalMasukKeyPressed
+        Valid.pindah2(evt,TNoRw,TanggalPindah);
+    }//GEN-LAST:event_TanggalMasukKeyPressed
+
+    private void TanggalPindahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TanggalPindahActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TanggalPindahActionPerformed
+
+    private void TanggalPindahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalPindahKeyPressed
+        Valid.pindah2(evt,TanggalMasuk,IndikasiPindah);
+    }//GEN-LAST:event_TanggalPindahKeyPressed
+
+    private void KeteranganIndikasiPindahRuangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganIndikasiPindahRuangKeyPressed
+        Valid.pindah(evt,IndikasiPindah,AsalRuang);
+    }//GEN-LAST:event_KeteranganIndikasiPindahRuangKeyPressed
+
+    private void KeteranganPeralatanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganPeralatanKeyPressed
+        Valid.pindah(evt,PeralatanMenyertai,MenyetujuiPemindahan);
+    }//GEN-LAST:event_KeteranganPeralatanKeyPressed
+
+    private void RuangSelanjutnyaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RuangSelanjutnyaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RuangSelanjutnyaActionPerformed
+
+    private void RuangSelanjutnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RuangSelanjutnyaKeyPressed
+        Valid.pindah(evt,AsalRuang,MetodePemindahan);
+    }//GEN-LAST:event_RuangSelanjutnyaKeyPressed
+
+    private void PeralatanMenyertaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PeralatanMenyertaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PeralatanMenyertaiActionPerformed
+
+    private void PeralatanMenyertaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PeralatanMenyertaiKeyPressed
+        //        Valid.pindah(evt,PemeriksaanPenunjang,KeteranganPeralatan);
+    }//GEN-LAST:event_PeralatanMenyertaiKeyPressed
+
+    private void DiagnosaUtamaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosaUtamaKeyPressed
+        Valid.pindah(evt,MetodePemindahan,KdDokter);
+    }//GEN-LAST:event_DiagnosaUtamaKeyPressed
+
+    private void ProsedurDilakukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ProsedurDilakukanKeyPressed
+        Valid.pindah2(evt,KdDokter,ObatYangDiberikan);
+    }//GEN-LAST:event_ProsedurDilakukanKeyPressed
+
+    private void ObatYangDiberikanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ObatYangDiberikanKeyPressed
+        Valid.pindah2(evt,ProsedurDilakukan,PemeriksaanPenunjang);
+    }//GEN-LAST:event_ObatYangDiberikanKeyPressed
+
+    private void PemeriksaanPenunjangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PemeriksaanPenunjangKeyPressed
+        Valid.pindah2(evt,ObatYangDiberikan,PeralatanMenyertai);
+    }//GEN-LAST:event_PemeriksaanPenunjangKeyPressed
+
+    private void IndikasiPindahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IndikasiPindahActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_IndikasiPindahActionPerformed
+
+    private void IndikasiPindahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_IndikasiPindahKeyPressed
+        Valid.pindah(evt,TanggalPindah,KeteranganIndikasiPindahRuang);
+    }//GEN-LAST:event_IndikasiPindahKeyPressed
+
+    private void AsalRuangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AsalRuangKeyPressed
+        Valid.pindah(evt,KeteranganIndikasiPindahRuang,RuangSelanjutnya);
+    }//GEN-LAST:event_AsalRuangKeyPressed
+
+    private void MetodePemindahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MetodePemindahanKeyPressed
+        Valid.pindah(evt,RuangSelanjutnya,DiagnosaUtama);
+    }//GEN-LAST:event_MetodePemindahanKeyPressed
+
+    private void NamaMenyetujuiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaMenyetujuiKeyPressed
+        Valid.pindah(evt,MenyetujuiPemindahan,HubunganMenyetujui);
+    }//GEN-LAST:event_NamaMenyetujuiKeyPressed
+
+    private void HubunganMenyetujuiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_HubunganMenyetujuiKeyPressed
+        Valid.pindah(evt,NamaMenyetujui,KeadaanUmumSebelumTransfer);
+    }//GEN-LAST:event_HubunganMenyetujuiKeyPressed
+
+    private void KeluhanUtamaSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluhanUtamaSebelumTransferKeyPressed
+        Valid.pindah2(evt,SuhuSebelumTransfer,KeadaanUmumSetelahTransfer);
+    }//GEN-LAST:event_KeluhanUtamaSebelumTransferKeyPressed
+
+    private void KeadaanUmumSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeadaanUmumSebelumTransferKeyPressed
+        Valid.pindah(evt,HubunganMenyetujui,TDSebelumTransfer);
+    }//GEN-LAST:event_KeadaanUmumSebelumTransferKeyPressed
+
+    private void TDSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TDSebelumTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TDSebelumTransferActionPerformed
+
+    private void TDSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TDSebelumTransferKeyPressed
+        Valid.pindah(evt,KeadaanUmumSebelumTransfer,NadiSebelumTransfer);
+    }//GEN-LAST:event_TDSebelumTransferKeyPressed
+
+    private void NadiSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NadiSebelumTransferKeyPressed
+        Valid.pindah(evt,TDSebelumTransfer,RRSebelumTransfer);
+    }//GEN-LAST:event_NadiSebelumTransferKeyPressed
+
+    private void RRSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RRSebelumTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RRSebelumTransferActionPerformed
+
+    private void RRSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RRSebelumTransferKeyPressed
+        Valid.pindah(evt,NadiSebelumTransfer,SuhuSebelumTransfer);
+    }//GEN-LAST:event_RRSebelumTransferKeyPressed
+
+    private void SuhuSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SuhuSebelumTransferKeyPressed
+        Valid.pindah(evt,RRSebelumTransfer,KeluhanUtamaSebelumTransfer);
+    }//GEN-LAST:event_SuhuSebelumTransferKeyPressed
+
+    private void KeadaanUmumSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeadaanUmumSetelahTransferKeyPressed
+        Valid.pindah(evt,KeluhanUtamaSebelumTransfer,TDSetelahTransfer);
+    }//GEN-LAST:event_KeadaanUmumSetelahTransferKeyPressed
+
+    private void TDSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TDSetelahTransferKeyPressed
+        Valid.pindah(evt,KeadaanUmumSetelahTransfer,NadiSetelahTransfer);
+    }//GEN-LAST:event_TDSetelahTransferKeyPressed
+
+    private void KeluhanUtamaSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluhanUtamaSetelahTransferKeyPressed
+        Valid.pindah2(evt,SuhuSetelahTransfer,BtnDokter);
+    }//GEN-LAST:event_KeluhanUtamaSetelahTransferKeyPressed
+
+    private void NadiSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NadiSetelahTransferKeyPressed
+        Valid.pindah(evt,TDSetelahTransfer,RRSetelahTransfer);
+    }//GEN-LAST:event_NadiSetelahTransferKeyPressed
+
+    private void RRSetelahTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RRSetelahTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RRSetelahTransferActionPerformed
+
+    private void RRSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RRSetelahTransferKeyPressed
+        Valid.pindah(evt,NadiSetelahTransfer,SuhuSetelahTransfer);
+    }//GEN-LAST:event_RRSetelahTransferKeyPressed
+
+    private void SuhuSetelahTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SuhuSetelahTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SuhuSetelahTransferActionPerformed
+
+    private void SuhuSetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SuhuSetelahTransferKeyPressed
+        Valid.pindah(evt,RRSetelahTransfer,KeluhanUtamaSetelahTransfer);
+    }//GEN-LAST:event_SuhuSetelahTransferKeyPressed
+
+    private void KdPetugasMenyerahkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KdPetugasMenyerahkanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KdPetugasMenyerahkanActionPerformed
+
+    private void NmPetugasMenyerahkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NmPetugasMenyerahkanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NmPetugasMenyerahkanActionPerformed
+
+    private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(petugas.getTable().getSelectedRow()!= -1){
+                        KdPetugasMenyerahkan.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                        NmPetugasMenyerahkan.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                        KdPetugasMenyerahkan.requestFocus();
+                    }
+                    petugas=null;
+                }
+            });
+
+            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            petugas.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.isCek();
+            petugas.emptTeks();
+        }
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
+        petugas.setVisible(true);
+    }//GEN-LAST:event_BtnDokterActionPerformed
+
+    private void BtnDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDokterKeyPressed
+        Valid.pindah(evt,KeluhanUtamaSetelahTransfer,BtnMenerima);
+    }//GEN-LAST:event_BtnDokterKeyPressed
+
+    private void BtnMenerimaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMenerimaActionPerformed
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(petugas.getTable().getSelectedRow()!= -1){
+                        KdPetugasMenerima.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                        NmPetugasMenerima.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                        KdPetugasMenerima.requestFocus();
+                    }
+                    petugas=null;
+                }
+            });
+
+            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            petugas.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.isCek();
+            petugas.emptTeks();
+        }
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
+        petugas.setVisible(true);
+    }//GEN-LAST:event_BtnMenerimaActionPerformed
+
+    private void BtnMenerimaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnMenerimaKeyPressed
+        Valid.pindah(evt,KeluhanUtamaSetelahTransfer,BtnSimpan);
+    }//GEN-LAST:event_BtnMenerimaKeyPressed
+
+    private void ResikoJatuhActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResikoJatuhActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ResikoJatuhActionPerformed
+
+    private void TDSaatTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TDSaatTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TDSaatTransferActionPerformed
+
+    private void RiwayatAlergiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RiwayatAlergiKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RiwayatAlergiKeyPressed
+
+    private void CatatanKhususActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CatatanKhususActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CatatanKhususActionPerformed
+
+    private void CatatanKhususKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CatatanKhususKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CatatanKhususKeyPressed
+
+    private void KewaspadaanTransmisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KewaspadaanTransmisiKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KewaspadaanTransmisiKeyPressed
+
+    private void KdPetugasMenyetujuiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KdPetugasMenyetujuiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KdPetugasMenyetujuiActionPerformed
+
+    private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NmDokterKeyPressed
+
+    private void KdDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KdDokterActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KdDokterActionPerformed
+
+    private void KdDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KdDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KdDokterKeyPressed
+
+    private void BtnDpjpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDpjpActionPerformed
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        KdDokter.requestFocus();
+                    }
+                    dokter=null;
+                }
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (dokter == null) return;
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+            dokter.emptTeks();
+        }
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
+        dokter.setVisible(true);
+    }//GEN-LAST:event_BtnDpjpActionPerformed
+
+    private void BtnDpjpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDpjpKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnDpjpKeyPressed
+
+    private void BtnMenyetujuiPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMenyetujuiPetugasActionPerformed
+        if (pegawai == null || !pegawai.isDisplayable()) {
+            pegawai=new DlgCariPegawai(null,false);
+            pegawai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pegawai.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pegawai.getTable().getSelectedRow()!= -1){
+                        KdPetugasMenyetujui.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),0).toString());
+                        NmPetugasMenyetujui.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),1).toString());
+                        KdPetugasMenyetujui.requestFocus();
+                    }
+                    pegawai=null;
+                }
+            });
+
+            pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pegawai.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (pegawai == null) return;
+        if (!pegawai.isVisible()) {
+            //pegawai.isCek();
+            pegawai.emptTeks();
+        }
+        if (pegawai.isVisible()) {
+            pegawai.toFront();
+            return;
+        }
+        pegawai.setVisible(true);
+    }//GEN-LAST:event_BtnMenyetujuiPetugasActionPerformed
+
+    private void BtnMenyetujuiPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnMenyetujuiPetugasKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnMenyetujuiPetugasKeyPressed
 
     private void GDASebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_GDASebelumTransferKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_GDASebelumTransferKeyPressed
+
+    private void SPOSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SPOSebelumTransferActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SPOSebelumTransferActionPerformed
 
     private void SPOSebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SPOSebelumTransferKeyPressed
         // TODO add your handling code here:
@@ -2991,33 +2901,25 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_SkalaNyeriSetelahTransferKeyPressed
 
+    private void TinggiSbTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TinggiSbTActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TinggiSbTActionPerformed
+
     private void TinggiSbTKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TinggiSbTKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_TinggiSbTKeyPressed
-
-    private void SPOSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SPOSebelumTransferActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_SPOSebelumTransferActionPerformed
-
-    private void RRSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RRSebelumTransferActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_RRSebelumTransferActionPerformed
 
     private void BeratStTKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BeratStTKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_BeratStTKeyPressed
 
-    private void TinggiSbTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TinggiSbTActionPerformed
+    private void BeratSbTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BeratSbTActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_TinggiSbTActionPerformed
+    }//GEN-LAST:event_BeratSbTActionPerformed
 
     private void BeratSbTKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BeratSbTKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_BeratSbTKeyPressed
-
-    private void SuhuSetelahTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SuhuSetelahTransferActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_SuhuSetelahTransferActionPerformed
 
     private void TinggiStTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TinggiStTActionPerformed
         // TODO add your handling code here:
@@ -3027,30 +2929,35 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_TinggiStTKeyPressed
 
-    private void BeratSbTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BeratSbTActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BeratSbTActionPerformed
+    private void MnCetakTransferPasienAntarRuangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakTransferPasienAntarRuangActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("tanggal_pindah",tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+            param.put("no_rawat",TNoRw.getText());
 
-    private void BtnMenyetujuiPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnMenyetujuiPetugasKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BtnMenyetujuiPetugasKeyPressed
+            //finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+            //param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
 
-    private void BtnMenyetujuiPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMenyetujuiPetugasActionPerformed
-        pilihan=1;
-        //        pegawai.isCek();
-        pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
-        pegawai.setVisible(true);
-    }//GEN-LAST:event_BtnMenyetujuiPetugasActionPerformed
-
-    private void RRSetelahTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RRSetelahTransferActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_RRSetelahTransferActionPerformed
-
-    private void TDSebelumTransferActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TDSebelumTransferActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TDSebelumTransferActionPerformed
+            Valid.MyReportqry("rptTransferAntarRuang.jasper","report","::[ Lembar Transfer Pasien Antar Ruang ]::",
+                "SELECT petugas_menerima.nama as menerima, petugas_menyerahkan.nama as menyerahkan, pasien.no_rkm_medis, pasien.nm_pasien, pasien.tgl_lahir ,reg_periksa.no_rawat, transfer_pasien_antar_ruang.asal_ruang, transfer_pasien_antar_ruang.diagnosa_utama, transfer_pasien_antar_ruang.indikasi_pindah_ruang, "
+                + "transfer_pasien_antar_ruang.keadaan_umum_sebelum_transfer AS ku_sbtf, transfer_pasien_antar_ruang.keadaan_umum_sesudah_transfer as ku_sttf, transfer_pasien_antar_ruang.keluhan_utama_sebelum_transfer as ku_sb_tf,transfer_pasien_antar_ruang.keluhan_utama_sesudah_transfer as ku_st_tf, transfer_pasien_antar_ruang.metode_pemindahan_pasien,transfer_pasien_antar_ruang.nadi_sebelum_transfer as nadi_sb_tf,transfer_pasien_antar_ruang.nadi_sesudah_transfer as nadi_st_tf, "
+                + "transfer_pasien_antar_ruang.obat_yang_telah_diberikan,transfer_pasien_antar_ruang.pemeriksaan_penunjang_yang_dilakukan,transfer_pasien_antar_ruang.prosedur_yang_sudah_dilakukan, transfer_pasien_antar_ruang.rr_sebelum_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer, transfer_pasien_antar_ruang.ruang_selanjutnya, transfer_pasien_antar_ruang.suhu_sebelum_transfer as suhu_sbtf,transfer_pasien_antar_ruang.suhu_sesudah_transfer as suhu_sttf,transfer_pasien_antar_ruang.berat_badan_sbt,transfer_pasien_antar_ruang.tinggi_badan_sbt,transfer_pasien_antar_ruang.berat_badan_stt,transfer_pasien_antar_ruang.tinggi_badan_stt, "
+                + "transfer_pasien_antar_ruang.tanggal_masuk, transfer_pasien_antar_ruang.tanggal_pindah, transfer_pasien_antar_ruang.td_sebelum_transfer as td_sb_tf, transfer_pasien_antar_ruang.td_sesudah_transfer as td_st_tf,transfer_pasien_antar_ruang.dpjp,transfer_pasien_antar_ruang.ruang_selanjutnya, transfer_pasien_antar_ruang.peralatan_yang_menyertai as alat, transfer_pasien_antar_ruang.perawatan_isolasi as iso, transfer_pasien_antar_ruang.kewaspadaan_transmisi as transmisi, "
+                + "transfer_pasien_antar_ruang.keadaan_saat_transfer as saat_tf, transfer_pasien_antar_ruang.rr_sebelum_transfer as rr_sb_tf, transfer_pasien_antar_ruang.rr_sesudah_transfer as rr_st_tf,petugas_menyetujui.nama as menyetujui,dpj.nm_dokter as nm_dpjp,transfer_pasien_antar_ruang.keterangan_peralatan_yang_menyertai as keterangan_alat, "
+                + "transfer_pasien_antar_ruang.suhu_sebelum_transfer as suhu_sb_tf,transfer_pasien_antar_ruang.suhu_sesudah_transfer as suhu_st_tf,transfer_pasien_antar_ruang.resiko_jatuh, transfer_pasien_antar_ruang.riwayat_alergi,transfer_pasien_antar_ruang.gda_sebelum_transfer as gda_SbT, transfer_pasien_antar_ruang.spo_sebelum_transfer as spo_SbT,transfer_pasien_antar_ruang.skala_nyeri_sebelum_transfer as sn_SbT,transfer_pasien_antar_ruang.gda_sesudah_transfer as gda_Stt,transfer_pasien_antar_ruang.spo_sesudah_transfer as spo_Stt,transfer_pasien_antar_ruang.skala_nyeri_sesudah_transfer as sn_Stt, "
+                + "transfer_pasien_antar_ruang.catatan_khusus, transfer_pasien_antar_ruang.nip_menerima,transfer_pasien_antar_ruang.nip_menyerahkan FROM transfer_pasien_antar_ruang INNER JOIN reg_periksa ON reg_periksa.no_rawat = transfer_pasien_antar_ruang.no_rawat INNER JOIN pasien ON pasien.no_rkm_medis = reg_periksa.no_rkm_medis inner join petugas as petugas_menerima on petugas_menerima.nip = transfer_pasien_antar_ruang.nip_menerima inner join petugas as petugas_menyerahkan on petugas_menyerahkan.nip=transfer_pasien_antar_ruang.nip_menyerahkan "
+                + "inner join pegawai as petugas_menyetujui on petugas_menyetujui.nik=transfer_pasien_antar_ruang.nip_menyetujui inner join dokter as dpj on dpj.kd_dokter=transfer_pasien_antar_ruang.dpjp "
+                //+ "WHERE transfer_pasien_antar_ruang.no_rawat='"+TNoRw.getText()+"' and transfer_pasien_antar_ruang.tanggal_pindah='"+Tgl.getText()+"' ",param);
+            + "WHERE transfer_pasien_antar_ruang.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' and transfer_pasien_antar_ruang.tanggal_pindah='"+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"'" ,param);
+        }
+    }//GEN-LAST:event_MnCetakTransferPasienAntarRuangActionPerformed
 
     /**
     * @param args the command line arguments
@@ -3237,7 +3144,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
-    public void tampil() {
+    private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
             if(TCari.getText().trim().equals("")){
@@ -3326,7 +3233,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 }   
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    tabMode.addRow(new String[]{
+                    tabMode.addRow(new Object[]{
                          //tambah kewaspadaan_transmisi, perawatan_isolasi, keadaan_saat_transfer, resiko_jatuh, riwayat_alergi, catatan_khusus
                         //ganti diagnosa_skunder menjadi dpjp
                         rs.getString("no_rawat"), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"), rs.getString("tgl_lahir"), rs.getString("jk"), rs.getString("tanggal_masuk"),
@@ -3526,6 +3433,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         TCari.setText(norwt);
         DTPCari2.setDate(tgl2);    
         isRawat(); 
+        runBackground(() ->tampil());
     }
     
     public void isCek(){
@@ -3701,5 +3609,37 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 System.out.println("Notif : "+e);
             }
         }
+    }
+    
+    private void runBackground(Runnable task) {
+        if (ceksukses) return;
+        if (executor.isShutdown() || executor.isTerminated()) return;
+        if (!isDisplayable()) return;
+
+        ceksukses = true;
+        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+        try {
+            executor.submit(() -> {
+                try {
+                    task.run();
+                } finally {
+                    ceksukses = false;
+                    SwingUtilities.invokeLater(() -> {
+                        if (isDisplayable()) {
+                            setCursor(Cursor.getDefaultCursor());
+                        }
+                    });
+                }
+            });
+        } catch (RejectedExecutionException ex) {
+            ceksukses = false;
+        }
+    }
+    
+    @Override
+    public void dispose() {
+        executor.shutdownNow();
+        super.dispose();
     }
 }
