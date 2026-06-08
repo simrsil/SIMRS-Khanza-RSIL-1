@@ -194,7 +194,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kddrumum.setDocument(new batasInput((byte)20).getKata(kddrumum));      
         PreOp.setDocument(new batasInput((int)100).getKata(PreOp));      
         PostOp.setDocument(new batasInput((int)100).getKata(PostOp));    
-        NomorImplant.setDocument(new batasInput((int)50).getKata(NomorImplant));      
+        //NomorImplant.setDocument(new batasInput((int)50).getKata(NomorImplant));      
         Jaringan.setDocument(new batasInput((int)100).getKata(Jaringan));
         Laporan.setDocument(new batasInput((int)8000).getKata(Laporan));
         
@@ -362,8 +362,6 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         Laporan = new widget.TextArea();
         jLabel10 = new widget.Label();
         btnTemplate = new widget.Button();
-        jLabel11 = new widget.Label();
-        NomorImplant = new widget.TextBox();
         jLabel13 = new widget.Label();
         NamaOperasi = new widget.TextBox();
         jLabel16 = new widget.Label();
@@ -1727,21 +1725,6 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         });
         FormInput.add(btnTemplate);
         btnTemplate.setBounds(479, 460, 28, 23);
-
-        jLabel11.setText("Nomor Implan :");
-        jLabel11.setName("jLabel11"); // NOI18N
-        FormInput.add(jLabel11);
-        jLabel11.setBounds(410, 680, 145, 23);
-
-        NomorImplant.setHighlighter(null);
-        NomorImplant.setName("NomorImplant"); // NOI18N
-        NomorImplant.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NomorImplantKeyPressed(evt);
-            }
-        });
-        FormInput.add(NomorImplant);
-        NomorImplant.setBounds(560, 680, 256, 23);
 
         jLabel13.setText("Nama Operasi :");
         jLabel13.setName("jLabel13"); // NOI18N
@@ -3407,7 +3390,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }//GEN-LAST:event_JaringanKeyPressed
 
     private void DikirimPAKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DikirimPAKeyPressed
-        Valid.pindah(evt,Jaringan,NomorImplant);
+        //Valid.pindah(evt,Jaringan,NomorImplant);
     }//GEN-LAST:event_DikirimPAKeyPressed
 
     private void BtnOperator1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnOperator1KeyPressed
@@ -3457,10 +3440,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         template.setLocationRelativeTo(internalFrame1);
         template.setVisible(true);
     }//GEN-LAST:event_btnTemplateActionPerformed
-
-    private void NomorImplantKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NomorImplantKeyPressed
-        Valid.pindah(evt,DikirimPA,Laporan);
-    }//GEN-LAST:event_NomorImplantKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(akuntindakanoperasi.getSuspen_Piutang_Operasi_Ralan().equals("")||akuntindakanoperasi.getSuspen_Piutang_Operasi_Ranap().equals("")){
@@ -3612,7 +3591,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.TextArea Laporan;
     private widget.TextBox NamaOperasi;
     private widget.TextBox NoImplan;
-    private widget.TextBox NomorImplant;
     private javax.swing.JPanel PanelInput;
     private javax.swing.JPopupMenu Popup;
     private widget.TextBox PostOp;
@@ -3646,7 +3624,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.InternalFrame internalFrame1;
     private javax.swing.JLabel jLabel1;
     private widget.Label jLabel10;
-    private widget.Label jLabel11;
     private widget.Label jLabel12;
     private widget.Label jLabel13;
     private widget.Label jLabel14;
