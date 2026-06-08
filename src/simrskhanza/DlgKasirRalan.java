@@ -315,7 +315,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
 
         tbKasirRalan.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbKasirRalan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        //CUSTOM
+        //CUSTOM RSIL
         tbKasirRalan.getTableHeader().setReorderingAllowed(false);
 
         for (i = 0; i < 20; i++) {
@@ -7681,14 +7681,14 @@ private void MnBillingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     billing.setLocationRelativeTo(internalFrame1);
                                 }
                                 if (billing == null) return;
-                                if (!billing.isVisible()) {
+                                //if (!billing.isVisible()) {
                                     billing.TNoRw.setText(TNoRw.getText());  
                                     billing.isCek();
                                     billing.isRawat(); 
                                     if(sudah>0){
                                         billing.setPiutang();
                                     }
-                                }  
+                                //}  
                                 if (billing.isVisible()) {
                                     billing.toFront();
                                     return;
@@ -7725,11 +7725,11 @@ private void MnBillingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 billing.setLocationRelativeTo(internalFrame1);
                             }
                             if (billing == null) return;
-                            if (!billing.isVisible()) {
+                            //if (!billing.isVisible()) {
                                 billing.TNoRw.setText(TNoRw.getText());  
                                 billing.isCek();
                                 billing.isRawat(); 
-                            }  
+                            //}  
                             if (billing.isVisible()) {
                                 billing.toFront();
                                 return;
@@ -7807,6 +7807,7 @@ private void MnDataRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                             @Override
                             public void windowClosed(WindowEvent e) {
                                 formrawatjalan=null;
+                                tampilkasir();//CUSTOM RSIL, ke refresh ketika sudah dijadikan rawat jalan
                             }
                         });
 
@@ -9758,14 +9759,14 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                                         billing.setLocationRelativeTo(internalFrame1);
                                     }
                                     if (billing == null) return;
-                                    if (!billing.isVisible()) {
+                                    //if (!billing.isVisible()) {
                                         billing.TNoRw.setText(tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),10).toString());  
                                         billing.isCek();
                                         billing.isRawat(); 
                                         if(sudah>0){
                                             billing.setPiutang();
                                         }
-                                    }  
+                                    //}  
                                     if (billing.isVisible()) {
                                         billing.toFront();
                                         return;
@@ -9791,11 +9792,11 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                                     billing.setLocationRelativeTo(internalFrame1);
                                 }
                                 if (billing == null) return;
-                                if (!billing.isVisible()) {
+                                //if (!billing.isVisible()) {
                                     billing.TNoRw.setText(tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),10).toString());  
                                     billing.isCek();
                                     billing.isRawat(); 
-                                }  
+                                //}  
                                 if (billing.isVisible()) {
                                     billing.toFront();
                                     return;
