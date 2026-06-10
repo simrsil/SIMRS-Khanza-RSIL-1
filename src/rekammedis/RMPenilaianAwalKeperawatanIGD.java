@@ -6518,7 +6518,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         + "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"
                         + "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"
                         + "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,penilaian_awal_keperawatan_igd.sg_anak1,penilaian_awal_keperawatan_igd.nilai_sg_anak1,penilaian_awal_keperawatan_igd.sg_anak2,penilaian_awal_keperawatan_igd.nilai_sg_anak2,penilaian_awal_keperawatan_igd.sg_anak3,penilaian_awal_keperawatan_igd.nilai_sg_anak3,penilaian_awal_keperawatan_igd.sg_anak4,penilaian_awal_keperawatan_igd.nilai_sg_anak4,penilaian_awal_keperawatan_igd.total_nilai_anak,penilaian_awal_keperawatan_igd.sg_dewasa1,penilaian_awal_keperawatan_igd.nilai_sg_dewasa1,penilaian_awal_keperawatan_igd.sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_total_dewasa,penilaian_awal_keperawatan_igd.informasi_perencanaan_pulang,"
-                        + "penilaian_awal_keperawatan_igd.tanggal_pulang,penilaian_awal_keperawatan_igd.kondisi_saat_pulang,penilaian_awal_keperawatan_igd.perawatan_lanjutan,penilaian_awal_keperawatan_igd.lama_ratarata,penilaian_awal_keperawatan_igd.tanggal_pulang,penilaian_awal_keperawatan_igd.kondisi_saat_pulang,penilaian_awal_keperawatan_igd.perawatan_lanjutan,"
+                        + "penilaian_awal_keperawatan_igd.lama_ratarata,penilaian_awal_keperawatan_igd.tanggal_pulang,penilaian_awal_keperawatan_igd.kondisi_saat_pulang,penilaian_awal_keperawatan_igd.perawatan_lanjutan,"
                         + "penilaian_awal_keperawatan_igd.cara_transportasi,penilaian_awal_keperawatan_igd.transportasi_digunakan,"
                         + "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.status_rawat,penilaian_awal_keperawatan_igd.indikasi_rujuk,penilaian_awal_keperawatan_igd.meninggal_jam,penilaian_awal_keperawatan_igd.status_pelayanan,penilaian_awal_keperawatan_igd.dpjp,penilaian_awal_keperawatan_igd.pendidikan_kesehatan,dokter.nm_dokter,penilaian_awal_keperawatan_igd.status_pulang,penilaian_awal_keperawatan_igd.transportasi_pulang,penilaian_awal_keperawatan_igd.nip,petugas.nama "
                         + "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
@@ -6555,7 +6555,10 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         + "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "
                         + "left join dokter on penilaian_awal_keperawatan_igd.dpjp=dokter.kd_dokter "
                         + "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where "
-                        + "penilaian_awal_keperawatan_igd.tanggal between ? and ? order by penilaian_awal_keperawatan_igd.tanggal");
+                        +  "penilaian_awal_keperawatan_igd.tanggal between ? and ? and "+
+                        "(reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
+                        "penilaian_awal_keperawatan_igd.nip like ? or petugas.nama like ?) "+
+                        "order by penilaian_awal_keperawatan_igd.tanggal");
             }
 
             try {
