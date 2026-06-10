@@ -4360,35 +4360,65 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }
 
     private void panggilform() {
+//        if (obatralan == null || !obatralan.isDisplayable()) {
+//            obatralan=new DlgCariObat(null,false);
+//            obatralan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+//            obatralan.addWindowListener(new WindowAdapter() {
+//                @Override
+//                public void windowClosed(WindowEvent e) {
+//                    TeksKosong();
+//                    if(obatralan.sukses==true){
+//                        tbResepRalan.setValueAt("Sudah Terlayani",baris, 7);
+//                    }
+//                    obatralan=null;
+//                }
+//            }); 
+//
+//            obatralan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+//            obatralan.setLocationRelativeTo(internalFrame1);
+//        }
+//        if (obatralan == null) return;
+//        if (!obatralan.isVisible()) {
+//            obatralan.setNoRm(NoRawat,NoRM,Pasien,TglPeresepan,JamPeresepan);
+//            obatralan.isCek();
+//            obatralan.tampilobat3(NoResep); 
+//        }
+//
+//        if (obatralan.isVisible()) {
+//            obatralan.toFront();
+//            return;
+//        }
+//        obatralan.setVisible(true); 
         if (obatralan == null || !obatralan.isDisplayable()) {
-            obatralan=new DlgCariObat(null,false);
+            obatralan = new DlgCariObat(null, false);
             obatralan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             obatralan.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     TeksKosong();
-                    if(obatralan.sukses==true){
-                        tbResepRalan.setValueAt("Sudah Terlayani",baris, 7);
+                    if (obatralan.sukses == true) {
+                        tbResepRalan.setValueAt("Sudah Terlayani", baris, 7);
                     }
-                    obatralan=null;
+                    obatralan = null;
                 }
-            }); 
-
-            obatralan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            });
+            obatralan.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
             obatralan.setLocationRelativeTo(internalFrame1);
         }
-        if (obatralan == null) return;
-        if (!obatralan.isVisible()) {
-            obatralan.setNoRm(NoRawat,NoRM,Pasien,TglPeresepan,JamPeresepan);
-            obatralan.isCek();
-            obatralan.tampilobat3(NoResep); 
+        if (obatralan == null) {
+            return;
         }
+
+// Selalu update data terbaru sebelum tampil
+        obatralan.setNoRm(NoRawat, NoRM, Pasien, TglPeresepan, JamPeresepan);
+        obatralan.isCek();
+        obatralan.tampilobat3(NoResep);
 
         if (obatralan.isVisible()) {
             obatralan.toFront();
             return;
         }
-        obatralan.setVisible(true); 
+        obatralan.setVisible(true);
     }
     
     private void TeksKosong(){
@@ -4407,40 +4437,82 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }
     
     private void panggilform2() {
-        kamar=KodeRuang;
-        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kamar);
-        if(bangsal.equals("")){
-            if(lokasidepoutama.getDepoDefault().equals("")){
+//        kamar=KodeRuang;
+//        bangsal=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",kamar);
+//        if(bangsal.equals("")){
+//            if(lokasidepoutama.getDepoDefault().equals("")){
+//                lokasidepoutama.SetLokasiDepoUtama();
+//            }
+//            if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
+//                akses.setkdbangsal(kamar);
+//            }else{
+//                akses.setkdbangsal(lokasidepoutama.getDepoDefault());
+//            }
+//        }else{
+//            akses.setkdbangsal(bangsal);
+//        }
+//        if (obatranap == null || !obatranap.isDisplayable()) {
+//            obatranap=new DlgCariObat2(null,false);
+//            obatranap.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+//            obatranap.addWindowListener(new WindowAdapter() {
+//                @Override
+//                public void windowClosed(WindowEvent e) {
+//                    TeksKosong();
+//                    obatranap=null;
+//                }
+//            }); 
+//
+//            obatranap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+//            obatranap.setLocationRelativeTo(internalFrame1);
+//        }
+//        if (obatranap == null) return;
+//        if (!obatranap.isVisible()) {
+//            obatranap.setNoRm(NoRawat,NoRM,Pasien,Valid.SetTgl2(TglPeresepan));
+//            obatranap.isCek();
+//            obatranap.tampilobat3(NoResep);  
+//        }
+//
+//        if (obatranap.isVisible()) {
+//            obatranap.toFront();
+//            return;
+//        }
+//        obatranap.setVisible(true);
+
+        kamar = KodeRuang;
+        bangsal = Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?", kamar);
+        if (bangsal.equals("")) {
+            if (lokasidepoutama.getDepoDefault().equals("")) {
                 lokasidepoutama.SetLokasiDepoUtama();
             }
-            if(lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")){
+            if (lokasidepoutama.getAsalStok().equals("Gunakan Stok Bangsal")) {
                 akses.setkdbangsal(kamar);
-            }else{
+            } else {
                 akses.setkdbangsal(lokasidepoutama.getDepoDefault());
             }
-        }else{
+        } else {
             akses.setkdbangsal(bangsal);
         }
         if (obatranap == null || !obatranap.isDisplayable()) {
-            obatranap=new DlgCariObat2(null,false);
+            obatranap = new DlgCariObat2(null, false);
             obatranap.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             obatranap.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     TeksKosong();
-                    obatranap=null;
+                    obatranap = null;
                 }
-            }); 
-
-            obatranap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            });
+            obatranap.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
             obatranap.setLocationRelativeTo(internalFrame1);
         }
-        if (obatranap == null) return;
-        if (!obatranap.isVisible()) {
-            obatranap.setNoRm(NoRawat,NoRM,Pasien,Valid.SetTgl2(TglPeresepan));
-            obatranap.isCek();
-            obatranap.tampilobat3(NoResep);  
+        if (obatranap == null) {
+            return;
         }
+
+        // Selalu update data terbaru sebelum tampil
+        obatranap.setNoRm(NoRawat, NoRM, Pasien, Valid.SetTgl2(TglPeresepan));
+        obatranap.isCek();
+        obatranap.tampilobat3(NoResep);
 
         if (obatranap.isVisible()) {
             obatranap.toFront();
