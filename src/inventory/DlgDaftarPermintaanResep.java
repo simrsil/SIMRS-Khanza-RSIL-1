@@ -4096,7 +4096,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }
     
     public void isCek(){
-        BtnEdit.setEnabled(akses.getresep_dokter());
+        //CUSTOM RSIL
+        //BtnEdit.setEnabled(akses.getresep_dokter());
+        BtnEdit.setEnabled(akses.gettelaah_resep());
+        BtnHapus.setEnabled(akses.gettelaah_resep());
+        //
         BtnPrint.setEnabled(akses.getresep_dokter());
         BtnRekap.setEnabled(akses.getresep_obat());
         BtnPiutangObat.setEnabled(akses.getpiutang_obat());
@@ -4106,7 +4110,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         BtnSEPBPJS.setEnabled(akses.getbpjs_sep()); 
         BtnResepLuar.setEnabled(akses.getresep_luar()); 
         BtnObat23HariBPJS.setEnabled(akses.getbpjs_obat_23hari_apotek()); 
-        BtnTelaahResep.setEnabled(akses.gettelaah_resep()); 
+        BtnTelaahResep.setEnabled(akses.gettelaah_resep());
+        
+        
     }
     
     public void setCari(String cari){
