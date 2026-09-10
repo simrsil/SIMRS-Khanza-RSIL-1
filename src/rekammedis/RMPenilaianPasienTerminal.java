@@ -170,12 +170,11 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
 
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
-        KdDokter.setDocument(new batasInput((int)500).getKata(KdDokter));
-        FaktorGejala.setDocument(new batasInput((int)500).getKata(FaktorGejala));
-        PerawatanLanjutan.setDocument(new batasInput((int)500).getKata(PerawatanLanjutan));
-        KetNyeri.setDocument(new batasInput((byte)8).getKata(KetNyeri));
-        DukunganPelayanan.setDocument(new batasInput((byte)5).getKata(DukunganPelayanan));
-        AlternatifPelayanan.setDocument(new batasInput((byte)5).getKata(AlternatifPelayanan));
+//        KdDokter.setDocument(new batasInput((byte)500).getKata(KdDokter));
+//        PerawatanLanjutan.setDocument(new batasInput((byte)150).getKata(PerawatanLanjutan));
+//        FaktorGejala.setDocument(new batasInput((byte)100).getKata(FaktorGejala));
+//        DukunganPelayanan.setDocument(new batasInput((byte)200).getKata(DukunganPelayanan));
+//        AlternatifPelayanan.setDocument(new batasInput((byte)200).getKata(AlternatifPelayanan));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         ChkInput.setSelected(false);
@@ -528,7 +527,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "20-05-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-06-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -542,7 +541,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "20-05-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-06-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -664,7 +663,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         TPasien.setBounds(336, 10, 285, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "20-05-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-06-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setOpaque(false);
@@ -1260,7 +1259,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         FormInput.add(jLabel81);
         jLabel81.setBounds(40, 620, 210, 20);
 
-        ReaksiKeluarga.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Marah", "Letih/lelah", "Gangguan Tidur", "Rasa Bersalah", "Penurunan Konsentrasi", "Penurunan Konsentrasi", "Perubahan Kebiasaan Pada Pola Komunikasi", "Ketidakmampuan Peran Yang Diharapkan", "Keluarga Kurang Berpartisipasi Membuat Keputusan dalam Perawatan Pasien", "Keluarga Kurang Berkomunikasi Dengan Pasien" }));
+        ReaksiKeluarga.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Marah", "Letih/lelah", "Gangguan Tidur", "Rasa Bersalah", "Penurunan Konsentrasi", "Perubahan Kebiasaan Pada Pola Komunikasi", "Ketidakmampuan Peran Yang Diharapkan", "Keluarga Kurang Berpartisipasi Membuat Keputusan dalam Perawatan Pasien", "Keluarga Kurang Berkomunikasi Dengan Pasien" }));
         ReaksiKeluarga.setName("ReaksiKeluarga"); // NOI18N
         ReaksiKeluarga.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1366,7 +1365,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         FormInput.add(jLabel88);
         jLabel88.setBounds(480, 880, 60, 20);
 
-        MasalahResiko.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Menyangkal", "Rasa Bersalah", "Sedih / Menangis", "Takut", "Marah", "Ketidakberdayaan" }));
+        MasalahResiko.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Koping Individu Kurang Efektif", "Distress Spiritual" }));
         MasalahResiko.setName("MasalahResiko"); // NOI18N
         MasalahResiko.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1387,7 +1386,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         FormInput.add(jLabel89);
         jLabel89.setBounds(40, 880, 140, 20);
 
-        InformasiResiko.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Menyangkal", "Rasa Bersalah", "Sedih / Menangis", "Takut", "Marah", "Ketidakberdayaan" }));
+        InformasiResiko.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Marah", "Gangguan Tidur", "Perubahan Kebiasaan Pola Komunikasi", "Ketidakmampuan Memenuhi Peran Yang Diharapkan", "Letih/lelah", "Depresi", "Sedih / Menangis", "Penurunan Konsentrasi" }));
         InformasiResiko.setName("InformasiResiko"); // NOI18N
         InformasiResiko.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1460,12 +1459,8 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
             Valid.textKosong(TNoRw,"pasien");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
-        }else if(PerawatanLanjutan.getText().trim().equals("")){
-            Valid.textKosong(PerawatanLanjutan,"Perawatan Lanjutan Dirumah");
-        }else if(AlternatifPelayanan.getText().trim().equals("")){
-            Valid.textKosong(AlternatifPelayanan,"Riwayat Penyakit/Kondisi Sebelumnya");
         }else if(KdDokter.getText().trim().equals("")){
-            Valid.textKosong(KdDokter,"Diagnosa");
+            Valid.textKosong(KdDokter,"Dokter");
         }else{
             if(Sequel.menyimpantf("penilaian_awal_pasien_terminal","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",30,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
@@ -1536,12 +1531,8 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
             Valid.textKosong(TNoRw,"pasien");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
-        }else if(PerawatanLanjutan.getText().trim().equals("")){
-            Valid.textKosong(PerawatanLanjutan,"Perawatan Lanjutan Dirumah");
-        }else if(AlternatifPelayanan.getText().trim().equals("")){
-            Valid.textKosong(AlternatifPelayanan,"Riwayat Penyakit/Kondisi Sebelumnya");
         }else if(KdDokter.getText().trim().equals("")){
-            Valid.textKosong(KdDokter,"Diagnosa");
+            Valid.textKosong(KdDokter,"Dokter");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -2105,25 +2096,23 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
 
     private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
         if (dokter == null || !dokter.isDisplayable()) {
-            dokter = new DlgCariDokter(null, false);
+            dokter=new DlgCariDokter(null,false);
             dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             dokter.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if (dokter.getTable().getSelectedRow() != -1) {
-                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
-                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
-                    }
+                    if(dokter.getTable().getSelectedRow()!= -1){        
+                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    }  
                     BtnDokter.requestFocus();
-                    dokter = null;
+                    dokter=null;
                 }
             });
-            dokter.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             dokter.setLocationRelativeTo(internalFrame1);
-        }
-        if (dokter == null) {
-            return;
-        }
+        }   
+        if (dokter == null) return;
         dokter.isCek();
         if (dokter.isVisible()) {
             dokter.toFront();
