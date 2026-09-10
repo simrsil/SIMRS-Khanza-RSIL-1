@@ -1,9 +1,10 @@
 <?php
 require_once('../../conf/conf.php');
 $nopernyataan           = validTeks4($_POST["nopernyataan"], 20);
-if (file_exists(host() . "/webapps/persetujuantindakan/pages/upload/" . $nopernyataan . "PP.jpeg")) {
-    @unlink(host() . "/webapps/persetujuantindakan/pages/upload/" . $nopernyataan . "PP.jpeg");
+if (file_exists(host() . "/webapps/persetujuantindakan/pages/upload/" . date("Ymd_His") . "_" . $nopernyataan . "PP.jpeg")) {
+    @unlink(host() . "/webapps/persetujuantindakan/pages/upload/" . date("Ymd_His") . "_" . $nopernyataan . "PP.jpeg");
 }
+date_default_timezone_set("Asia/Jakarta");
 
 $tindakan_konfirmasi    = "false";
 $diagnosa_konfirmasi    = "false";
@@ -18,6 +19,9 @@ $lain_lain_konfirmasi   = "false";
 $biaya_konfirmasi       = "false";
 
 $kondisi_konfirmasi     = "false";
+$kemungkinan_hasil_tidak_terduga_konfirmasi = "false";
+$kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi = "false";
+
 
 if (isset($_POST["tindakan_konfirmasi"])) {
     $tindakan_konfirmasi = "true";
@@ -53,7 +57,13 @@ if (isset($_POST["biaya_konfirmasi"])) {
     $biaya_konfirmasi = "true";
 }
 if (isset($_POST["kondisi_konfirmasi"])) {
-    $biaya_konfirmasi = "true";
+    $kondisi_konfirmasi = "true";
+}
+if (isset($_POST["kemungkinan_hasil_tidak_terduga_konfirmasi"])) {
+    $kemungkinan_hasil_tidak_terduga_konfirmasi = "true";
+}
+if (isset($_POST["kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi"])) {
+    $kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi = "true";
 }
 
 $pilihansetuju          = validTeks4($_POST["pilihansetuju"], 20);
@@ -63,7 +73,7 @@ $image_parts            = explode(";base64,", $img);
 $image_type_aux         = explode("image/", $image_parts[0]);
 $image_type             = $image_type_aux[1];
 $image_base64           = base64_decode($image_parts[1]);
-$fileName               = $nopernyataan . "PP.jpeg";
+$fileName               = date("Ymd_His") . "_" . $nopernyataan . "PP.jpeg";
 $file                   = $folderPath . $fileName;
 file_put_contents($file, $image_base64);
 
@@ -71,7 +81,11 @@ Tambah3("bukti_persetujuan_penolakan_tindakan_penerimainformasi", "'" . $noperny
 Ubah2("persetujuan_penolakan_tindakan", "diagnosa_konfirmasi='$diagnosa_konfirmasi',tindakan_konfirmasi='$tindakan_konfirmasi',indikasi_tindakan_konfirmasi='$indikasi_tindakan_konfirmasi',
            tata_cara_konfirmasi='$tata_cara_konfirmasi',tujuan_konfirmasi='$tujuan_konfirmasi',risiko_konfirmasi='$risiko_konfirmasi',komplikasi_konfirmasi='$komplikasi_konfirmasi',
            prognosis_konfirmasi='$prognosis_konfirmasi',alternatif_konfirmasi='$alternatif_konfirmasi',biaya_konfirmasi='$biaya_konfirmasi',lain_lain_konfirmasi='$lain_lain_konfirmasi',
-           pernyataan='$pilihansetuju', kondisi_konfirmasi='$kondisi_konfirmasi' where no_pernyataan='$nopernyataan'");
+           pernyataan='$pilihansetuju', 
+            kondisi_konfirmasi='$kondisi_konfirmasi',
+            kemungkinan_hasil_tidak_terduga_konfirmasi ='$kemungkinan_hasil_tidak_terduga_konfirmasi',
+            kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi ='$kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi'
+           where no_pernyataan='$nopernyataan'");
 ?>
 
 <head>

@@ -1,7 +1,7 @@
 /*
  * By Mas Khanza
  */
-
+// CUSTOM RSIL
 
 package surat;
 
@@ -23,6 +23,9 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate; //--> CUSTOM RSIL
+import java.time.Period; //--> CUSTOM RSIL
+import java.time.ZoneId; //--> CUSTOM RSIL
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -65,6 +68,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     
+    private Date lahir; //--> CUSTOM RSIL
+    private LocalDate today=LocalDate.now(); //--> CUSTOM RSIL
+    private LocalDate birthday; //--> CUSTOM RSIL
+    private Period p; //--> CUSTOM RSIL
+    
     /** Creates new form DlgRujuk
      * @param parent
      * @param modal */
@@ -78,7 +86,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             "Alternatif & Resikonya","Ya/Tidak","Lain-lain","Ya/Tidak","Biaya","Ya/Tidak","Kode Dokter","Nama Dokter","Nip","Saksi II Perawat",
             "Penerima Informasi","Alasan Jika Diwakilkan","J.K. P.I","Tgl.Lahir P.I.","Umur P.I.","Alamat Penerima Informasi", "No.H.P. P.I",
             "Hubungan Dengan Pasien","Pernyataan","Saksi I Keluarga"
-            ,"Kode Pemberi Informasi", "Nama Pemberi Informasi", "Kode Pemberi Form","Nama Pemberi Form", "Kondisi","Ya/Tidak"
+            ,"Kode Pemberi Informasi", "Nama Pemberi Informasi", "Kode Pemberi Form","Nama Pemberi Form", "Kondisi","Ya/Tidak","Kemungkinan Hasil Tidak Terduga","Ya/Tidak","Kemungkinan Hasil Tidak Dilakukan Tindakan","Ya/Tidak","Nama Tindakan","Tanggal Tindakan"
         }){
           @Override 
               public boolean isCellEditable(int rowIndex, int colIndex){
@@ -96,8 +104,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                //CUSTOM RSIL
                 , java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
                 , java.lang.Object.class, java.lang.Boolean.class
+                , java.lang.Object.class, java.lang.Boolean.class
+                , java.lang.Object.class, java.lang.Boolean.class
+                , java.lang.Object.class, java.lang.Object.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -109,7 +121,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 49; i++) {
+        for (i = 0; i < 55; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(95);
@@ -206,11 +218,22 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }else if(i==46){
                 column.setPreferredWidth(150);
             }else if(i==47){
-                column.setPreferredWidth(150);
+                column.setPreferredWidth(50);
             }else if(i==48){
-                column.setPreferredWidth(150);
+                column.setPreferredWidth(200);
+            }else if(i==49){
+                column.setPreferredWidth(50);
+            }else if(i==50){
+                column.setPreferredWidth(200);
+            }else if(i==51){
+                column.setPreferredWidth(50);
+            }else if(i==52){
+                column.setPreferredWidth(200);
+            }else if(i==53){
+                column.setPreferredWidth(50);
+            }else if(i==54){
+                column.setPreferredWidth(50);
             }
-            
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
         
@@ -222,11 +245,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         TataCara.setDocument(new batasInput((int)400).getKata(TataCara));
         Tujuan.setDocument(new batasInput((int)200).getKata(Tujuan));
         Risiko.setDocument(new batasInput((int)200).getKata(Risiko));
-        Komplikasi.setDocument(new batasInput((int)200).getKata(Komplikasi));
+        //Komplikasi.setDocument(new batasInput((int)200).getKata(Komplikasi));
         Prognosis.setDocument(new batasInput((int)200).getKata(Prognosis));
         AlternatifResiko.setDocument(new batasInput((int)200).getKata(AlternatifResiko));
-        LainLain.setDocument(new batasInput((int)200).getKata(LainLain));
-        Biaya.setDocument(new batasInput((byte)12).getOnlyAngka(Biaya));
+        //LainLain.setDocument(new batasInput((int)200).getKata(LainLain));
+        //Biaya.setDocument(new batasInput((byte)12).getOnlyAngka(Biaya));
         AlasanDiwakilkan.setDocument(new batasInput((int)40).getKata(AlasanDiwakilkan));
         PenerimaInformasi.setDocument(new batasInput((int)50).getKata(PenerimaInformasi));
         AlamatPenerima.setDocument(new batasInput((int)100).getKata(AlamatPenerima));
@@ -235,7 +258,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         SaksiKeluarga.setDocument(new batasInput((int)50).getKata(SaksiKeluarga));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
+        //CUSTOM RSIL
         Kondisi.setDocument(new batasInput((int)200).getKata(Kondisi));
+        KemungkinanHasilTidakTerduga.setDocument(new batasInput((int)200).getKata(KemungkinanHasilTidakTerduga));
+        KemungkinanHasilTidakDilakukanTindakan.setDocument(new batasInput((int)200).getKata(KemungkinanHasilTidakDilakukanTindakan));
+        NamaTindakan.setDocument(new batasInput((int)200).getKata(NamaTindakan));
         
         ChkAccor.setSelected(false);
         isPhoto();
@@ -303,7 +330,6 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jLabel11 = new widget.Label();
         jLabel36 = new widget.Label();
         HubunganDenganPasien = new widget.ComboBox();
-        TglPernyataan = new widget.Tanggal();
         jLabel9 = new widget.Label();
         NoPenyataan = new widget.TextBox();
         jSeparator1 = new javax.swing.JSeparator();
@@ -325,19 +351,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         Tujuan = new javax.swing.JTextArea();
         jLabel87 = new widget.Label();
         jLabel88 = new widget.Label();
-        jLabel89 = new widget.Label();
-        scrollPane13 = new widget.ScrollPane();
-        Komplikasi = new javax.swing.JTextArea();
         scrollPane14 = new widget.ScrollPane();
         Prognosis = new javax.swing.JTextArea();
-        jLabel90 = new widget.Label();
         jLabel91 = new widget.Label();
         scrollPane15 = new widget.ScrollPane();
         AlternatifResiko = new javax.swing.JTextArea();
-        scrollPane16 = new widget.ScrollPane();
-        LainLain = new javax.swing.JTextArea();
-        jLabel12 = new widget.Label();
-        Biaya = new widget.TextBox();
         jSeparator2 = new javax.swing.JSeparator();
         jLabel100 = new widget.Label();
         jLabel13 = new widget.Label();
@@ -376,6 +394,17 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane17 = new widget.ScrollPane();
         Kondisi = new javax.swing.JTextArea();
         jSeparator4 = new javax.swing.JSeparator();
+        scrollPane18 = new widget.ScrollPane();
+        KemungkinanHasilTidakTerduga = new javax.swing.JTextArea();
+        jLabel95 = new widget.Label();
+        jLabel96 = new widget.Label();
+        scrollPane19 = new widget.ScrollPane();
+        KemungkinanHasilTidakDilakukanTindakan = new javax.swing.JTextArea();
+        TglPernyataan = new widget.Tanggal();
+        jLabel15 = new widget.Label();
+        NamaTindakan = new widget.TextBox();
+        jLabel16 = new widget.Label();
+        TglTindakan = new widget.Tanggal();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -563,7 +592,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 813));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 880));
+        FormInput.setRequestFocusEnabled(false);
         FormInput.setLayout(null);
 
         jSeparator14.setBackground(new java.awt.Color(239, 244, 234));
@@ -588,7 +618,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane7.setViewportView(Diagnosa);
 
         FormInput.add(scrollPane7);
-        scrollPane7.setBounds(40, 250, 400, 43);
+        scrollPane7.setBounds(450, 180, 400, 43);
 
         TNoRw.setHighlighter(null);
         TNoRw.setName("TNoRw"); // NOI18N
@@ -674,7 +704,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
-        label11.setBounds(465, 40, 57, 23);
+        label11.setBounds(460, 40, 57, 23);
 
         jLabel11.setText("J.K. :");
         jLabel11.setName("jLabel11"); // NOI18N
@@ -684,7 +714,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jLabel36.setText("Alasan Jika Diwakilkan :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
-        jLabel36.setBounds(0, 680, 175, 23);
+        jLabel36.setBounds(10, 660, 175, 23);
 
         HubunganDenganPasien.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Diri Sendiri", "Orang Tua", "Anak", "Saudara Kandung", "Teman", "Lain-lain" }));
         HubunganDenganPasien.setName("HubunganDenganPasien"); // NOI18N
@@ -699,25 +729,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(HubunganDenganPasien);
-        HubunganDenganPasien.setBounds(180, 650, 140, 23);
-
-        TglPernyataan.setForeground(new java.awt.Color(50, 70, 50));
-        TglPernyataan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026" }));
-        TglPernyataan.setDisplayFormat("dd-MM-yyyy");
-        TglPernyataan.setName("TglPernyataan"); // NOI18N
-        TglPernyataan.setOpaque(false);
-        TglPernyataan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TglPernyataanKeyPressed(evt);
-            }
-        });
-        FormInput.add(TglPernyataan);
-        TglPernyataan.setBounds(526, 40, 90, 23);
+        HubunganDenganPasien.setBounds(190, 630, 140, 23);
 
         jLabel9.setText("No.Pernyataan :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(630, 40, 90, 23);
+        jLabel9.setBounds(650, 40, 90, 23);
 
         NoPenyataan.setHighlighter(null);
         NoPenyataan.setName("NoPenyataan"); // NOI18N
@@ -727,7 +744,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(NoPenyataan);
-        NoPenyataan.setBounds(724, 40, 130, 23);
+        NoPenyataan.setBounds(750, 40, 110, 23);
 
         jSeparator1.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator1.setForeground(new java.awt.Color(239, 244, 234));
@@ -746,7 +763,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jLabel82.setText("Diagnosa :");
         jLabel82.setName("jLabel82"); // NOI18N
         FormInput.add(jLabel82);
-        jLabel82.setBounds(40, 230, 150, 23);
+        jLabel82.setBounds(450, 160, 150, 23);
 
         jLabel83.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel83.setText("Tindakan Kedokteran :");
@@ -775,13 +792,13 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jLabel84.setText("Tata Cara :");
         jLabel84.setName("jLabel84"); // NOI18N
         FormInput.add(jLabel84);
-        jLabel84.setBounds(450, 300, 150, 23);
+        jLabel84.setBounds(40, 300, 150, 23);
 
         jLabel85.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel85.setText("Indikasi Tindakan :");
         jLabel85.setName("jLabel85"); // NOI18N
         FormInput.add(jLabel85);
-        jLabel85.setBounds(40, 300, 150, 23);
+        jLabel85.setBounds(40, 370, 150, 23);
 
         scrollPane9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane9.setName("scrollPane9"); // NOI18N
@@ -798,7 +815,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane9.setViewportView(IndikasiTindakan);
 
         FormInput.add(scrollPane9);
-        scrollPane9.setBounds(40, 320, 400, 43);
+        scrollPane9.setBounds(40, 390, 400, 43);
 
         scrollPane10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane10.setName("scrollPane10"); // NOI18N
@@ -815,7 +832,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane10.setViewportView(TataCara);
 
         FormInput.add(scrollPane10);
-        scrollPane10.setBounds(450, 320, 400, 43);
+        scrollPane10.setBounds(40, 320, 400, 43);
 
         jLabel86.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel86.setText("Risiko :");
@@ -855,42 +872,19 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane12.setViewportView(Tujuan);
 
         FormInput.add(scrollPane12);
-        scrollPane12.setBounds(40, 390, 400, 43);
+        scrollPane12.setBounds(450, 320, 400, 43);
 
         jLabel87.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel87.setText("Tujuan :");
         jLabel87.setName("jLabel87"); // NOI18N
         FormInput.add(jLabel87);
-        jLabel87.setBounds(40, 370, 150, 23);
+        jLabel87.setBounds(450, 300, 150, 23);
 
         jLabel88.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel88.setText("Prognosis :");
         jLabel88.setName("jLabel88"); // NOI18N
         FormInput.add(jLabel88);
         jLabel88.setBounds(450, 440, 150, 23);
-
-        jLabel89.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel89.setText("Komplikasi :");
-        jLabel89.setName("jLabel89"); // NOI18N
-        FormInput.add(jLabel89);
-        jLabel89.setBounds(40, 440, 150, 23);
-
-        scrollPane13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane13.setName("scrollPane13"); // NOI18N
-
-        Komplikasi.setColumns(20);
-        Komplikasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        Komplikasi.setRows(5);
-        Komplikasi.setName("Komplikasi"); // NOI18N
-        Komplikasi.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                KomplikasiKeyPressed(evt);
-            }
-        });
-        scrollPane13.setViewportView(Komplikasi);
-
-        FormInput.add(scrollPane13);
-        scrollPane13.setBounds(40, 460, 400, 43);
 
         scrollPane14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane14.setName("scrollPane14"); // NOI18N
@@ -909,17 +903,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         FormInput.add(scrollPane14);
         scrollPane14.setBounds(450, 460, 400, 43);
 
-        jLabel90.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel90.setText("Lain-lain :");
-        jLabel90.setName("jLabel90"); // NOI18N
-        FormInput.add(jLabel90);
-        jLabel90.setBounds(450, 510, 150, 23);
-
         jLabel91.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel91.setText("Alternatif & Resikonya :");
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
-        jLabel91.setBounds(40, 510, 150, 23);
+        jLabel91.setBounds(40, 440, 150, 23);
 
         scrollPane15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane15.setName("scrollPane15"); // NOI18N
@@ -936,57 +924,25 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane15.setViewportView(AlternatifResiko);
 
         FormInput.add(scrollPane15);
-        scrollPane15.setBounds(40, 530, 400, 43);
-
-        scrollPane16.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane16.setName("scrollPane16"); // NOI18N
-
-        LainLain.setColumns(20);
-        LainLain.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        LainLain.setRows(5);
-        LainLain.setName("LainLain"); // NOI18N
-        LainLain.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                LainLainKeyPressed(evt);
-            }
-        });
-        scrollPane16.setViewportView(LainLain);
-
-        FormInput.add(scrollPane16);
-        scrollPane16.setBounds(450, 530, 400, 43);
-
-        jLabel12.setText("Biaya :");
-        jLabel12.setName("jLabel12"); // NOI18N
-        FormInput.add(jLabel12);
-        jLabel12.setBounds(0, 580, 77, 23);
-
-        Biaya.setHighlighter(null);
-        Biaya.setName("Biaya"); // NOI18N
-        Biaya.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BiayaKeyPressed(evt);
-            }
-        });
-        FormInput.add(Biaya);
-        Biaya.setBounds(90, 580, 140, 23);
+        scrollPane15.setBounds(40, 460, 400, 43);
 
         jSeparator2.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator2.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator2.setName("jSeparator2"); // NOI18N
         FormInput.add(jSeparator2);
-        jSeparator2.setBounds(0, 624, 880, 1);
+        jSeparator2.setBounds(0, 730, 880, 1);
 
         jLabel100.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel100.setText("B. PENERIMA INFORMASI");
+        jLabel100.setText("C. PENERIMA INFORMASI");
         jLabel100.setName("jLabel100"); // NOI18N
         FormInput.add(jLabel100);
-        jLabel100.setBounds(10, 630, 180, 23);
+        jLabel100.setBounds(20, 610, 180, 23);
 
         jLabel13.setText("Hubungan Dengan Pasien :");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(0, 650, 175, 23);
+        jLabel13.setBounds(10, 630, 175, 23);
 
         AlasanDiwakilkan.setHighlighter(null);
         AlasanDiwakilkan.setName("AlasanDiwakilkan"); // NOI18N
@@ -996,7 +952,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(AlasanDiwakilkan);
-        AlasanDiwakilkan.setBounds(180, 680, 280, 23);
+        AlasanDiwakilkan.setBounds(190, 660, 280, 23);
 
         PenerimaInformasi.setHighlighter(null);
         PenerimaInformasi.setName("PenerimaInformasi"); // NOI18N
@@ -1006,12 +962,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(PenerimaInformasi);
-        PenerimaInformasi.setBounds(180, 710, 280, 23);
+        PenerimaInformasi.setBounds(190, 690, 280, 23);
 
         jLabel37.setText("Penerima Informasi :");
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
-        jLabel37.setBounds(0, 710, 175, 23);
+        jLabel37.setBounds(10, 690, 175, 23);
 
         AlamatPenerima.setHighlighter(null);
         AlamatPenerima.setName("AlamatPenerima"); // NOI18N
@@ -1021,35 +977,45 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(AlamatPenerima);
-        AlamatPenerima.setBounds(550, 650, 300, 23);
+        AlamatPenerima.setBounds(560, 630, 300, 23);
 
         jLabel38.setText("Tgl.Lahir :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(450, 680, 90, 23);
+        jLabel38.setBounds(460, 660, 90, 23);
 
         jLabel39.setText("Alamat :");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(450, 650, 90, 23);
+        jLabel39.setBounds(460, 630, 90, 23);
 
         TglLahirPenerima.setForeground(new java.awt.Color(50, 70, 50));
-        TglLahirPenerima.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026" }));
+        TglLahirPenerima.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-06-2026" }));
         TglLahirPenerima.setDisplayFormat("dd-MM-yyyy");
         TglLahirPenerima.setName("TglLahirPenerima"); // NOI18N
         TglLahirPenerima.setOpaque(false);
+        TglLahirPenerima.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                TglLahirPenerimaItemStateChanged(evt);
+            }
+        });
+        TglLahirPenerima.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TglLahirPenerimaActionPerformed(evt);
+            }
+        });
         TglLahirPenerima.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TglLahirPenerimaKeyPressed(evt);
             }
         });
         FormInput.add(TglLahirPenerima);
-        TglLahirPenerima.setBounds(550, 680, 90, 23);
+        TglLahirPenerima.setBounds(560, 660, 90, 23);
 
         jLabel40.setText("Umur (Tahun) :");
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
-        jLabel40.setBounds(660, 710, 100, 23);
+        jLabel40.setBounds(670, 690, 100, 23);
 
         UmurPenerima.setHighlighter(null);
         UmurPenerima.setName("UmurPenerima"); // NOI18N
@@ -1059,12 +1025,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(UmurPenerima);
-        UmurPenerima.setBounds(770, 710, 80, 23);
+        UmurPenerima.setBounds(780, 690, 80, 23);
 
         jLabel14.setText("J.K. :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(450, 710, 90, 23);
+        jLabel14.setBounds(460, 690, 90, 23);
 
         JKPenerima.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "LAKI-LAKI", "PEREMPUAN" }));
         JKPenerima.setName("JKPenerima"); // NOI18N
@@ -1074,12 +1040,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(JKPenerima);
-        JKPenerima.setBounds(550, 710, 115, 23);
+        JKPenerima.setBounds(560, 690, 115, 23);
 
         jLabel41.setText("No.HP :");
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
-        jLabel41.setBounds(640, 680, 50, 23);
+        jLabel41.setBounds(650, 660, 50, 23);
 
         NoHPPenerima.setHighlighter(null);
         NoHPPenerima.setName("NoHPPenerima"); // NOI18N
@@ -1089,38 +1055,38 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(NoHPPenerima);
-        NoHPPenerima.setBounds(700, 680, 150, 23);
+        NoHPPenerima.setBounds(710, 660, 150, 23);
 
         jSeparator3.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator3.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator3.setName("jSeparator3"); // NOI18N
         FormInput.add(jSeparator3);
-        jSeparator3.setBounds(0, 741, 880, 1);
+        jSeparator3.setBounds(0, 591, 880, 1);
 
         jLabel101.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel101.setText("C. SAKSI-SAKSI");
+        jLabel101.setText("D. SAKSI-SAKSI");
         jLabel101.setName("jLabel101"); // NOI18N
         FormInput.add(jLabel101);
-        jLabel101.setBounds(10, 750, 180, 23);
+        jLabel101.setBounds(20, 740, 180, 23);
 
         label15.setText("Saksi II Perawat :");
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
-        label15.setBounds(-10, 770, 130, 23);
+        label15.setBounds(0, 760, 130, 23);
 
         KdPerawat.setEditable(false);
         KdPerawat.setName("KdPerawat"); // NOI18N
         KdPerawat.setPreferredSize(new java.awt.Dimension(80, 23));
         FormInput.add(KdPerawat);
-        KdPerawat.setBounds(130, 770, 100, 23);
+        KdPerawat.setBounds(140, 760, 100, 23);
 
         NmPerawat.setEditable(false);
         NmPerawat.setName("NmPerawat"); // NOI18N
         NmPerawat.setPreferredSize(new java.awt.Dimension(207, 23));
         FormInput.add(NmPerawat);
-        NmPerawat.setBounds(230, 770, 193, 23);
+        NmPerawat.setBounds(240, 760, 193, 23);
 
         BtnPerawat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPerawat.setMnemonic('2');
@@ -1138,12 +1104,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(BtnPerawat);
-        BtnPerawat.setBounds(430, 770, 28, 23);
+        BtnPerawat.setBounds(440, 760, 28, 23);
 
         jLabel42.setText("Saksi I Keluarga :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
-        jLabel42.setBounds(450, 770, 110, 23);
+        jLabel42.setBounds(460, 760, 110, 23);
 
         SaksiKeluarga.setHighlighter(null);
         SaksiKeluarga.setName("SaksiKeluarga"); // NOI18N
@@ -1153,7 +1119,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(SaksiKeluarga);
-        SaksiKeluarga.setBounds(570, 770, 280, 23);
+        SaksiKeluarga.setBounds(580, 760, 280, 23);
 
         BtnTemplate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnTemplate.setMnemonic('2');
@@ -1166,7 +1132,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             }
         });
         FormInput.add(BtnTemplate);
-        BtnTemplate.setBounds(230, 580, 28, 23);
+        BtnTemplate.setBounds(120, 140, 28, 23);
 
         jLabel102.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel102.setText("A. PEMBERI INFORMASI");
@@ -1250,7 +1216,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jLabel94.setText("Kondisi Pasien :");
         jLabel94.setName("jLabel94"); // NOI18N
         FormInput.add(jLabel94);
-        jLabel94.setBounds(40, 160, 150, 23);
+        jLabel94.setBounds(40, 230, 150, 23);
 
         scrollPane17.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane17.setName("scrollPane17"); // NOI18N
@@ -1267,7 +1233,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         scrollPane17.setViewportView(Kondisi);
 
         FormInput.add(scrollPane17);
-        scrollPane17.setBounds(40, 180, 400, 40);
+        scrollPane17.setBounds(40, 250, 400, 40);
 
         jSeparator4.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator4.setForeground(new java.awt.Color(239, 244, 234));
@@ -1275,6 +1241,108 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jSeparator4.setName("jSeparator4"); // NOI18N
         FormInput.add(jSeparator4);
         jSeparator4.setBounds(0, 130, 880, 1);
+
+        scrollPane18.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane18.setName("scrollPane18"); // NOI18N
+
+        KemungkinanHasilTidakTerduga.setColumns(20);
+        KemungkinanHasilTidakTerduga.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        KemungkinanHasilTidakTerduga.setRows(5);
+        KemungkinanHasilTidakTerduga.setName("KemungkinanHasilTidakTerduga"); // NOI18N
+        KemungkinanHasilTidakTerduga.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                KemungkinanHasilTidakTerdugaKeyPressed(evt);
+            }
+        });
+        scrollPane18.setViewportView(KemungkinanHasilTidakTerduga);
+
+        FormInput.add(scrollPane18);
+        scrollPane18.setBounds(40, 530, 400, 43);
+
+        jLabel95.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel95.setText("Kemungkinan Hasil Tidak Terduga :");
+        jLabel95.setName("jLabel95"); // NOI18N
+        FormInput.add(jLabel95);
+        jLabel95.setBounds(40, 510, 190, 23);
+
+        jLabel96.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel96.setText("Kemungkinan Hasil Tidak Dilakukan Tindakan :");
+        jLabel96.setName("jLabel96"); // NOI18N
+        FormInput.add(jLabel96);
+        jLabel96.setBounds(450, 510, 230, 23);
+
+        scrollPane19.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane19.setName("scrollPane19"); // NOI18N
+
+        KemungkinanHasilTidakDilakukanTindakan.setColumns(20);
+        KemungkinanHasilTidakDilakukanTindakan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        KemungkinanHasilTidakDilakukanTindakan.setRows(5);
+        KemungkinanHasilTidakDilakukanTindakan.setName("KemungkinanHasilTidakDilakukanTindakan"); // NOI18N
+        KemungkinanHasilTidakDilakukanTindakan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                KemungkinanHasilTidakDilakukanTindakanKeyPressed(evt);
+            }
+        });
+        scrollPane19.setViewportView(KemungkinanHasilTidakDilakukanTindakan);
+
+        FormInput.add(scrollPane19);
+        scrollPane19.setBounds(450, 530, 400, 43);
+
+        TglPernyataan.setForeground(new java.awt.Color(50, 70, 50));
+        TglPernyataan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-06-2026 10:27:21" }));
+        TglPernyataan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
+        TglPernyataan.setName("TglPernyataan"); // NOI18N
+        TglPernyataan.setOpaque(false);
+        TglPernyataan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                TglPernyataanItemStateChanged(evt);
+            }
+        });
+        TglPernyataan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TglPernyataanKeyPressed(evt);
+            }
+        });
+        FormInput.add(TglPernyataan);
+        TglPernyataan.setBounds(520, 40, 130, 23);
+
+        jLabel15.setText("Nama Tindakan :");
+        jLabel15.setName("jLabel15"); // NOI18N
+        FormInput.add(jLabel15);
+        jLabel15.setBounds(40, 170, 100, 23);
+
+        NamaTindakan.setHighlighter(null);
+        NamaTindakan.setName("NamaTindakan"); // NOI18N
+        NamaTindakan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                NamaTindakanKeyPressed(evt);
+            }
+        });
+        FormInput.add(NamaTindakan);
+        NamaTindakan.setBounds(150, 170, 170, 23);
+
+        jLabel16.setText("Tanggal Tindakan :");
+        jLabel16.setName("jLabel16"); // NOI18N
+        FormInput.add(jLabel16);
+        jLabel16.setBounds(40, 200, 100, 23);
+
+        TglTindakan.setForeground(new java.awt.Color(50, 70, 50));
+        TglTindakan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        TglTindakan.setDisplayFormat("dd-MM-yyyy");
+        TglTindakan.setName("TglTindakan"); // NOI18N
+        TglTindakan.setOpaque(false);
+        TglTindakan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                TglTindakanItemStateChanged(evt);
+            }
+        });
+        TglTindakan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TglTindakanKeyPressed(evt);
+            }
+        });
+        FormInput.add(TglTindakan);
+        TglTindakan.setBounds(150, 200, 90, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1316,7 +1384,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-06-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -1330,7 +1398,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-06-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -1518,16 +1586,16 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             Valid.textKosong(NmPerawat,"Saksi II Perawat");
         }else if(SaksiKeluarga.getText().trim().equals("")){
             Valid.textKosong(SaksiKeluarga,"Saksi I Keluarga");
-        }else if(Biaya.getText().trim().equals("")){
-            Valid.textKosong(Biaya,"Biaya");
         }else{
-            if(Sequel.menyimpantf("persetujuan_penolakan_tindakan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Pernyataan",41,new String[]{
-                    NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+""),Diagnosa.getText(),"false",TindakanKedokteran.getText(),"false",
-                    IndikasiTindakan.getText(),"false",TataCara.getText(),"false",Tujuan.getText(),"false",Risiko.getText(),"false",Komplikasi.getText(),"false",Prognosis.getText(), 
-                    "false",AlternatifResiko.getText(),"false",Biaya.getText(),"false",LainLain.getText(),"false",KdDokter.getText(),KdPerawat.getText(),PenerimaInformasi.getText(),
+            //CUSTOM RSIL
+            //autoNomor(); //TAMBAHAN UNTUK MEMUNCULKAN SIMPAN NOMER DATA
+            if(Sequel.menyimpantf("persetujuan_penolakan_tindakan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Pernyataan",47,new String[]{
+                    NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+" "+TglPernyataan.getSelectedItem().toString().substring(11,19),Diagnosa.getText(),"true",TindakanKedokteran.getText(),"true",
+                    IndikasiTindakan.getText(),"true",TataCara.getText(),"true",Tujuan.getText(),"true",Risiko.getText(),"true","-","true",Prognosis.getText(), 
+                    "true",AlternatifResiko.getText(),"true","0","true","-","true",KdDokter.getText(),KdPerawat.getText(),PenerimaInformasi.getText(),
                     AlasanDiwakilkan.getText(),JKPenerima.getSelectedItem().toString().substring(0,1),Valid.SetTgl(TglLahirPenerima.getSelectedItem()+""),UmurPenerima.getText(),
                     AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),"Belum Dikonfirmasi",SaksiKeluarga.getText(),
-                    KdPetugas.getText(),KdPemberiFormulir.getText(),Kondisi.getText(),"false"
+                    KdPetugas.getText(),KdPemberiFormulir.getText(),Kondisi.getText(),"true",KemungkinanHasilTidakTerduga.getText(),"true",KemungkinanHasilTidakDilakukanTindakan.getText(),"true",NamaTindakan.getText(),Valid.SetTgl(TglTindakan.getSelectedItem()+"")
                 })==true){
                 runBackground(() ->tampil());
                 emptTeks();
@@ -1595,8 +1663,6 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             Valid.textKosong(NmPerawat,"Saksi II Perawat");
         }else if(SaksiKeluarga.getText().trim().equals("")){
             Valid.textKosong(SaksiKeluarga,"Saksi I Keluarga");
-        }else if(Biaya.getText().trim().equals("")){
-            Valid.textKosong(Biaya,"Biaya");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -2089,19 +2155,15 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_BtnDokterKeyPressed
 
     private void HubunganDenganPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_HubunganDenganPasienKeyPressed
-        Valid.pindah(evt,Biaya,AlasanDiwakilkan);
+        Valid.pindah(evt,KemungkinanHasilTidakDilakukanTindakan,AlasanDiwakilkan);
     }//GEN-LAST:event_HubunganDenganPasienKeyPressed
-
-    private void TglPernyataanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TglPernyataanKeyPressed
-        Valid.pindah(evt,BtnDokter,HubunganDenganPasien);
-    }//GEN-LAST:event_TglPernyataanKeyPressed
 
     private void DiagnosaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosaKeyPressed
         Valid.pindah2(evt,NoPenyataan,TindakanKedokteran);
     }//GEN-LAST:event_DiagnosaKeyPressed
 
     private void TindakanKedokteranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TindakanKedokteranKeyPressed
-        Valid.pindah2(evt,Diagnosa,IndikasiTindakan);
+        Valid.pindah2(evt,Kondisi,TataCara);
     }//GEN-LAST:event_TindakanKedokteranKeyPressed
 
     private void IndikasiTindakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_IndikasiTindakanKeyPressed
@@ -2113,28 +2175,20 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_TataCaraKeyPressed
 
     private void RisikoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RisikoKeyPressed
-        Valid.pindah2(evt,Tujuan,Komplikasi);
+        Valid.pindah2(evt,IndikasiTindakan,AlternatifResiko);
     }//GEN-LAST:event_RisikoKeyPressed
 
     private void TujuanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TujuanKeyPressed
         Valid.pindah2(evt,TataCara,Risiko);
     }//GEN-LAST:event_TujuanKeyPressed
 
-    private void KomplikasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KomplikasiKeyPressed
-        Valid.pindah2(evt,Risiko,Prognosis);
-    }//GEN-LAST:event_KomplikasiKeyPressed
-
     private void PrognosisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PrognosisKeyPressed
-        Valid.pindah2(evt,Komplikasi,AlternatifResiko);
+        Valid.pindah2(evt,AlternatifResiko,KemungkinanHasilTidakTerduga);
     }//GEN-LAST:event_PrognosisKeyPressed
 
     private void AlternatifResikoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlternatifResikoKeyPressed
-        Valid.pindah2(evt,Prognosis,LainLain);
+        Valid.pindah2(evt,Risiko,Prognosis);
     }//GEN-LAST:event_AlternatifResikoKeyPressed
-
-    private void LainLainKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LainLainKeyPressed
-        Valid.pindah2(evt,AlternatifResiko,Biaya);
-    }//GEN-LAST:event_LainLainKeyPressed
 
     private void TglLahirPenerimaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TglLahirPenerimaKeyPressed
         Valid.pindah(evt,AlamatPenerima,NoHPPenerima);
@@ -2184,10 +2238,6 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         Valid.pindah(evt,TglPernyataan,Diagnosa);
     }//GEN-LAST:event_NoPenyataanKeyPressed
 
-    private void BiayaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BiayaKeyPressed
-        Valid.pindah(evt,LainLain,HubunganDenganPasien);
-    }//GEN-LAST:event_BiayaKeyPressed
-
     private void AlasanDiwakilkanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanDiwakilkanKeyPressed
         Valid.pindah(evt,HubunganDenganPasien,PenerimaInformasi);
     }//GEN-LAST:event_AlasanDiwakilkanKeyPressed
@@ -2232,7 +2282,9 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                             TglLahirPenerima.setDate(rs.getDate("tgl_lahir"));
                             NoHPPenerima.setText(rs.getString("no_tlp"));
                             JKPenerima.setSelectedItem(Jk.getText());
-                            UmurPenerima.setText(rs.getString("umur"));
+                            //CUSTOM RSIL
+                            TglLahirPenerimaItemStateChanged(null);
+                            //UmurPenerima.setText(rs.getString("umur"));
                         }
                     } catch (Exception ex) {
                         System.out.println(ex);
@@ -2311,13 +2363,14 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         TataCara.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),4).toString());
                         Tujuan.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),5).toString());
                         Risiko.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),6).toString());
-                        Komplikasi.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),7).toString());
+                        //Komplikasi.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),7).toString());
                         Prognosis.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),8).toString());
                         AlternatifResiko.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),9).toString());
-                        LainLain.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),10).toString());
-                        Biaya.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),11).toString());
+                        //LainLain.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),10).toString());
+                        //Biaya.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),11).toString());
                     } 
-                    LainLain.requestFocus();
+                    //LainLain.requestFocus();
+                    KemungkinanHasilTidakDilakukanTindakan.requestFocus();
                     template=null;
                 }
             });
@@ -2339,10 +2392,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_BtnTemplateActionPerformed
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
-         if(tbObat.getSelectedRow()>-1){
+        //runBackground(() ->tampil());
+        
+        if(tbObat.getSelectedRow()>-1){
             if(lokasifile.equals("")){
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti persetujuan penolakan tindakan terlebih dahulu..!!!!");
-            }else{
+            }else if("Persetujuan".equals(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString())){
                 Map<String, Object> param = new HashMap<>();
                 param.put("pemberi_informasi",Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),43).toString()));
                 //param.put("pemberi_formulir",Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),45).toString()));
@@ -2364,12 +2419,44 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
 		    "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
                     "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
 		    "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
-                    "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur,persetujuan_penolakan_tindakan.kondisi, persetujuan_penolakan_tindakan.kondisi_konfirmasi "+
+                    //CUSTOM RSIL
+                    "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur, "+
+                            "persetujuan_penolakan_tindakan.kondisi, persetujuan_penolakan_tindakan.kondisi_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi,"+
+                            "persetujuan_penolakan_tindakan.nm_tindakan, persetujuan_penolakan_tindakan.tgl_tindakan "+
                     "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
 		    "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
                     "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
                 
-            }
+            }else if("Penolakan".equals(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString())){
+                Map<String, Object> param = new HashMap<>();
+                param.put("pemberi_informasi",Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),43).toString()));
+                //param.put("pemberi_formulir",Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),45).toString()));
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("photo_penerima","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile);
+                param.put("photo_saksi","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/persetujuantindakan/"+lokasifile2);
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
+                finger2=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),29).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+"\nID "+(finger2.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),31).toString():finger2)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+                Valid.MyReportqry("rptSuratPersetujuanPenolakanTindakan1.jasper","report","::[ Surat Persetujuan Penolakan Tindakan ]::",
+                    "select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.diagnosa_konfirmasi,persetujuan_penolakan_tindakan.tindakan,"+
+		    "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
+                    "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
+		    "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
+                    //CUSTOM RSIL
+                    "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur, "+
+                            "persetujuan_penolakan_tindakan.kondisi, persetujuan_penolakan_tindakan.kondisi_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi,"+
+                            "persetujuan_penolakan_tindakan.nm_tindakan, persetujuan_penolakan_tindakan.tgl_tindakan "+
+                    "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+		    "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                    "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+            }            
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
@@ -2489,8 +2576,51 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_BtnPemberiFormulirKeyPressed
 
     private void KondisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KondisiKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah2(evt,Diagnosa,TindakanKedokteran);
     }//GEN-LAST:event_KondisiKeyPressed
+
+    private void KemungkinanHasilTidakTerdugaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KemungkinanHasilTidakTerdugaKeyPressed
+        Valid.pindah2(evt,KemungkinanHasilTidakTerduga,KemungkinanHasilTidakDilakukanTindakan);
+    }//GEN-LAST:event_KemungkinanHasilTidakTerdugaKeyPressed
+
+    private void KemungkinanHasilTidakDilakukanTindakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KemungkinanHasilTidakDilakukanTindakanKeyPressed
+    //CUSTOM RSIL    
+    //Valid.pindah2(evt,KemungkinanHasilTidakTerduga,HubunganDenganPasien);
+    }//GEN-LAST:event_KemungkinanHasilTidakDilakukanTindakanKeyPressed
+
+    private void TglPernyataanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglPernyataanItemStateChanged
+        //CUSTOM RSIL --> Tanggal ganti, nomer permintaan ganti
+//        if (!nomerpermintaan && evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+//            autoNomor();
+//        }
+    }//GEN-LAST:event_TglPernyataanItemStateChanged
+
+    private void TglPernyataanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TglPernyataanKeyPressed
+        //Valid.pindah2(evt,TCari,Situation);
+    }//GEN-LAST:event_TglPernyataanKeyPressed
+
+    private void TglLahirPenerimaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglLahirPenerimaItemStateChanged
+        lahir = TglLahirPenerima.getDate();    
+        birthday = lahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        p = Period.between(birthday,today);
+        UmurPenerima.setText(String.valueOf(p.getYears()));
+    }//GEN-LAST:event_TglLahirPenerimaItemStateChanged
+
+    private void NamaTindakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaTindakanKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NamaTindakanKeyPressed
+
+    private void TglTindakanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglTindakanItemStateChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TglTindakanItemStateChanged
+
+    private void TglTindakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TglTindakanKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TglTindakanKeyPressed
+
+    private void TglLahirPenerimaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TglLahirPenerimaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TglLahirPenerimaActionPerformed
 
     /**
     * @param args the command line arguments
@@ -2512,7 +2642,6 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.TextBox AlamatPenerima;
     private widget.TextBox AlasanDiwakilkan;
     private javax.swing.JTextArea AlternatifResiko;
-    private widget.TextBox Biaya;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
@@ -2543,12 +2672,13 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.TextBox KdPemberiFormulir;
     private widget.TextBox KdPerawat;
     private widget.TextBox KdPetugas;
-    private javax.swing.JTextArea Komplikasi;
+    private javax.swing.JTextArea KemungkinanHasilTidakDilakukanTindakan;
+    private javax.swing.JTextArea KemungkinanHasilTidakTerduga;
     private javax.swing.JTextArea Kondisi;
     private widget.Label LCount;
-    private javax.swing.JTextArea LainLain;
     private widget.editorpane LoadHTML2;
     private widget.editorpane LoadHTML3;
+    private widget.TextBox NamaTindakan;
     private widget.TextBox NmDokter;
     private widget.TextBox NmPemberiFormulir;
     private widget.TextBox NmPerawat;
@@ -2573,6 +2703,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.TextBox TglLahir;
     private widget.Tanggal TglLahirPenerima;
     private widget.Tanggal TglPernyataan;
+    private widget.Tanggal TglTindakan;
     private javax.swing.JTextArea TindakanKedokteran;
     private javax.swing.JTextArea Tujuan;
     private widget.TextBox UmurPenerima;
@@ -2585,9 +2716,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Label jLabel101;
     private widget.Label jLabel102;
     private widget.Label jLabel11;
-    private widget.Label jLabel12;
     private widget.Label jLabel13;
     private widget.Label jLabel14;
+    private widget.Label jLabel15;
+    private widget.Label jLabel16;
     private widget.Label jLabel19;
     private widget.Label jLabel21;
     private widget.Label jLabel36;
@@ -2607,13 +2739,13 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Label jLabel86;
     private widget.Label jLabel87;
     private widget.Label jLabel88;
-    private widget.Label jLabel89;
     private widget.Label jLabel9;
-    private widget.Label jLabel90;
     private widget.Label jLabel91;
     private widget.Label jLabel92;
     private widget.Label jLabel93;
     private widget.Label jLabel94;
+    private widget.Label jLabel95;
+    private widget.Label jLabel96;
     private widget.Label jLabel99;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator14;
@@ -2629,11 +2761,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.ScrollPane scrollPane10;
     private widget.ScrollPane scrollPane11;
     private widget.ScrollPane scrollPane12;
-    private widget.ScrollPane scrollPane13;
     private widget.ScrollPane scrollPane14;
     private widget.ScrollPane scrollPane15;
-    private widget.ScrollPane scrollPane16;
     private widget.ScrollPane scrollPane17;
+    private widget.ScrollPane scrollPane18;
+    private widget.ScrollPane scrollPane19;
     private widget.ScrollPane scrollPane7;
     private widget.ScrollPane scrollPane8;
     private widget.ScrollPane scrollPane9;
@@ -2656,7 +2788,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         "persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,"+
                         "persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,"+
                         "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga "+
-                         ",persetujuan_penolakan_tindakan.kd_pemberi_informasi,persetujuan_penolakan_tindakan.kd_pemberi_formulir,persetujuan_penolakan_tindakan.kondisi,persetujuan_penolakan_tindakan.kondisi_konfirmasi "+       
+                        //CUSTOM RSIL
+                         ",persetujuan_penolakan_tindakan.kd_pemberi_informasi,persetujuan_penolakan_tindakan.kd_pemberi_formulir,persetujuan_penolakan_tindakan.kondisi,persetujuan_penolakan_tindakan.kondisi_konfirmasi "+
+                         ",persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi "+
+                         ",persetujuan_penolakan_tindakan.nm_tindakan,persetujuan_penolakan_tindakan.tgl_tindakan "+       
                         "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                         "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter "+
@@ -2675,7 +2810,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         "persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,"+
                         "persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,"+
                         "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga "+
+                         //CUSTOM RSIL
                            ",persetujuan_penolakan_tindakan.kd_pemberi_informasi,persetujuan_penolakan_tindakan.kd_pemberi_formulir,persetujuan_penolakan_tindakan.kondisi,persetujuan_penolakan_tindakan.kondisi_konfirmasi "+ 
+                           ",persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi "+ 
+                           ",persetujuan_penolakan_tindakan.nm_tindakan,persetujuan_penolakan_tindakan.tgl_tindakan "+    
                         "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                         "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter "+
@@ -2717,7 +2855,13 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         rs.getString("kd_pemberi_formulir"),
                         Sequel.CariPegawai(rs.getString("kd_pemberi_formulir")),
                         rs.getString("kondisi"),
-                       rs.getBoolean("kondisi_konfirmasi")
+                       rs.getBoolean("kondisi_konfirmasi"),
+                       rs.getString("kemungkinan_hasil_tidak_terduga"),
+                       rs.getBoolean("kemungkinan_hasil_tidak_terduga_konfirmasi"),
+                       rs.getString("kemungkinan_hasil_tidak_dilakukan_tindakan"),
+                       rs.getBoolean("kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi"),
+                       rs.getString("nm_tindakan"),
+                       rs.getString("tgl_tindakan")
                     });
                 }
             } catch (Exception e) {
@@ -2747,11 +2891,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         TataCara.setText("");
         Tujuan.setText("");
         Risiko.setText("");
-        Komplikasi.setText("");
+        //Komplikasi.setText("");
         Prognosis.setText("");
         AlternatifResiko.setText("");
-        LainLain.setText("");
-        Biaya.setText("0");
+        //LainLain.setText("");
+        //Biaya.setText("0");
         HubunganDenganPasien.setSelectedIndex(0);
         AlasanDiwakilkan.setText("");
         PenerimaInformasi.setText("");
@@ -2763,18 +2907,39 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         KdPerawat.setText("");
         NmPerawat.setText("");
         SaksiKeluarga.setText("");
-        Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(persetujuan_penolakan_tindakan.no_pernyataan,3),signed)),0) from persetujuan_penolakan_tindakan where persetujuan_penolakan_tindakan.tanggal='"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+"' ",
-                "PM"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);
+        
+        String tglOnly = TglPernyataan.getSelectedItem().toString().substring(0, 10); // ambil "09-09-2026" saja
+        
+        //Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(persetujuan_penolakan_tindakan.no_pernyataan,3),signed)),0) from persetujuan_penolakan_tindakan where persetujuan_penolakan_tindakan.tanggal='"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+"' ",
+        //        "PM"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);
+
+        Valid.autoNomer3(
+                "select ifnull(MAX(CONVERT(RIGHT(persetujuan_penolakan_tindakan.no_pernyataan,3),signed)),0) "
+                + "from persetujuan_penolakan_tindakan "
+                + "where DATE(persetujuan_penolakan_tindakan.tanggal)='" + Valid.SetTgl(tglOnly) + "' ",
+                "PM" + tglOnly.substring(6, 10) + tglOnly.substring(3, 5) + tglOnly.substring(0, 2),
+                3,
+                NoPenyataan
+        );
         TabRawat.setSelectedIndex(0);
         NoPenyataan.requestFocus();
         
+        //CUSTOM RSIL
         KdPetugas.setText("");
         NmPetugas.setText("");
         KdPemberiFormulir.setText("");
         NmPemberiFormulir.setText("");
         Kondisi.setText("");
         KdPetugas.setText("");
+        KemungkinanHasilTidakTerduga.setText("");
+        KemungkinanHasilTidakDilakukanTindakan.setText("");
+        NamaTindakan.setText("");
     } 
+    
+    private void autoNomor() {
+        Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(persetujuan_penolakan_tindakan.no_pernyataan,3),signed)),0) from persetujuan_penolakan_tindakan where persetujuan_penolakan_tindakan.tanggal='"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+"' ",
+                "PM"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);           
+    }
 
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
@@ -2790,11 +2955,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             TataCara.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             Tujuan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             Risiko.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
-            Komplikasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
+            //Komplikasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
             Prognosis.setText(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
             AlternatifResiko.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
-            LainLain.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
-            Biaya.setText(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString());
+            //LainLain.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
+            //Biaya.setText(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString());
             KdPerawat.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
             NmPerawat.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
             PenerimaInformasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());
@@ -2812,12 +2977,16 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             Valid.SetTgl2(TglPernyataan,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Valid.SetTgl2(TglLahirPenerima,tbObat.getValueAt(tbObat.getSelectedRow(),36).toString());
             
+            //CUSTOM RSIL
             KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),43).toString());
             NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),44).toString());
             KdPemberiFormulir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),45).toString());
             NmPemberiFormulir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),46).toString());
             Kondisi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),47).toString());
-
+            KemungkinanHasilTidakTerduga.setText(tbObat.getValueAt(tbObat.getSelectedRow(),49).toString());
+            KemungkinanHasilTidakDilakukanTindakan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),51).toString());
+            NamaTindakan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),53).toString());
+            Valid.SetTgl2(TglTindakan,tbObat.getValueAt(tbObat.getSelectedRow(),54).toString());
         }
     }
 
@@ -2845,7 +3014,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                     TglLahirPenerima.setDate(rs.getDate("tgl_lahir"));
                     NoHPPenerima.setText(rs.getString("no_tlp"));
                     JKPenerima.setSelectedItem(rs.getString("jk"));
-                    UmurPenerima.setText(rs.getString("umur"));
+                    TglLahirPenerimaItemStateChanged(null); //--> CUSTOM RSIL
+                    //UmurPenerima.setText(rs.getString("umur")); //--> CUSTOM RSIL
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2883,6 +3053,9 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
                 JOptionPane.showMessageDialog(null,"User login bukan Dokter...!!");
+                //CUSTOM RSIL
+                KdDokter.setEditable(false);
+                BtnDokter.setEnabled(true);
             }
         }            
     }
@@ -2903,14 +3076,15 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         }
     }
 
+    //CUSTOM RSIL
     private void ganti() {
-        if(Sequel.mengedittf("persetujuan_penolakan_tindakan","no_pernyataan=?","no_pernyataan=?,no_rawat=?,tanggal=?,diagnosa=?,diagnosa_konfirmasi=?,tindakan=?,tindakan_konfirmasi=?,indikasi_tindakan=?,indikasi_tindakan_konfirmasi=?,tata_cara=?,tata_cara_konfirmasi=?,tujuan=?,tujuan_konfirmasi=?,risiko=?,risiko_konfirmasi=?,komplikasi=?,komplikasi_konfirmasi=?,prognosis=?,prognosis_konfirmasi=?,alternatif_dan_risikonya=?,alternatif_konfirmasi=?,biaya=?,biaya_konfirmasi=?,lain_lain=?,lain_lain_konfirmasi=?,kd_dokter=?,nip=?,penerima_informasi=?,alasan_diwakilkan_penerima_informasi=?,jk_penerima_informasi=?,tanggal_lahir_penerima_informasi=?,umur_penerima_informasi=?,alamat_penerima_informasi=?,no_hp=?,hubungan_penerima_informasi=?,pernyataan=?,saksi_keluarga=?,kd_pemberi_informasi=?,kd_pemberi_formulir=?,kondisi=?,kondisi_konfirmasi=?",42,new String[]{
-                NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+""),Diagnosa.getText(),"false",TindakanKedokteran.getText(),"false",
-                IndikasiTindakan.getText(),"false",TataCara.getText(),"false",Tujuan.getText(),"false",Risiko.getText(),"false",Komplikasi.getText(),"false",Prognosis.getText(), 
-                "false",AlternatifResiko.getText(),"false",Biaya.getText(),"false",LainLain.getText(),"false",KdDokter.getText(),KdPerawat.getText(),PenerimaInformasi.getText(),
+        if(Sequel.mengedittf("persetujuan_penolakan_tindakan","no_pernyataan=?","no_pernyataan=?,no_rawat=?,tanggal=?,diagnosa=?,tindakan=?,indikasi_tindakan=?,tata_cara=?,tujuan=?,risiko=?,komplikasi=?,prognosis=?,alternatif_dan_risikonya=?,biaya=?,lain_lain=?,kd_dokter=?,nip=?,penerima_informasi=?,alasan_diwakilkan_penerima_informasi=?,jk_penerima_informasi=?,tanggal_lahir_penerima_informasi=?,umur_penerima_informasi=?,alamat_penerima_informasi=?,no_hp=?,hubungan_penerima_informasi=?,saksi_keluarga=?,kd_pemberi_informasi=?,kd_pemberi_formulir=?,kondisi=?,kemungkinan_hasil_tidak_terduga=?,kemungkinan_hasil_tidak_dilakukan_tindakan=?,nm_tindakan=?,tgl_tindakan=?",33,new String[]{
+                NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+" "+TglPernyataan.getSelectedItem().toString().substring(11,19),Diagnosa.getText(),TindakanKedokteran.getText(),
+                IndikasiTindakan.getText(),TataCara.getText(),Tujuan.getText(),Risiko.getText(),"-",Prognosis.getText(), 
+                AlternatifResiko.getText(),"0","-",KdDokter.getText(),KdPerawat.getText(),PenerimaInformasi.getText(),
                 AlasanDiwakilkan.getText(),JKPenerima.getSelectedItem().toString().substring(0,1),Valid.SetTgl(TglLahirPenerima.getSelectedItem()+""),UmurPenerima.getText(),
-                AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),"Belum Dikonfirmasi",SaksiKeluarga.getText(),
-                KdPetugas.getText(),KdPemberiFormulir.getText(),Kondisi.getText(),"false",
+                AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),SaksiKeluarga.getText(),
+                KdPetugas.getText(),KdPemberiFormulir.getText(),Kondisi.getText(),KemungkinanHasilTidakTerduga.getText(),KemungkinanHasilTidakDilakukanTindakan.getText(),NamaTindakan.getText(),Valid.SetTgl(TglTindakan.getSelectedItem()+""),
                 tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
                runBackground(() ->tampil());

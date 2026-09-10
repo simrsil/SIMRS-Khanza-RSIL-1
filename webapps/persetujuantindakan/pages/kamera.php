@@ -1,3 +1,4 @@
+<!-- FULL CUSTOM RSIL -->
 <?php
 if (strpos($_SERVER['REQUEST_URI'], "pages")) {
     exit(header("Location:../index.php"));
@@ -70,7 +71,10 @@ $_sql2  = "select persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_t
                persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,if(persetujuan_penolakan_tindakan.jk_penerima_informasi='L','LAKI-LAKI','PEREMPUAN') as jk_penerima_informasi,
                DATE_FORMAT(persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,'%d-%m-%Y') as tanggal_lahir_penerima_informasi,
                persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,
-               persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.saksi_keluarga,persetujuan_penolakan_tindakan.kondisi  
+               persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.saksi_keluarga,
+                persetujuan_penolakan_tindakan.kondisi,
+                persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,
+                persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan 
                from persetujuan_penolakan_tindakan where persetujuan_penolakan_tindakan.no_pernyataan='$nopernyataan'";
 $hasil2 = bukaquery2($_sql2);
 while ($data2  = mysqli_fetch_array($hasil2)) {
@@ -99,6 +103,8 @@ while ($data2  = mysqli_fetch_array($hasil2)) {
     $saksi_keluarga         = $data2['saksi_keluarga'];
 
     $kondisi                = $data2['kondisi'];
+    $kemungkinan_hasil_tidak_terduga = $data2['kemungkinan_hasil_tidak_terduga'];
+    $kemungkinan_hasil_tidak_dilakukan_tindakan = $data2['kemungkinan_hasil_tidak_dilakukan_tindakan'];
 }
 ?>
 
@@ -163,64 +169,59 @@ while ($data2  = mysqli_fetch_array($hasil2)) {
             </h7>
             <table class="default" width="100%" border="0" align="center" cellpadding="3px" cellspacing="0px">
                 <tr class="text-dark">
+                    <td width="30%">Diagnosa</td>
+                    <td width="60%">: <?= $diagnosa; ?></td>
+                    <td width="10%"><input type="checkbox" name="diagnosa_konfirmasi" checked></td>
+                </tr>
+                <tr class="text-dark">
                     <td width="30%">Kondisi Pasien</td>
                     <td width="60%">: <?= $kondisi; ?></td>
-                    <td width="10%"><input type="checkbox" name="kondisi_konfirmasi"></td>
+                    <td width="10%"><input type="checkbox" name="kondisi_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
                     <td width="30%">Tindakan Kedokteran</td>
                     <td width="60%">: <?= $tindakan; ?></td>
-                    <td width="10%"><input type="checkbox" name="tindakan_konfirmasi"></td>
-                </tr>
-                <tr class="text-dark">
-                    <td width="30%">Diagnosa</td>
-                    <td width="60%">: <?= $diagnosa; ?></td>
-                    <td width="10%"><input type="checkbox" name="diagnosa_konfirmasi"></td>
-                </tr>
-                <tr class="text-dark">
-                    <td width="30%">Indikasi Tindakan</td>
-                    <td width="60%">: <?= $indikasi_tindakan; ?></td>
-                    <td width="10%"><input type="checkbox" name="indikasi_tindakan_konfirmasi"></td>
+                    <td width="10%"><input type="checkbox" name="tindakan_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
                     <td width="30%">Tata Cara</td>
                     <td width="60%">: <?= $tata_cara; ?></td>
-                    <td width="10%"><input type="checkbox" name="tata_cara_konfirmasi"></td>
+                    <td width="10%"><input type="checkbox" name="tata_cara_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
                     <td width="30%">Tujuan</td>
                     <td width="60%">: <?= $tujuan; ?></td>
-                    <td width="10%"><input type="checkbox" name="tujuan_konfirmasi"></td>
+                    <td width="10%"><input type="checkbox" name="tujuan_konfirmasi" checked></td>
+                </tr>
+                <tr class="text-dark">
+                    <td width="30%">Indikasi Tindakan</td>
+                    <td width="60%">: <?= $indikasi_tindakan; ?></td>
+                    <td width="10%"><input type="checkbox" name="indikasi_tindakan_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
                     <td width="30%">Risiko</td>
                     <td width="60%">: <?= $risiko; ?></td>
-                    <td width="10%"><input type="checkbox" name="risiko_konfirmasi"></td>
-                </tr>
-                <tr class="text-dark">
-                    <td width="30%">Komplikasi</td>
-                    <td width="60%">: <?= $komplikasi; ?></td>
-                    <td width="10%"><input type="checkbox" name="komplikasi_konfirmasi"></td>
-                </tr>
-                <tr class="text-dark">
-                    <td width="30%">Prognosis</td>
-                    <td width="60%">: <?= $prognosis; ?></td>
-                    <td width="10%"><input type="checkbox" name="prognosis_konfirmasi"></td>
+                    <td width="10%"><input type="checkbox" name="risiko_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
                     <td width="30%">Alternatif & Resikonya</td>
                     <td width="60%">: <?= $alternatif_dan_risikonya; ?></td>
-                    <td width="10%"><input type="checkbox" name="alternatif_konfirmasi"></td>
+                    <td width="10%"><input type="checkbox" name="alternatif_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
-                    <td width="30%">Lain-lain</td>
-                    <td width="60%">: <?= $lain_lain; ?></td>
-                    <td width="10%"><input type="checkbox" name="lain_lain_konfirmasi"></td>
+                    <td width="30%">Prognosis</td>
+                    <td width="60%">: <?= $prognosis; ?></td>
+                    <td width="10%"><input type="checkbox" name="prognosis_konfirmasi" checked></td>
                 </tr>
                 <tr class="text-dark">
-                    <td width="30%">Biaya</td>
-                    <td width="60%">: <?= $biaya; ?></td>
-                    <td width="10%"><input type="checkbox" name="biaya_konfirmasi"></td>
+                    <td width="30%">Kemungkinan Hasil Tidak Terduga</td>
+                    <td width="60%">: <?= $kemungkinan_hasil_tidak_terduga; ?></td>
+                    <td width="10%"><input type="checkbox" name="kemungkinan_hasil_tidak_terduga_konfirmasi" checked></td>
+                </tr>
+                <tr class="text-dark">
+                    <td width="30%">Kemungkinan Hasil Tidak Dilakukan Tindakan</td>
+                    <td width="60%">: <?= $kemungkinan_hasil_tidak_dilakukan_tindakan; ?></td>
+                    <td width="10%"><input type="checkbox" name="kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi" checked></td>
                 </tr>
             </table>
             <br />
@@ -267,19 +268,62 @@ while ($data2  = mysqli_fetch_array($hasil2)) {
                     <input type="button" class="btn btn-warning" value="Ya, Saya sebagai pembuat pernyataan" onClick="take_snapshot()">
                     <button class="btn btn-danger">Simpan</button>
                 </div>
+                <div class="col-md-12 text-center">
+                    <button type="button" class="btn btn-info mb-2" onClick="switch_camera()">Switch Kamera</button>
+                </div>
             </div>
         </form>
     </div>
 
     <script language="JavaScript">
-        Webcam.set({
-            width: 490,
-            height: 390,
-            image_format: 'jpeg',
-            jpeg_quality: 90
-        });
+        let currentFacingMode = 'user'; // SATP&RHF - Default kamera depan
 
-        Webcam.attach('#my_camera');
+        // Fungsi untuk mengatur ukuran kamera berdasarkan lebar layar
+        function setCameraSize() {
+            const screenWidth = window.innerWidth;
+            let cameraWidth, cameraHeight;
+
+            if (screenWidth <= 480) {
+                // Mobile
+                cameraWidth = Math.min(screenWidth - 40, 320);
+                cameraHeight = Math.round(cameraWidth * 0.75);
+            } else if (screenWidth <= 768) {
+                // Tablet
+                cameraWidth = Math.min(screenWidth - 60, 400);
+                cameraHeight = Math.round(cameraWidth * 0.75);
+            } else {
+                // Desktop
+                cameraWidth = 490;
+                cameraHeight = 390;
+            }
+
+            return {
+                width: cameraWidth,
+                height: cameraHeight
+            };
+        }
+
+        function attachCamera() { // SATP&RHF - Fungsi Camera
+            Webcam.reset(); // SATP&RHF - Reset camera
+            const cameraSize = setCameraSize();
+
+            Webcam.set({
+                width: cameraSize.width,
+                height: cameraSize.height,
+                image_format: 'jpeg',
+                jpeg_quality: 90,
+                constraints: {
+                    facingMode: currentFacingMode
+                } // SATP&RHF - pilihan kamera
+            });
+
+            Webcam.attach('#my_camera');
+        }
+
+        function switch_camera() { // SATP&RHF - Switch kamera depan atau belakang
+            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+            attachCamera(); // SATP&RHF - setting ulang kamera
+        }
 
         function take_snapshot() {
             Webcam.snap(function(data_uri) {
@@ -287,6 +331,17 @@ while ($data2  = mysqli_fetch_array($hasil2)) {
                 document.getElementById('results').innerHTML = '<img src="' + data_uri + '"/>';
             });
         }
+
+        // Reattach kamera saat window di-resize
+        window.addEventListener('resize', function() {
+            Webcam.detach();
+            setTimeout(function() {
+                attachCamera();
+            }, 100);
+        });
+
+        // SATP&RHF - start
+        attachCamera();
     </script>
 </body>
 
