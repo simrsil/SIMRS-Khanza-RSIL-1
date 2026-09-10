@@ -2454,17 +2454,40 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
         BtnEdit.setEnabled(akses.getdata_resume_pasien());
         BtnPrint.setEnabled(akses.getdata_resume_pasien()); 
         MnInputDiagnosa.setEnabled(akses.getdiagnosa_pasien());   
-        ppBerkasDigital.setEnabled(akses.getberkas_digital_perawatan());    
-        if(akses.getjml2()>=1){
+        ppBerkasDigital.setEnabled(akses.getberkas_digital_perawatan());
+        
+        //CUSTOM RSIL
+        if (Sequel.cariInteger("select count(petugas.nip) from petugas where petugas.kd_jbtn='J025' and petugas.nip=?", akses.getkode()) > 0) {
+            KdDokter.setEditable(false);
+            BtnDokter.setEnabled(true);
+        } else if (Sequel.cariInteger("select count(petugas.nip) from petugas where petugas.kd_jbtn='J027' and petugas.nip=?", akses.getkode()) > 0) {
+            KdDokter.setEditable(false);
+            BtnDokter.setEnabled(true);
+            if (NmDokter.getText().equals("")) {
+                KdDokter.setText("");
+                JOptionPane.showMessageDialog(null, "Anda login sebagai perawat poli, pilih terlebih dahulu nama Dokter..!!!");
+            }
+        } else if (akses.getjml2() >= 1) {
             KdDokter.setEditable(false);
             BtnDokter.setEnabled(false);
             KdDokter.setText(akses.getkode());
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
-            if(NmDokter.getText().equals("")){
+            if (NmDokter.getText().equals("")) {
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan dokter...!!");
+                JOptionPane.showMessageDialog(null, "User login bukan dokter...!!");
             }
-        }            
+        }
+        
+//        if(akses.getjml2()>=1){
+//            KdDokter.setEditable(false);
+//            BtnDokter.setEnabled(false);
+//            KdDokter.setText(akses.getkode());
+//            NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
+//            if(NmDokter.getText().equals("")){
+//                KdDokter.setText("");
+//                JOptionPane.showMessageDialog(null,"User login bukan dokter...!!");
+//            }
+//        }            
     }
 
     private void ganti() {
