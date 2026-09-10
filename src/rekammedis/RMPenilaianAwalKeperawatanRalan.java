@@ -2892,7 +2892,7 @@ public final class RMPenilaianAwalKeperawatanRalan extends javax.swing.JDialog {
         InformasiPerencanaanPulang.setBounds(360, 1720, 80, 23);
 
         jLabel250.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel250.setText("Ibu Bayi & Keluarga Diberikan Informasi Perencanaan Pulang");
+        jLabel250.setText("Pasien Diberikan Informasi Perencanaan Pulang");
         jLabel250.setName("jLabel250"); // NOI18N
         FormInput.add(jLabel250);
         jLabel250.setBounds(50, 1720, 330, 23);
@@ -5121,7 +5121,7 @@ public final class RMPenilaianAwalKeperawatanRalan extends javax.swing.JDialog {
                         "penilaian_awal_keperawatan_ralan.nadi,penilaian_awal_keperawatan_ralan.rr,penilaian_awal_keperawatan_ralan.suhu,penilaian_awal_keperawatan_ralan.gcs,penilaian_awal_keperawatan_ralan.bb,penilaian_awal_keperawatan_ralan.tb,penilaian_awal_keperawatan_ralan.bmi,penilaian_awal_keperawatan_ralan.keluhan_utama,"+
                         "penilaian_awal_keperawatan_ralan.rpd,penilaian_awal_keperawatan_ralan.rpk,penilaian_awal_keperawatan_ralan.rpo,penilaian_awal_keperawatan_ralan.alergi,penilaian_awal_keperawatan_ralan.alat_bantu,penilaian_awal_keperawatan_ralan.ket_bantu,penilaian_awal_keperawatan_ralan.prothesa,"+
                         "penilaian_awal_keperawatan_ralan.ket_pro,penilaian_awal_keperawatan_ralan.adl,penilaian_awal_keperawatan_ralan.status_psiko,penilaian_awal_keperawatan_ralan.ket_psiko,penilaian_awal_keperawatan_ralan.hub_keluarga,penilaian_awal_keperawatan_ralan.tinggal_dengan,"+
-                        "penilaian_awal_keperawatan_ralan.ket_tinggal,penilaian_awal_keperawatan_ralan.ekonomi,penilaian_awal_keperawatan_ralan.edukasi,penilaian_awal_keperawatan_ralan.ket_edukasi,penilaian_awal_keperawatan_ralan.kemampuan_baca_tulis,penilaian_awal_keperawatan_ralan.butuh_penerjemahpenilaian_awal_keperawatan_ralan.keterangan_butuh_penerjemah,"
+                        "penilaian_awal_keperawatan_ralan.ket_tinggal,penilaian_awal_keperawatan_ralan.ekonomi,penilaian_awal_keperawatan_ralan.edukasi,penilaian_awal_keperawatan_ralan.ket_edukasi,penilaian_awal_keperawatan_ralan.kemampuan_baca_tulis,penilaian_awal_keperawatan_ralan.butuh_penerjemah,penilaian_awal_keperawatan_ralan.keterangan_butuh_penerjemah,"
                         + "penilaian_awal_keperawatan_ralan.terdapat_hambatan_belajar,penilaian_awal_keperawatan_ralan.hambatan_belajar,penilaian_awal_keperawatan_ralan.keterangan_hambatan_belajar,penilaian_awal_keperawatan_ralan.hambatan_cara_bicara,penilaian_awal_keperawatan_ralan.hambatan_bahasa_isyarat,"
                         + "penilaian_awal_keperawatan_ralan.cara_belajar_disukai,penilaian_awal_keperawatan_ralan.kesediaan_menerima_informasi,penilaian_awal_keperawatan_ralan.ket_kesediaan_menerima_informasi,penilaian_awal_keperawatan_ralan.pemahaman_nutrisi,penilaian_awal_keperawatan_ralan.pemahaman_penyakit,penilaian_awal_keperawatan_ralan.pemahaman_pengobatan,penilaian_awal_keperawatan_ralan.pemahaman_perawatan,"
                         + "penilaian_awal_keperawatan_ralan.keyakinan_nilai,penilaian_awal_keperawatan_ralan.keterbatasan_fisik,penilaian_awal_keperawatan_ralan.hambatan_emosional,penilaian_awal_keperawatan_ralan.motivasi,penilaian_awal_keperawatan_ralan.berjalan_a,penilaian_awal_keperawatan_ralan.berjalan_b,"+

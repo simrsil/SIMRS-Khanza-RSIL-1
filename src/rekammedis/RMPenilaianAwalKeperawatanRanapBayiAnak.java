@@ -7609,7 +7609,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),91).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),92).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),91).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()));
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),10).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),9).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()));
             try {
                 masalahkeperawatan="";
                 ps2=koneksi.prepareStatement(
@@ -7691,8 +7691,8 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 kebutuhanedukasi = "";
                 ps = koneksi.prepareStatement(
                         "select master_kebutuhan_edukasi_komunikasi.kd_kebutuhan_edukasi,master_kebutuhan_edukasi_komunikasi.kebutuhan_edukasi from master_kebutuhan_edukasi_komunikasi "
-                        + "inner join penilaian_awal_keperawatan_ranap_neonatus_kebutuhan_edukasi on penilaian_awal_keperawatan_ranap_neonatus_kebutuhan_edukasi.kd_kebutuhan_edukasi=master_kebutuhan_edukasi_komunikasi.kd_kebutuhan_edukasi "
-                        + "where penilaian_awal_keperawatan_ranap_neonatus_kebutuhan_edukasi.no_rawat=? order by penilaian_awal_keperawatan_ranap_neonatus_kebutuhan_edukasi.kd_kebutuhan_edukasi");
+                        + "inner join penilaian_awal_keperawatan_ranap_bayi_kebutuhan_edukasi on penilaian_awal_keperawatan_ranap_bayi_kebutuhan_edukasi.kd_kebutuhan_edukasi=master_kebutuhan_edukasi_komunikasi.kd_kebutuhan_edukasi "
+                        + "where penilaian_awal_keperawatan_ranap_bayi_kebutuhan_edukasi.no_rawat=? order by penilaian_awal_keperawatan_ranap_bayi_kebutuhan_edukasi.kd_kebutuhan_edukasi");
                 try {
                     ps.setString(1, tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString());
                     rs = ps.executeQuery();
@@ -7717,8 +7717,8 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 kebutuhanedukasi = "";
                 ps = koneksi.prepareStatement(
                         "select master_rencana_edukasi_komunikasi.kd_rencana_edukasi,master_rencana_edukasi_komunikasi.rencana_edukasi from master_rencana_edukasi_komunikasi "
-                        + "inner join penilaian_awal_keperawatan_ranap_neonatus_rencana_edukasi on penilaian_awal_keperawatan_ranap_neonatus_rencana_edukasi.kd_rencana_edukasi=master_rencana_edukasi_komunikasi.kd_rencana_edukasi "
-                        + "where penilaian_awal_keperawatan_ranap_neonatus_rencana_edukasi.no_rawat=? order by penilaian_awal_keperawatan_ranap_neonatus_rencana_edukasi.kd_rencana_edukasi");
+                        + "inner join penilaian_awal_keperawatan_ranap_bayi_rencana_edukasi on penilaian_awal_keperawatan_ranap_bayi_rencana_edukasi.kd_rencana_edukasi=master_rencana_edukasi_komunikasi.kd_rencana_edukasi "
+                        + "where penilaian_awal_keperawatan_ranap_bayi_rencana_edukasi.no_rawat=? order by penilaian_awal_keperawatan_ranap_bayi_rencana_edukasi.kd_rencana_edukasi");
                 try {
                     ps.setString(1, tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString());
                     rs = ps.executeQuery();
