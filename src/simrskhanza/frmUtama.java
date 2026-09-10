@@ -8310,7 +8310,7 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu8.setForeground(new java.awt.Color(255, 255, 255));
         jMenu8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/file-edit-16x16.png"))); // NOI18N
         jMenu8.setMnemonic('G');
-        jMenu8.setText("Update V20260728");
+        jMenu8.setText("Update V20260910");
         jMenu8.setToolTipText("Alt+G");
         jMenu8.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
