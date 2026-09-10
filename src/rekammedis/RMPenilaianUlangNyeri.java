@@ -70,7 +70,9 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             "Ket. Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Ket. Hilang Nyeri","Skala NIPS 1","Nilai NIPS 1",
             "Skala NIPS 2","Nilai NIPS 2","Skala NIPS 3","Nilai NIPS 3","Skala NIPS 4","Nilai NIPS 4","Skala NIPS 5","Nilai Nips 5","Total Nilai NIPS",
             "Keterangan NIPS","Skala FLACC 1","Nilai FLACC 1","Skala FLACC 2","Nilai FLACC 2","Skala FLACC 3","Nilai FLACC 3","Skala FLACC 4","Nilai FLACC 4",
-            "Skala FLACC 5","Nilai FLACC 5","Total Nilai FLACC","Keterangan FLACC","NIP","Petugas"
+            "Skala FLACC 5","Nilai FLACC 5","Total Nilai FLACC","Keterangan FLACC","Kritria CPOT 1","Nilai CPOT 1","Kritria CPOT 2","Nilai CPOT 2","Kritria CPOT 3","Nilai CPOT 3",
+            "Kritria CPOT 4","Nilai CPOT 4","Kritria CPOT 5","Nilai CPOT 5","Kritria CPOT 6","Nilai CPOT 6","Kritria CPOT 7","Nilai CPOT 7","Kritria CPOT 8","Nilai CPOT 8",
+            "Kritria CPOT 9","Nilai CPOT 9","Total CPOT","Keterangan CPOT","NIP","Petugas"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -80,7 +82,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 43; i++) {
+        for (i = 0; i < 63; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -164,6 +166,46 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                 column.setPreferredWidth(57);
             }else if(i==42){
                 column.setPreferredWidth(61);
+            }else if(i==43){
+                column.setPreferredWidth(61);
+            }else if(i==44){
+                column.setPreferredWidth(60);
+            }else if(i==45){
+                column.setPreferredWidth(85);
+            }else if(i==46){
+                column.setPreferredWidth(120);
+            }else if(i==47){
+                column.setPreferredWidth(90);
+            }else if(i==48){
+                column.setPreferredWidth(150);
+            }else if(i==49){
+                column.setPreferredWidth(120);
+            }else if(i==50){
+                column.setPreferredWidth(120);
+            }else if(i==51){
+                column.setPreferredWidth(57);
+            }else if(i==52){
+                column.setPreferredWidth(61);
+            }else if(i==53){
+                column.setPreferredWidth(61);
+            }else if(i==54){
+                column.setPreferredWidth(60);
+            }else if(i==55){
+                column.setPreferredWidth(85);
+            }else if(i==56){
+                column.setPreferredWidth(120);
+            }else if(i==57){
+                column.setPreferredWidth(90);
+            }else if(i==58){
+                column.setPreferredWidth(150);
+            }else if(i==59){
+                column.setPreferredWidth(120);
+            }else if(i==60){
+                column.setPreferredWidth(120);
+            }else if(i==61){
+                column.setPreferredWidth(57);
+            }else if(i==62){
+                column.setPreferredWidth(61);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -196,6 +238,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         MnPenilaianUlangNyeri = new javax.swing.JMenuItem();
         MnNyeriBayi = new javax.swing.JMenuItem();
         MnNyeriAnak = new javax.swing.JMenuItem();
+        MnNyeriPasienTidakSadar = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -308,6 +351,39 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         TingkatResiko3 = new widget.Label();
         jLabel270 = new widget.Label();
         jLabel274 = new widget.Label();
+        jLabel273 = new widget.Label();
+        jLabel263 = new widget.Label();
+        CPOT1 = new widget.ComboBox();
+        NilaiCPOT1 = new widget.TextBox();
+        NilaiCPOT2 = new widget.TextBox();
+        CPOT2 = new widget.ComboBox();
+        jLabel264 = new widget.Label();
+        NilaiCPOT3 = new widget.TextBox();
+        CPOT3 = new widget.ComboBox();
+        jLabel265 = new widget.Label();
+        NilaiCPOT4 = new widget.TextBox();
+        CPOT4 = new widget.ComboBox();
+        jLabel266 = new widget.Label();
+        NilaiCPOT5 = new widget.TextBox();
+        CPOT5 = new widget.ComboBox();
+        jLabel267 = new widget.Label();
+        jLabel268 = new widget.Label();
+        TotalCPOT = new widget.TextBox();
+        KeteranganCPOT = new widget.TextBox();
+        TingkatResiko4 = new widget.Label();
+        jLabel275 = new widget.Label();
+        jLabel276 = new widget.Label();
+        CPOT7 = new widget.ComboBox();
+        NilaiCPOT7 = new widget.TextBox();
+        jLabel277 = new widget.Label();
+        CPOT6 = new widget.ComboBox();
+        NilaiCPOT6 = new widget.TextBox();
+        jLabel278 = new widget.Label();
+        CPOT9 = new widget.ComboBox();
+        NilaiCPOT9 = new widget.TextBox();
+        jLabel279 = new widget.Label();
+        CPOT8 = new widget.ComboBox();
+        NilaiCPOT8 = new widget.TextBox();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -352,6 +428,20 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(MnNyeriAnak);
+
+        MnNyeriPasienTidakSadar.setBackground(new java.awt.Color(255, 255, 254));
+        MnNyeriPasienTidakSadar.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnNyeriPasienTidakSadar.setForeground(new java.awt.Color(50, 50, 50));
+        MnNyeriPasienTidakSadar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnNyeriPasienTidakSadar.setText("Formulir Pengkajian Nyeri Pasien Tidak Sadar");
+        MnNyeriPasienTidakSadar.setName("MnNyeriPasienTidakSadar"); // NOI18N
+        MnNyeriPasienTidakSadar.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnNyeriPasienTidakSadar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnNyeriPasienTidakSadarActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnNyeriPasienTidakSadar);
 
         JK.setHighlighter(null);
         JK.setName("JK"); // NOI18N
@@ -531,7 +621,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-07-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-08-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -545,7 +635,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-07-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-08-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -636,7 +726,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(250, 255, 245));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(130, 690));
+        FormInput.setPreferredSize(new java.awt.Dimension(130, 1047));
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
@@ -666,7 +756,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         TPasien.setBounds(336, 10, 310, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-07-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-08-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setOpaque(false);
@@ -1172,6 +1262,11 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                 SkalaFLACC1ItemStateChanged(evt);
             }
         });
+        SkalaFLACC1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SkalaFLACC1ActionPerformed(evt);
+            }
+        });
         SkalaFLACC1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 SkalaFLACC1KeyPressed(evt);
@@ -1312,6 +1407,11 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         TotalFLACC.setEditable(false);
         TotalFLACC.setFocusTraversalPolicyProvider(true);
         TotalFLACC.setName("TotalFLACC"); // NOI18N
+        TotalFLACC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TotalFLACCActionPerformed(evt);
+            }
+        });
         FormInput.add(TotalFLACC);
         TotalFLACC.setBounds(810, 660, 40, 23);
 
@@ -1338,6 +1438,340 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         jLabel274.setName("jLabel274"); // NOI18N
         FormInput.add(jLabel274);
         jLabel274.setBounds(20, 260, 380, 23);
+
+        jLabel273.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel273.setText("III. PENGKAJIAN TINGKAT NYERI PASIEN TIDAK SADAR(Kriteria CPOT)");
+        jLabel273.setName("jLabel273"); // NOI18N
+        FormInput.add(jLabel273);
+        jLabel273.setBounds(20, 700, 380, 23);
+
+        jLabel263.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel263.setText("1.Kewaspadaan");
+        jLabel263.setName("jLabel263"); // NOI18N
+        FormInput.add(jLabel263);
+        jLabel263.setBounds(40, 730, 200, 23);
+
+        CPOT1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidur Pulas / Nyenyak ", "Tidur Kurang Nyenyak ", "Gelisah", "Sadar Sepenuhnya dan Waspada", "Hiperaktif" }));
+        CPOT1.setName("CPOT1"); // NOI18N
+        CPOT1.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT1ItemStateChanged(evt);
+            }
+        });
+        CPOT1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CPOT1ActionPerformed(evt);
+            }
+        });
+        CPOT1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT1KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT1);
+        CPOT1.setBounds(250, 730, 550, 23);
+
+        NilaiCPOT1.setEditable(false);
+        NilaiCPOT1.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT1.setName("NilaiCPOT1"); // NOI18N
+        FormInput.add(NilaiCPOT1);
+        NilaiCPOT1.setBounds(810, 730, 40, 23);
+
+        NilaiCPOT2.setEditable(false);
+        NilaiCPOT2.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT2.setName("NilaiCPOT2"); // NOI18N
+        NilaiCPOT2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NilaiCPOT2ActionPerformed(evt);
+            }
+        });
+        FormInput.add(NilaiCPOT2);
+        NilaiCPOT2.setBounds(810, 760, 40, 23);
+
+        CPOT2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tenang", "Relaksasi", "Cemas", "Sangat Cemas", "Panik" }));
+        CPOT2.setName("CPOT2"); // NOI18N
+        CPOT2.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT2ItemStateChanged(evt);
+            }
+        });
+        CPOT2.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT2KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT2);
+        CPOT2.setBounds(250, 760, 550, 23);
+
+        jLabel264.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel264.setText("2. Ketenangan");
+        jLabel264.setName("jLabel264"); // NOI18N
+        FormInput.add(jLabel264);
+        jLabel264.setBounds(40, 760, 200, 23);
+
+        NilaiCPOT3.setEditable(false);
+        NilaiCPOT3.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT3.setName("NilaiCPOT3"); // NOI18N
+        FormInput.add(NilaiCPOT3);
+        NilaiCPOT3.setBounds(810, 790, 40, 23);
+
+        CPOT3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada Respirasi Spontan, Tidak Ada Batuk", "Respirasi Spontan dengan Bantuan Ventilasi", "Kadang Batuk, Terdapat Tahanan/Perlawanan Terhadap Ventilator", "Sering Batuk, Terdapat Tahanan/Perlawanan Terhadap Ventilator", "Melawan Secara Aktif Terhadap Ventilator, Batuk Terus Menerus Tersedak" }));
+        CPOT3.setName("CPOT3"); // NOI18N
+        CPOT3.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT3ItemStateChanged(evt);
+            }
+        });
+        CPOT3.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT3KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT3);
+        CPOT3.setBounds(250, 790, 550, 23);
+
+        jLabel265.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel265.setText("3.Distres Pernafasan");
+        jLabel265.setName("jLabel265"); // NOI18N
+        FormInput.add(jLabel265);
+        jLabel265.setBounds(40, 790, 200, 23);
+
+        NilaiCPOT4.setEditable(false);
+        NilaiCPOT4.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT4.setName("NilaiCPOT4"); // NOI18N
+        FormInput.add(NilaiCPOT4);
+        NilaiCPOT4.setBounds(810, 820, 40, 23);
+
+        CPOT4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Menangis, Tenang, Tidak Menangis", "Terisak-isak", "Merintih", "Menangis", "Berteriak" }));
+        CPOT4.setName("CPOT4"); // NOI18N
+        CPOT4.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT4ItemStateChanged(evt);
+            }
+        });
+        CPOT4.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT4KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT4);
+        CPOT4.setBounds(250, 820, 550, 20);
+
+        jLabel266.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel266.setText("4. Menangis");
+        jLabel266.setName("jLabel266"); // NOI18N
+        FormInput.add(jLabel266);
+        jLabel266.setBounds(40, 820, 200, 23);
+
+        NilaiCPOT5.setEditable(false);
+        NilaiCPOT5.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT5.setName("NilaiCPOT5"); // NOI18N
+        NilaiCPOT5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NilaiCPOT5ActionPerformed(evt);
+            }
+        });
+        FormInput.add(NilaiCPOT5);
+        NilaiCPOT5.setBounds(810, 850, 40, 23);
+
+        CPOT5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada Pergerakan", "Kadang-kadang Pergerakan Perlahan", "Gerakan Pelan", "Pergerakan Aktif", "Pergerakan Sangat Aktif termasuk Badan & Kepala (5)" }));
+        CPOT5.setName("CPOT5"); // NOI18N
+        CPOT5.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT5ItemStateChanged(evt);
+            }
+        });
+        CPOT5.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT5KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT5);
+        CPOT5.setBounds(250, 850, 550, 23);
+
+        jLabel267.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel267.setText("5.Pergerakan");
+        jLabel267.setName("jLabel267"); // NOI18N
+        FormInput.add(jLabel267);
+        jLabel267.setBounds(40, 850, 200, 23);
+
+        jLabel268.setText("Total :");
+        jLabel268.setName("jLabel268"); // NOI18N
+        FormInput.add(jLabel268);
+        jLabel268.setBounds(730, 1000, 70, 23);
+
+        TotalCPOT.setEditable(false);
+        TotalCPOT.setFocusTraversalPolicyProvider(true);
+        TotalCPOT.setName("TotalCPOT"); // NOI18N
+        FormInput.add(TotalCPOT);
+        TotalCPOT.setBounds(810, 1000, 40, 23);
+
+        KeteranganCPOT.setEditable(false);
+        KeteranganCPOT.setText("Score 17–26 adalah indikasi untuk dilakukan manajemen nyeri dan pemakaian sedasi.");
+        KeteranganCPOT.setFocusTraversalPolicyProvider(true);
+        KeteranganCPOT.setName("KeteranganCPOT"); // NOI18N
+        KeteranganCPOT.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                KeteranganCPOTActionPerformed(evt);
+            }
+        });
+        FormInput.add(KeteranganCPOT);
+        KeteranganCPOT.setBounds(130, 1000, 383, 23);
+
+        TingkatResiko4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        TingkatResiko4.setText("Keterangan");
+        TingkatResiko4.setToolTipText("");
+        TingkatResiko4.setName("TingkatResiko4"); // NOI18N
+        FormInput.add(TingkatResiko4);
+        TingkatResiko4.setBounds(50, 1000, 60, 23);
+
+        jLabel275.setText(":");
+        jLabel275.setName("jLabel275"); // NOI18N
+        FormInput.add(jLabel275);
+        jLabel275.setBounds(20, 1000, 107, 23);
+
+        jLabel276.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel276.setText("7. Tegangan Wajah");
+        jLabel276.setName("jLabel276"); // NOI18N
+        FormInput.add(jLabel276);
+        jLabel276.setBounds(40, 910, 200, 23);
+
+        CPOT7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tonus relaks sepenuhnya tidak ada tonus otot", "Tonus otot wajah normal, tidak terlihat tegangan otot", "Wajah yang nyata", "Tegangan beberapa otot wajah terlihat nyata", "Seluruh wajah tegang, meringis", " ", " " }));
+        CPOT7.setName("CPOT7"); // NOI18N
+        CPOT7.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT7ItemStateChanged(evt);
+            }
+        });
+        CPOT7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CPOT7ActionPerformed(evt);
+            }
+        });
+        CPOT7.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT7KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT7);
+        CPOT7.setBounds(250, 910, 550, 23);
+
+        NilaiCPOT7.setEditable(false);
+        NilaiCPOT7.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT7.setName("NilaiCPOT7"); // NOI18N
+        NilaiCPOT7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NilaiCPOT7ActionPerformed(evt);
+            }
+        });
+        FormInput.add(NilaiCPOT7);
+        NilaiCPOT7.setBounds(810, 910, 40, 23);
+
+        jLabel277.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel277.setText("6.Tanus Otot");
+        jLabel277.setName("jLabel277"); // NOI18N
+        FormInput.add(jLabel277);
+        jLabel277.setBounds(40, 880, 200, 23);
+
+        CPOT6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Otot Relaks Sepenuhnya, Tidak Ada Tonus Otot", "Penurunan Tonus Otot", "Penurunan Tonus Otot", "Tonus Otot Normal", "Peningkatan Tonus Otot & Fleksi Jari", "Kekakuan Otot Ekstrim & Fleksi Jari & Kaki" }));
+        CPOT6.setName("CPOT6"); // NOI18N
+        CPOT6.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT6ItemStateChanged(evt);
+            }
+        });
+        CPOT6.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT6KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT6);
+        CPOT6.setBounds(250, 880, 550, 23);
+
+        NilaiCPOT6.setEditable(false);
+        NilaiCPOT6.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT6.setName("NilaiCPOT6"); // NOI18N
+        NilaiCPOT6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NilaiCPOT6ActionPerformed(evt);
+            }
+        });
+        FormInput.add(NilaiCPOT6);
+        NilaiCPOT6.setBounds(810, 880, 40, 23);
+
+        jLabel278.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel278.setText("9. Denyut Jantung");
+        jLabel278.setName("jLabel278"); // NOI18N
+        FormInput.add(jLabel278);
+        jLabel278.setBounds(40, 970, 200, 23);
+
+        CPOT9.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Denyut jantung di bawah batas normal", "Denyut jantung berada di batas normal secara konsisten", "Peningkatan denyut jantung sesekali >15% di atas batas normal (>3× dalam observasi selama 2 menit)", "Seringnya peningkatan denyut jantung >15% di atas batas normal (>3× dalam observasi selama 2 menit)", "Peningkatan denyut jantung terus-menerus 15%" }));
+        CPOT9.setName("CPOT9"); // NOI18N
+        CPOT9.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT9ItemStateChanged(evt);
+            }
+        });
+        CPOT9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CPOT9ActionPerformed(evt);
+            }
+        });
+        CPOT9.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT9KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT9);
+        CPOT9.setBounds(250, 970, 550, 23);
+
+        NilaiCPOT9.setEditable(false);
+        NilaiCPOT9.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT9.setName("NilaiCPOT9"); // NOI18N
+        NilaiCPOT9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NilaiCPOT9ActionPerformed(evt);
+            }
+        });
+        FormInput.add(NilaiCPOT9);
+        NilaiCPOT9.setBounds(810, 970, 40, 23);
+
+        jLabel279.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel279.setText("8. Tegangan Darah");
+        jLabel279.setName("jLabel279"); // NOI18N
+        FormInput.add(jLabel279);
+        jLabel279.setBounds(40, 940, 200, 23);
+
+        CPOT8.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tekanan darah di bawah batas normal", "Tekanan darah berada di batas normal secara konsisten", "Peningkatan tekanan darah sesekali >15% di atas batas normal (>3× dalam observasi selama 2 menit)", "Seringnya peningkatan tekanan darah >15% di atas batas normal (>3× dalam observasi selama 2 menit)", "Peningkatan tekanan darah terus-menerus 15%" }));
+        CPOT8.setName("CPOT8"); // NOI18N
+        CPOT8.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                CPOT8ItemStateChanged(evt);
+            }
+        });
+        CPOT8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CPOT8ActionPerformed(evt);
+            }
+        });
+        CPOT8.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                CPOT8KeyPressed(evt);
+            }
+        });
+        FormInput.add(CPOT8);
+        CPOT8.setBounds(250, 940, 550, 23);
+
+        NilaiCPOT8.setEditable(false);
+        NilaiCPOT8.setFocusTraversalPolicyProvider(true);
+        NilaiCPOT8.setName("NilaiCPOT8"); // NOI18N
+        NilaiCPOT8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NilaiCPOT8ActionPerformed(evt);
+            }
+        });
+        FormInput.add(NilaiCPOT8);
+        NilaiCPOT8.setBounds(810, 940, 40, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1369,14 +1803,17 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else{
-            if (Sequel.menyimpantf("penilaian_ulang_nyeri", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Data", 38, new String[]{
+            if (Sequel.menyimpantf("penilaian_ulang_nyeri", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Data", 58, new String[]{
                     TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Jam.getSelectedItem() + ":" + Menit.getSelectedItem() + ":" + Detik.getSelectedItem(),
                     Nyeri.getSelectedItem().toString(), Provokes.getSelectedItem().toString(), KetProvokes.getText(), Quality.getSelectedItem().toString(), KetQuality.getText(),
                     Lokasi.getText(), Menyebar.getSelectedItem().toString(), SkalaNyeri.getSelectedItem().toString(), Durasi.getText(), NyeriHilang.getSelectedItem().toString(),
                     KetNyeri.getText(), SkalaNIPS1.getSelectedItem().toString(), NilaiNIPS1.getText(), SkalaNIPS2.getSelectedItem().toString(), NilaiNIPS2.getText(), SkalaNIPS3.getSelectedItem().toString(),
                     NilaiNIPS3.getText(), SkalaNIPS4.getSelectedItem().toString(), NilaiNIPS4.getText(), SkalaNIPS5.getSelectedItem().toString(), NilaiNIPS5.getText(), TotalNIPS.getText(), KeteranganPenilaianNyeri.getText(),
                     SkalaFLACC1.getSelectedItem().toString(), NilaiFLACC1.getText(), SkalaFLACC2.getSelectedItem().toString(), NilaiFLACC2.getText(), SkalaFLACC3.getSelectedItem().toString(), NilaiFLACC3.getText(),
-                    SkalaFLACC4.getSelectedItem().toString(), NilaiFLACC4.getText(), SkalaFLACC5.getSelectedItem().toString(), NilaiFLACC5.getText(), TotalFLACC.getText(), KeteranganFLACC.getText(), KdPetugas.getText()
+                    SkalaFLACC4.getSelectedItem().toString(), NilaiFLACC4.getText(), SkalaFLACC5.getSelectedItem().toString(), NilaiFLACC5.getText(), TotalFLACC.getText(), KeteranganFLACC.getText(), 
+                    CPOT1.getSelectedItem().toString(),NilaiCPOT1.getText(),CPOT2.getSelectedItem().toString(),NilaiCPOT2.getText(),CPOT3.getSelectedItem().toString(),NilaiCPOT3.getText(),CPOT4.getSelectedItem().toString(),NilaiCPOT4.getText(),
+                    CPOT5.getSelectedItem().toString(),NilaiCPOT5.getText(),CPOT6.getSelectedItem().toString(),NilaiCPOT6.getText(),CPOT7.getSelectedItem().toString(),NilaiCPOT7.getText(),CPOT8.getSelectedItem().toString(),NilaiCPOT8.getText(),CPOT9.getSelectedItem().toString(),
+                    NilaiCPOT9.getText(),TotalCPOT.getText(),KeteranganCPOT.getText(),KdPetugas.getText()
             }) == true) {
                 tabMode.addRow(new Object[]{
                     TNoRw.getText(), TNoRM.getText(), TPasien.getText(), TglLahir.getText(), JK.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Jam.getSelectedItem() + ":" + Menit.getSelectedItem() + ":" + Detik.getSelectedItem(),
@@ -1384,7 +1821,10 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                     SkalaNyeri.getSelectedItem().toString(), Durasi.getText(), NyeriHilang.getSelectedItem().toString(), KetNyeri.getText(), SkalaNIPS1.getSelectedItem().toString(), NilaiNIPS1.getText(), SkalaNIPS2.getSelectedItem().toString(), NilaiNIPS2.getText(), SkalaNIPS3.getSelectedItem().toString(),
                     NilaiNIPS3.getText(), SkalaNIPS4.getSelectedItem().toString(), NilaiNIPS4.getText(), SkalaNIPS5.getSelectedItem().toString(), NilaiNIPS5.getText(), TotalNIPS.getText(), KeteranganPenilaianNyeri.getText(),
                     SkalaFLACC1.getSelectedItem().toString(), NilaiFLACC1.getText(), SkalaFLACC2.getSelectedItem().toString(), NilaiFLACC2.getText(), SkalaFLACC3.getSelectedItem().toString(), NilaiFLACC3.getText(),
-                    SkalaFLACC4.getSelectedItem().toString(), NilaiFLACC4.getText(), SkalaFLACC5.getSelectedItem().toString(), NilaiFLACC5.getText(), TotalFLACC.getText(), KeteranganFLACC.getText(), KdPetugas.getText(), NmPetugas.getText()
+                    SkalaFLACC4.getSelectedItem().toString(), NilaiFLACC4.getText(), SkalaFLACC5.getSelectedItem().toString(), NilaiFLACC5.getText(), TotalFLACC.getText(), KeteranganFLACC.getText(), 
+                    CPOT1.getSelectedItem().toString(),NilaiCPOT1.getText(),CPOT2.getSelectedItem().toString(),NilaiCPOT2.getText(),CPOT3.getSelectedItem().toString(),NilaiCPOT3.getText(),CPOT4.getSelectedItem().toString(),NilaiCPOT4.getText(),
+                    CPOT5.getSelectedItem().toString(),NilaiCPOT5.getText(),CPOT6.getSelectedItem().toString(),NilaiCPOT6.getText(),CPOT7.getSelectedItem().toString(),NilaiCPOT7.getText(),CPOT8.getSelectedItem().toString(),NilaiCPOT8.getText(),CPOT9.getSelectedItem().toString(),
+                    NilaiCPOT9.getText(),TotalCPOT.getText(),KeteranganCPOT.getText(),KdPetugas.getText(), NmPetugas.getText()
                 });
                 emptTeks();
                 LCount.setText("" + tabMode.getRowCount());
@@ -1417,7 +1857,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString())){
+                if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),61).toString())){
                     hapus();
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
@@ -1446,7 +1886,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
                 }else{
-                    if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString())){
+                    if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),61).toString())){
                         ganti();
                     }else{
                         JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
@@ -1880,6 +2320,166 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnNyeriAnakActionPerformed
 
+    private void CPOT1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT1ItemStateChanged
+      NilaiCPOT1.setText((CPOT1.getSelectedIndex() + 1) + "");
+      isNyeri3();
+    }//GEN-LAST:event_CPOT1ItemStateChanged
+
+    private void CPOT1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT1KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT1KeyPressed
+
+    private void NilaiCPOT2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NilaiCPOT2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NilaiCPOT2ActionPerformed
+
+    private void CPOT2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT2ItemStateChanged
+       NilaiCPOT2.setText((CPOT2.getSelectedIndex() + 1) + "");
+       isNyeri3();
+    }//GEN-LAST:event_CPOT2ItemStateChanged
+
+    private void CPOT2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT2KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT2KeyPressed
+
+    private void CPOT3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT3ItemStateChanged
+       NilaiCPOT3.setText((CPOT3.getSelectedIndex() + 1) + "");
+       isNyeri3();
+    }//GEN-LAST:event_CPOT3ItemStateChanged
+
+    private void CPOT3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT3KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT3KeyPressed
+
+    private void CPOT4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT4ItemStateChanged
+        NilaiCPOT4.setText((CPOT4.getSelectedIndex() + 1) + "");
+        isNyeri3();
+    }//GEN-LAST:event_CPOT4ItemStateChanged
+
+    private void CPOT4KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT4KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT4KeyPressed
+
+    private void NilaiCPOT5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NilaiCPOT5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NilaiCPOT5ActionPerformed
+
+    private void CPOT5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT5ItemStateChanged
+        NilaiCPOT5.setText((CPOT5.getSelectedIndex() + 1) + "");
+        isNyeri3();
+    }//GEN-LAST:event_CPOT5ItemStateChanged
+
+    private void CPOT5KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT5KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT5KeyPressed
+
+    private void CPOT1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CPOT1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT1ActionPerformed
+
+    private void CPOT7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT7ItemStateChanged
+        NilaiCPOT7.setText((CPOT7.getSelectedIndex() + 1) + "");
+        isNyeri3();
+    }//GEN-LAST:event_CPOT7ItemStateChanged
+
+    private void CPOT7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT7KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT7KeyPressed
+
+    private void NilaiCPOT7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NilaiCPOT7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NilaiCPOT7ActionPerformed
+
+    private void CPOT6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT6ItemStateChanged
+       NilaiCPOT6.setText((CPOT6.getSelectedIndex() + 1) + "");
+       isNyeri3();
+    }//GEN-LAST:event_CPOT6ItemStateChanged
+
+    private void CPOT6KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT6KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT6KeyPressed
+
+    private void NilaiCPOT6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NilaiCPOT6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NilaiCPOT6ActionPerformed
+
+    private void CPOT7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CPOT7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT7ActionPerformed
+
+    private void CPOT9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT9ItemStateChanged
+       NilaiCPOT9.setText((CPOT9.getSelectedIndex() + 1) + "");
+       isNyeri3();
+    }//GEN-LAST:event_CPOT9ItemStateChanged
+
+    private void CPOT9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CPOT9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT9ActionPerformed
+
+    private void CPOT9KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT9KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT9KeyPressed
+
+    private void NilaiCPOT9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NilaiCPOT9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NilaiCPOT9ActionPerformed
+
+    private void CPOT8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CPOT8ItemStateChanged
+        NilaiCPOT8.setText((CPOT8.getSelectedIndex() + 1) + "");
+        isNyeri3();
+    }//GEN-LAST:event_CPOT8ItemStateChanged
+
+    private void CPOT8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CPOT8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT8ActionPerformed
+
+    private void CPOT8KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CPOT8KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CPOT8KeyPressed
+
+    private void NilaiCPOT8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NilaiCPOT8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NilaiCPOT8ActionPerformed
+
+    private void KeteranganCPOTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KeteranganCPOTActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KeteranganCPOTActionPerformed
+
+    private void SkalaFLACC1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SkalaFLACC1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SkalaFLACC1ActionPerformed
+
+    private void TotalFLACCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TotalFLACCActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TotalFLACCActionPerformed
+
+    private void MnNyeriPasienTidakSadarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnNyeriPasienTidakSadarActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());   
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar")); 
+            Valid.MyReportqry("rptFormulirPenilaianUlangNyeriTidakSadar.jasper", "report", "::[ Formulir Pengkajian Ulang Nyeri ]::",
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_ulang_nyeri.tanggal,"
+                    + "penilaian_ulang_nyeri.nyeri,penilaian_ulang_nyeri.cpot1,penilaian_ulang_nyeri.nilai_cpot1,penilaian_ulang_nyeri.cpot2,"
+                    + "penilaian_ulang_nyeri.nilai_cpot2,penilaian_ulang_nyeri.cpot3,penilaian_ulang_nyeri.nilai_cpot3,penilaian_ulang_nyeri.cpot4,"
+                    + "penilaian_ulang_nyeri.nilai_cpot4,penilaian_ulang_nyeri.cpot5,penilaian_ulang_nyeri.nilai_cpot5,penilaian_ulang_nyeri.cpot6,penilaian_ulang_nyeri.nilai_cpot6,"
+                    + "penilaian_ulang_nyeri.cpot7,penilaian_ulang_nyeri.nilai_cpot7,penilaian_ulang_nyeri.cpot8,penilaian_ulang_nyeri.nilai_cpot8,penilaian_ulang_nyeri.cpot9,"
+                    + "penilaian_ulang_nyeri.nilai_cpot9,penilaian_ulang_nyeri.cpot_total,penilaian_ulang_nyeri.cpot_keterangan,"
+                    + "penilaian_ulang_nyeri.nip,petugas.nama "
+                    + "from penilaian_ulang_nyeri inner join reg_periksa on penilaian_ulang_nyeri.no_rawat=reg_periksa.no_rawat "
+                    + "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
+                    +"inner join petugas on penilaian_ulang_nyeri.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString() + "'",param
+        
+    );
+        }
+    }//GEN-LAST:event_MnNyeriPasienTidakSadarActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1906,6 +2506,15 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.Button BtnPetugas;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
+    private widget.ComboBox CPOT1;
+    private widget.ComboBox CPOT2;
+    private widget.ComboBox CPOT3;
+    private widget.ComboBox CPOT4;
+    private widget.ComboBox CPOT5;
+    private widget.ComboBox CPOT6;
+    private widget.ComboBox CPOT7;
+    private widget.ComboBox CPOT8;
+    private widget.ComboBox CPOT9;
     private widget.CekBox ChkInput;
     private widget.CekBox ChkKejadian;
     private widget.Tanggal DTPCari1;
@@ -1919,6 +2528,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.TextBox KetNyeri;
     private widget.TextBox KetProvokes;
     private widget.TextBox KetQuality;
+    private widget.TextBox KeteranganCPOT;
     private widget.TextBox KeteranganFLACC;
     private widget.TextBox KeteranganPenilaianNyeri;
     private widget.Label LCount;
@@ -1927,7 +2537,17 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.ComboBox Menyebar;
     private javax.swing.JMenuItem MnNyeriAnak;
     private javax.swing.JMenuItem MnNyeriBayi;
+    private javax.swing.JMenuItem MnNyeriPasienTidakSadar;
     private javax.swing.JMenuItem MnPenilaianUlangNyeri;
+    private widget.TextBox NilaiCPOT1;
+    private widget.TextBox NilaiCPOT2;
+    private widget.TextBox NilaiCPOT3;
+    private widget.TextBox NilaiCPOT4;
+    private widget.TextBox NilaiCPOT5;
+    private widget.TextBox NilaiCPOT6;
+    private widget.TextBox NilaiCPOT7;
+    private widget.TextBox NilaiCPOT8;
+    private widget.TextBox NilaiCPOT9;
     private widget.TextBox NilaiFLACC1;
     private widget.TextBox NilaiFLACC2;
     private widget.TextBox NilaiFLACC3;
@@ -1965,6 +2585,8 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.TextBox TglLahir;
     private widget.Label TingkatResiko2;
     private widget.Label TingkatResiko3;
+    private widget.Label TingkatResiko4;
+    private widget.TextBox TotalCPOT;
     private widget.TextBox TotalFLACC;
     private widget.TextBox TotalNIPS;
     private widget.InternalFrame internalFrame1;
@@ -1984,11 +2606,23 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
     private widget.Label jLabel260;
     private widget.Label jLabel261;
     private widget.Label jLabel262;
+    private widget.Label jLabel263;
+    private widget.Label jLabel264;
+    private widget.Label jLabel265;
+    private widget.Label jLabel266;
+    private widget.Label jLabel267;
+    private widget.Label jLabel268;
     private widget.Label jLabel269;
     private widget.Label jLabel270;
     private widget.Label jLabel271;
     private widget.Label jLabel272;
+    private widget.Label jLabel273;
     private widget.Label jLabel274;
+    private widget.Label jLabel275;
+    private widget.Label jLabel276;
+    private widget.Label jLabel277;
+    private widget.Label jLabel278;
+    private widget.Label jLabel279;
     private widget.Label jLabel4;
     private widget.Label jLabel6;
     private widget.Label jLabel67;
@@ -2029,7 +2663,11 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                         + "penilaian_ulang_nyeri.nilai_nips5,penilaian_ulang_nyeri.skala_nips_total,penilaian_ulang_nyeri.skala_nips_keterangan,penilaian_ulang_nyeri.skala_flacc1,"
                         + "penilaian_ulang_nyeri.nilai_flacc1,penilaian_ulang_nyeri.skala_flacc2,penilaian_ulang_nyeri.nilai_flacc2,penilaian_ulang_nyeri.skala_flacc3,"
                         + "penilaian_ulang_nyeri.nilai_flacc3,penilaian_ulang_nyeri.skala_flacc4,penilaian_ulang_nyeri.nilai_flacc4,penilaian_ulang_nyeri.skala_flacc5,"
-                        + "penilaian_ulang_nyeri.nilai_flacc5,penilaian_ulang_nyeri.skala_flacc_total,penilaian_ulang_nyeri.skala_flacc_keterangan,penilaian_ulang_nyeri.nip,petugas.nama "
+                        + "penilaian_ulang_nyeri.nilai_flacc5,penilaian_ulang_nyeri.skala_flacc_total,penilaian_ulang_nyeri.skala_flacc_keterangan,"
+                        + "penilaian_ulang_nyeri.cpot1,penilaian_ulang_nyeri.nilai_cpot1,penilaian_ulang_nyeri.cpot2,penilaian_ulang_nyeri.nilai_cpot2,penilaian_ulang_nyeri.cpot3,"
+                        + "penilaian_ulang_nyeri.nilai_cpot3,penilaian_ulang_nyeri.cpot4,penilaian_ulang_nyeri.nilai_cpot4,penilaian_ulang_nyeri.cpot5,"
+                        + "penilaian_ulang_nyeri.nilai_cpot5,penilaian_ulang_nyeri.cpot6,penilaian_ulang_nyeri.nilai_cpot6,penilaian_ulang_nyeri.cpot7,penilaian_ulang_nyeri.nilai_cpot7,"
+                        + "penilaian_ulang_nyeri.cpot8,penilaian_ulang_nyeri.nilai_cpot8,penilaian_ulang_nyeri.cpot9,penilaian_ulang_nyeri.nilai_cpot9,penilaian_ulang_nyeri.cpot_total,penilaian_ulang_nyeri.cpot_keterangan,penilaian_ulang_nyeri.nip,petugas.nama "
                         + "from penilaian_ulang_nyeri inner join reg_periksa on penilaian_ulang_nyeri.no_rawat=reg_periksa.no_rawat "
                         + "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
                         + "inner join petugas on penilaian_ulang_nyeri.nip=petugas.nip where "
@@ -2045,7 +2683,12 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                         + "penilaian_ulang_nyeri.nilai_nips5,penilaian_ulang_nyeri.skala_nips_total,penilaian_ulang_nyeri.skala_nips_keterangan,penilaian_ulang_nyeri.skala_flacc1,"
                         + "penilaian_ulang_nyeri.nilai_flacc1,penilaian_ulang_nyeri.skala_flacc2,penilaian_ulang_nyeri.nilai_flacc2,penilaian_ulang_nyeri.skala_flacc3,"
                         + "penilaian_ulang_nyeri.nilai_flacc3,penilaian_ulang_nyeri.skala_flacc4,penilaian_ulang_nyeri.nilai_flacc4,penilaian_ulang_nyeri.skala_flacc5,"
-                        + "penilaian_ulang_nyeri.nilai_flacc5,penilaian_ulang_nyeri.skala_flacc_total,penilaian_ulang_nyeri.skala_flacc_keterangan,penilaian_ulang_nyeri.nip,petugas.nama "
+                        + "penilaian_ulang_nyeri.nilai_flacc5,penilaian_ulang_nyeri.skala_flacc_total,penilaian_ulang_nyeri.skala_flacc_keterangan,"
+                        + "penilaian_ulang_nyeri.cpot1,penilaian_ulang_nyeri.nilai_cpot1,penilaian_ulang_nyeri.cpot2,penilaian_ulang_nyeri.nilai_cpot2,penilaian_ulang_nyeri.cpot3,"
+                        + "penilaian_ulang_nyeri.nilai_cpot3,penilaian_ulang_nyeri.cpot4,penilaian_ulang_nyeri.nilai_cpot4,penilaian_ulang_nyeri.cpot5,"
+                        + "penilaian_ulang_nyeri.nilai_cpot5,penilaian_ulang_nyeri.cpot6,penilaian_ulang_nyeri.nilai_cpot6,penilaian_ulang_nyeri.cpot7,penilaian_ulang_nyeri.nilai_cpot7,"
+                        + "penilaian_ulang_nyeri.cpot8,penilaian_ulang_nyeri.nilai_cpot8,penilaian_ulang_nyeri.cpot9,penilaian_ulang_nyeri.nilai_cpot9,penilaian_ulang_nyeri.cpot_total,penilaian_ulang_nyeri.cpot_keterangan,"
+                        + "penilaian_ulang_nyeri.nip,petugas.nama "
                         + "from penilaian_ulang_nyeri inner join reg_periksa on penilaian_ulang_nyeri.no_rawat=reg_periksa.no_rawat "
                         + "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
                         + "inner join petugas on penilaian_ulang_nyeri.nip=petugas.nip where "
@@ -2076,7 +2719,8 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
                         rs.getString("skala_nips1"),rs.getString("nilai_nips1"),rs.getString("skala_nips2"),rs.getString("nilai_nips2"),rs.getString("skala_nips3"),rs.getString("nilai_nips3"),
                         rs.getString("skala_nips4"),rs.getString("nilai_nips4"),rs.getString("skala_nips5"),rs.getString("nilai_nips5"),rs.getString("skala_nips_total"),rs.getString("skala_nips_keterangan"),
                         rs.getString("skala_flacc1"),rs.getString("nilai_flacc1"),rs.getString("skala_flacc2"),rs.getString("nilai_flacc2"),rs.getString("skala_flacc3"),rs.getString("nilai_flacc3"),
-                        rs.getString("skala_flacc4"),rs.getString("nilai_flacc4"),rs.getString("skala_flacc5"),rs.getString("nilai_flacc5"),rs.getString("skala_flacc_total"),rs.getString("skala_flacc_keterangan"),rs.getString("nip"),rs.getString("nama")
+                        rs.getString("skala_flacc4"),rs.getString("nilai_flacc4"),rs.getString("skala_flacc5"),rs.getString("nilai_flacc5"),rs.getString("skala_flacc_total"),rs.getString("skala_flacc_keterangan"),rs.getString("cpot1"),rs.getString("nilai_cpot1"),rs.getString("cpot2"),rs.getString("nilai_cpot2"),rs.getString("cpot3"),rs.getString("nilai_cpot3"),
+                        rs.getString("cpot4"),rs.getString("nilai_cpot4"),rs.getString("cpot5"),rs.getString("nilai_cpot5"),rs.getString("cpot6"),rs.getString("nilai_cpot6"),rs.getString("cpot7"),rs.getString("nilai_cpot7"),rs.getString("cpot8"),rs.getString("nilai_cpot8"),rs.getString("cpot9"),rs.getString("nilai_cpot9"),rs.getString("cpot_total"),rs.getString("cpot_keterangan"),rs.getString("nip"),rs.getString("nama")
                     });
                 }
             } catch (Exception e) {
@@ -2153,6 +2797,26 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             NilaiFLACC5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),38).toString());
             TotalFLACC.setText(tbObat.getValueAt(tbObat.getSelectedRow(),39).toString());
             KeteranganFLACC.setText(tbObat.getValueAt(tbObat.getSelectedRow(),40).toString());
+            CPOT1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString());
+            NilaiCPOT1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),42).toString());
+            CPOT2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),43).toString());
+            NilaiCPOT2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),44).toString());
+            CPOT3.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),45).toString());
+            NilaiCPOT3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),46).toString());
+            CPOT4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),47).toString());
+            NilaiCPOT4.setText(tbObat.getValueAt(tbObat.getSelectedRow(),48).toString());
+            CPOT5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),49).toString());
+            NilaiCPOT5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),50).toString());
+            CPOT6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),51).toString());
+            NilaiCPOT6.setText(tbObat.getValueAt(tbObat.getSelectedRow(),52).toString());
+            CPOT7.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),53).toString());
+            NilaiCPOT7.setText(tbObat.getValueAt(tbObat.getSelectedRow(),54).toString());
+            CPOT8.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),55).toString());
+            NilaiCPOT8.setText(tbObat.getValueAt(tbObat.getSelectedRow(),56).toString());
+            CPOT9.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),57).toString());
+            NilaiCPOT9.setText(tbObat.getValueAt(tbObat.getSelectedRow(),58).toString());
+            TotalCPOT.setText(tbObat.getValueAt(tbObat.getSelectedRow(),59).toString());
+            KeteranganCPOT.setText(tbObat.getValueAt(tbObat.getSelectedRow(),60).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(11,13));
             Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(17,19));
@@ -2266,6 +2930,16 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             KeteranganFLACC.setText("0 : Tidak Nyeri");
         }
     }
+     private void isNyeri3() {
+        try {
+            TotalCPOT.setText((Integer.parseInt(NilaiCPOT1.getText()) + Integer.parseInt(NilaiCPOT2.getText()) + Integer.parseInt(NilaiCPOT3.getText()) + Integer.parseInt(NilaiCPOT4.getText()) + Integer.parseInt(NilaiCPOT5.getText())+ Integer.parseInt(NilaiCPOT6.getText())+ Integer.parseInt(NilaiCPOT7.getText())+ Integer.parseInt(NilaiCPOT8.getText())+ Integer.parseInt(NilaiCPOT9.getText())) + "");
+        } catch (Exception e) {
+            TotalCPOT.setText("0");
+        }
+    }
+     
+     
+     
 
     private void jam(){
         ActionListener taskPerformer = new ActionListener(){
@@ -2324,14 +2998,16 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         if (Sequel.mengedittf("penilaian_ulang_nyeri", "tanggal=? and no_rawat=?", "no_rawat=?,tanggal=?,nyeri=?,provokes=?,ket_provokes=?,quality=?,ket_quality=?,lokasi=?,"
                 + "menyebar=?,skala_nyeri=?,durasi=?,nyeri_hilang=?,ket_nyeri=?,skala_nips1=?,nilai_nips1=?,skala_nips2=?,nilai_nips2=?,skala_nips3=?,nilai_nips3=?,skala_nips4=?,"
                 + "nilai_nips4=?,skala_nips5=?,nilai_nips5=?,skala_nips_total=?,skala_nips_keterangan=?,skala_flacc1=?,nilai_flacc1=?,skala_flacc2=?,nilai_flacc2=?,skala_flacc3=?,nilai_flacc3=?,"
-                + "skala_flacc4=?,nilai_flacc4=?,skala_flacc5=?,nilai_flacc5=?,skala_flacc_total=?,skala_flacc_keterangan=?,nip=?", 40, new String[]{
+                + "skala_flacc4=?,nilai_flacc4=?,skala_flacc5=?,nilai_flacc5=?,skala_flacc_total=?,skala_flacc_keterangan=?,cpot1=?,nilai_cpot1=?,cpot2=?,nilai_cpot2=?,cpot3=?,nilai_cpot3=?,cpot4=?,nilai_cpot4=?,cpot5=?,nilai_cpot5=?,cpot6=?,nilai_cpot6=?,cpot7=?,nilai_cpot7=?,cpot8=?,nilai_cpot8=?,cpot9=?,nilai_cpot9=?,cpot_total=?,cpot_keterangan=?,nip=?", 60, new String[]{
                     TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + "") + " " + Jam.getSelectedItem() + ":" + Menit.getSelectedItem() + ":" + Detik.getSelectedItem(),
                     Nyeri.getSelectedItem().toString(), Provokes.getSelectedItem().toString(), KetProvokes.getText(), Quality.getSelectedItem().toString(), KetQuality.getText(),
                     Lokasi.getText(), Menyebar.getSelectedItem().toString(), SkalaNyeri.getSelectedItem().toString(), Durasi.getText(), NyeriHilang.getSelectedItem().toString(),
                     KetNyeri.getText(), SkalaNIPS1.getSelectedItem().toString(), NilaiNIPS1.getText(), SkalaNIPS2.getSelectedItem().toString(), NilaiNIPS2.getText(), SkalaNIPS3.getSelectedItem().toString(),
                     NilaiNIPS3.getText(), SkalaNIPS4.getSelectedItem().toString(), NilaiNIPS4.getText(), SkalaNIPS5.getSelectedItem().toString(), NilaiNIPS5.getText(), TotalNIPS.getText(), KeteranganPenilaianNyeri.getText(),
                     SkalaFLACC1.getSelectedItem().toString(), NilaiFLACC1.getText(), SkalaFLACC2.getSelectedItem().toString(), NilaiFLACC2.getText(), SkalaFLACC3.getSelectedItem().toString(), NilaiFLACC3.getText(),
-                    SkalaFLACC4.getSelectedItem().toString(), NilaiFLACC4.getText(), SkalaFLACC5.getSelectedItem().toString(), NilaiFLACC5.getText(), TotalFLACC.getText(), KeteranganFLACC.getText(), KdPetugas.getText(), tbObat.getValueAt(tbObat.getSelectedRow(), 5).toString(), tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString()
+                    SkalaFLACC4.getSelectedItem().toString(), NilaiFLACC4.getText(), SkalaFLACC5.getSelectedItem().toString(), NilaiFLACC5.getText(), TotalFLACC.getText(), KeteranganFLACC.getText(),CPOT1.getSelectedItem().toString(),NilaiCPOT1.getText(),CPOT2.getSelectedItem().toString(),NilaiCPOT2.getText(),CPOT3.getSelectedItem().toString(),NilaiCPOT3.getText(),CPOT4.getSelectedItem().toString(),NilaiCPOT4.getText(),
+                    CPOT5.getSelectedItem().toString(),NilaiCPOT5.getText(),CPOT6.getSelectedItem().toString(),NilaiCPOT6.getText(),CPOT7.getSelectedItem().toString(),NilaiCPOT7.getText(),CPOT8.getSelectedItem().toString(),NilaiCPOT8.getText(),CPOT9.getSelectedItem().toString(),
+                    NilaiCPOT9.getText(),TotalCPOT.getText(),KeteranganCPOT.getText() ,KdPetugas.getText(), tbObat.getValueAt(tbObat.getSelectedRow(), 5).toString(), tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString()
                 }) == true) {
             tbObat.setValueAt(TNoRw.getText(), tbObat.getSelectedRow(), 0);
             tbObat.setValueAt(TNoRM.getText(), tbObat.getSelectedRow(), 1);
@@ -2374,8 +3050,28 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
             tbObat.setValueAt(NilaiFLACC5.getText(), tbObat.getSelectedRow(), 38);
             tbObat.setValueAt(TotalFLACC.getText(), tbObat.getSelectedRow(), 39);
             tbObat.setValueAt(KeteranganFLACC.getText(), tbObat.getSelectedRow(), 40);
-            tbObat.setValueAt(KdPetugas.getText(), tbObat.getSelectedRow(), 41);
-            tbObat.setValueAt(NmPetugas.getText(), tbObat.getSelectedRow(), 42);
+            tbObat.setValueAt(CPOT1.getSelectedItem().toString(), tbObat.getSelectedRow(), 41);
+            tbObat.setValueAt(NilaiCPOT1.getText(), tbObat.getSelectedRow(), 42);
+            tbObat.setValueAt(CPOT2.getSelectedItem().toString(), tbObat.getSelectedRow(), 43);
+            tbObat.setValueAt(NilaiCPOT2.getText(), tbObat.getSelectedRow(), 44);
+            tbObat.setValueAt(CPOT3.getSelectedItem().toString(), tbObat.getSelectedRow(), 45);
+            tbObat.setValueAt(NilaiCPOT3.getText(), tbObat.getSelectedRow(), 46);
+            tbObat.setValueAt(CPOT4.getSelectedItem().toString(), tbObat.getSelectedRow(), 47);
+            tbObat.setValueAt(NilaiCPOT4.getText(), tbObat.getSelectedRow(), 48);
+            tbObat.setValueAt(CPOT5.getSelectedItem().toString(), tbObat.getSelectedRow(), 49);
+            tbObat.setValueAt(NilaiCPOT5.getText(), tbObat.getSelectedRow(), 50);
+            tbObat.setValueAt(CPOT6.getSelectedItem().toString(), tbObat.getSelectedRow(), 51);
+            tbObat.setValueAt(NilaiCPOT6.getText(), tbObat.getSelectedRow(), 52);
+            tbObat.setValueAt(CPOT7.getSelectedItem().toString(), tbObat.getSelectedRow(), 53);
+            tbObat.setValueAt(NilaiCPOT7.getText(), tbObat.getSelectedRow(), 54);
+            tbObat.setValueAt(CPOT8.getSelectedItem().toString(), tbObat.getSelectedRow(), 55);
+            tbObat.setValueAt(NilaiCPOT8.getText(), tbObat.getSelectedRow(), 56);
+            tbObat.setValueAt(CPOT7.getSelectedItem().toString(), tbObat.getSelectedRow(), 57);
+            tbObat.setValueAt(NilaiCPOT7.getText(), tbObat.getSelectedRow(), 58);
+            tbObat.setValueAt(TotalCPOT.getText(), tbObat.getSelectedRow(), 59);
+            tbObat.setValueAt(KeteranganCPOT.getText(), tbObat.getSelectedRow(), 60);
+            tbObat.setValueAt(KdPetugas.getText(), tbObat.getSelectedRow(), 61);
+            tbObat.setValueAt(NmPetugas.getText(), tbObat.getSelectedRow(), 62);
             emptTeks();
         }
     }
