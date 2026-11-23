@@ -692,10 +692,10 @@
 					<font fontName="Tahoma" size="8" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Tanggal & Waktu ]]></text>
+				<text><![CDATA[Mulai Operasi]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
-				<reportElement x="100" y="148" width="156" height="10" uuid="42972538-de24-4eb8-bb80-9688c776aca4">
+				<reportElement x="96" y="148" width="156" height="10" uuid="42972538-de24-4eb8-bb80-9688c776aca4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
