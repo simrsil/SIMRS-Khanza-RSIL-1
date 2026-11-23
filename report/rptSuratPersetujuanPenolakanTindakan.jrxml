@@ -27,29 +27,97 @@
 	<parameter name="finger2" class="java.lang.String"/>
 	<parameter name="pemberi_informasi" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,
-				pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,
-				persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.diagnosa_konfirmasi,persetujuan_penolakan_tindakan.tindakan,
-				persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,
-				persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,
-				persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,
-				persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,reg_periksa.umurdaftar,
-				persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,
-				persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,reg_periksa.sttsumur,
-				persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,
-				persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,
-				persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga
-				,persetujuan_penolakan_tindakan.kd_pemberi_informasi,persetujuan_penolakan_tindakan.kd_pemberi_formulir,persetujuan_penolakan_tindakan.kondisi,persetujuan_penolakan_tindakan.kondisi_konfirmasi
-                ,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga_konfirmasi,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan,persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi 
-				,persetujuan_penolakan_tindakan.nm_tindakan,persetujuan_penolakan_tindakan.tgl_tindakan  
-				from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat 
-				inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis 
-				inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter 
-				inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip
-				inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel 
-				inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec 
-				inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab 
-				inner join propinsi on pasien.kd_prop=propinsi.kd_prop]]>
+		<![CDATA[SELECT
+	    persetujuan_penolakan_tindakan.no_pernyataan,
+	    reg_periksa.no_rawat,
+	    pasien.no_rkm_medis,
+	    pasien.nm_pasien,
+	    pasien.jk,
+	    pasien.tgl_lahir,
+	    pasien.tmp_lahir,
+	    CONCAT(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) AS alamat,
+	
+	    persetujuan_penolakan_tindakan.tanggal,
+	    persetujuan_penolakan_tindakan.diagnosa,
+	    persetujuan_penolakan_tindakan.diagnosa_konfirmasi,
+	    persetujuan_penolakan_tindakan.tindakan,
+	    persetujuan_penolakan_tindakan.tindakan_konfirmasi,
+	    persetujuan_penolakan_tindakan.indikasi_tindakan,
+	    persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,
+	    persetujuan_penolakan_tindakan.tata_cara,
+	    persetujuan_penolakan_tindakan.tata_cara_konfirmasi,
+	    persetujuan_penolakan_tindakan.tujuan,
+	    persetujuan_penolakan_tindakan.tujuan_konfirmasi,
+	    persetujuan_penolakan_tindakan.risiko,
+	    persetujuan_penolakan_tindakan.risiko_konfirmasi,
+	    persetujuan_penolakan_tindakan.komplikasi,
+	    persetujuan_penolakan_tindakan.komplikasi_konfirmasi,
+	    persetujuan_penolakan_tindakan.prognosis,
+	    persetujuan_penolakan_tindakan.prognosis_konfirmasi,
+	    persetujuan_penolakan_tindakan.alternatif_dan_risikonya,
+	    reg_periksa.umurdaftar,
+	    persetujuan_penolakan_tindakan.alternatif_konfirmasi,
+	    persetujuan_penolakan_tindakan.biaya,
+	    persetujuan_penolakan_tindakan.biaya_konfirmasi,
+	    persetujuan_penolakan_tindakan.lain_lain,
+	    persetujuan_penolakan_tindakan.lain_lain_konfirmasi,
+	    persetujuan_penolakan_tindakan.kd_dokter,
+	    dokter.nm_dokter,
+	    persetujuan_penolakan_tindakan.nip,
+	    petugas.nama,
+	    reg_periksa.sttsumur,
+	
+	    persetujuan_penolakan_tindakan.penerima_informasi,
+	    persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,
+	    persetujuan_penolakan_tindakan.jk_penerima_informasi,
+	    persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,
+	    persetujuan_penolakan_tindakan.umur_penerima_informasi,
+	    persetujuan_penolakan_tindakan.alamat_penerima_informasi,
+	    persetujuan_penolakan_tindakan.no_hp,
+	    persetujuan_penolakan_tindakan.hubungan_penerima_informasi,
+	    persetujuan_penolakan_tindakan.pernyataan,
+	    persetujuan_penolakan_tindakan.saksi_keluarga,
+	
+	    -- CUSTOM RSIL
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kd_pemberi_informasi,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kondisi,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kondisi_konfirmasi,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_terduga,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_terduga_konfirmasi,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_dilakukan_tindakan,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.nm_tindakan,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.tgl_tindakan,
+	    rsi_persetujuan_penolakan_tindakan_tambahan.jenis_pernyataan
+	
+	FROM persetujuan_penolakan_tindakan
+	
+	INNER JOIN reg_periksa
+	    ON persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat
+	
+	INNER JOIN pasien
+	    ON pasien.no_rkm_medis=reg_periksa.no_rkm_medis
+	
+	INNER JOIN dokter
+	    ON dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter
+	
+	INNER JOIN petugas
+	    ON petugas.nip=persetujuan_penolakan_tindakan.nip
+	
+	INNER JOIN kelurahan
+	    ON pasien.kd_kel=kelurahan.kd_kel
+	
+	INNER JOIN kecamatan
+	    ON pasien.kd_kec=kecamatan.kd_kec
+	
+	INNER JOIN kabupaten
+	    ON pasien.kd_kab=kabupaten.kd_kab
+	
+	INNER JOIN propinsi
+	    ON pasien.kd_prop=propinsi.kd_prop
+	
+	LEFT JOIN rsi_persetujuan_penolakan_tindakan_tambahan
+	    ON rsi_persetujuan_penolakan_tindakan_tambahan.no_pernyataan=persetujuan_penolakan_tindakan.no_pernyataan]]>
 	</queryString>
 	<field name="no_pernyataan" class="java.lang.String"/>
 	<field name="no_rawat" class="java.lang.String"/>
@@ -106,6 +174,7 @@
 	<field name="kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi" class="java.lang.String"/>
 	<field name="nm_tindakan" class="java.lang.String"/>
 	<field name="tgl_tindakan" class="java.sql.Date"/>
+	<field name="jenis_pernyataan" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -120,14 +189,6 @@
 					<pen lineWidth="0.75"/>
 				</graphicElement>
 			</rectangle>
-			<staticText>
-				<reportElement mode="Opaque" x="0" y="50" width="540" height="21" backcolor="#F0F0DC" uuid="31b7a553-01e5-4309-8eb3-388b59493704"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="12" isBold="true" isItalic="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[PERSETUJUAN TINDAKAN KEDOKTERAN]]></text>
-			</staticText>
 			<textField isStretchWithOverflow="true">
 				<reportElement x="5" y="936" width="126" height="20" uuid="61481e35-032b-4bda-8774-c5fa08d79a61">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1546,7 +1607,7 @@
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement x="35" y="407" width="112" height="22" uuid="6973db29-6830-4269-8bdd-5233b263ec10">
+				<reportElement x="35" y="407" width="121" height="22" uuid="6973db29-6830-4269-8bdd-5233b263ec10">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Justified">
@@ -1908,16 +1969,6 @@
 				<text><![CDATA[Bila pasien tidak kompeten atau tidak mau menerima informasi, maka penerima informasi adalah wali atau keluarga terdekat]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="153" y="644" width="249" height="15" uuid="18916fb4-9050-4865-852d-5d1efee58674">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="10" isBold="true" isItalic="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[PERSETUJUAN TINDAKAN KEDOKTERAN]]></text>
-			</staticText>
-			<staticText>
 				<reportElement x="5" y="660" width="500" height="15" uuid="0fcab336-3b58-4d8d-b99c-0c2a1b88ca56">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -2165,6 +2216,32 @@
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tgl_lahir}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="-2" y="51" width="545" height="20" backcolor="#FFFFFF" uuid="efc13c1e-877d-4b5f-9a90-7a2fc8770d3d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="14" isBold="true" isItalic="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[("PERSETUJUAN TINDAKAN " + $F{jenis_pernyataan}).toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="-2" y="644" width="545" height="14" backcolor="#FFFFFF" uuid="16613d96-b426-44d1-934c-4be6633ef7b5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="10" isBold="true" isItalic="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[("PERSETUJUAN TINDAKAN" + $F{jenis_pernyataan}).toUpperCase()]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

@@ -78,14 +78,33 @@ $file                   = $folderPath . $fileName;
 file_put_contents($file, $image_base64);
 
 Tambah3("bukti_persetujuan_penolakan_tindakan_penerimainformasi", "'" . $nopernyataan . "','pages/upload/$fileName'");
-Ubah2("persetujuan_penolakan_tindakan", "diagnosa_konfirmasi='$diagnosa_konfirmasi',tindakan_konfirmasi='$tindakan_konfirmasi',indikasi_tindakan_konfirmasi='$indikasi_tindakan_konfirmasi',
-           tata_cara_konfirmasi='$tata_cara_konfirmasi',tujuan_konfirmasi='$tujuan_konfirmasi',risiko_konfirmasi='$risiko_konfirmasi',komplikasi_konfirmasi='$komplikasi_konfirmasi',
-           prognosis_konfirmasi='$prognosis_konfirmasi',alternatif_konfirmasi='$alternatif_konfirmasi',biaya_konfirmasi='$biaya_konfirmasi',lain_lain_konfirmasi='$lain_lain_konfirmasi',
-           pernyataan='$pilihansetuju', 
-            kondisi_konfirmasi='$kondisi_konfirmasi',
-            kemungkinan_hasil_tidak_terduga_konfirmasi ='$kemungkinan_hasil_tidak_terduga_konfirmasi',
-            kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi ='$kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi'
-           where no_pernyataan='$nopernyataan'");
+
+// UPDATE TABEL UTAMA KHANZA
+Ubah2(
+    "persetujuan_penolakan_tindakan",
+    "diagnosa_konfirmasi='$diagnosa_konfirmasi',
+    tindakan_konfirmasi='$tindakan_konfirmasi',
+    indikasi_tindakan_konfirmasi='$indikasi_tindakan_konfirmasi',
+    tata_cara_konfirmasi='$tata_cara_konfirmasi',
+    tujuan_konfirmasi='$tujuan_konfirmasi',
+    risiko_konfirmasi='$risiko_konfirmasi',
+    komplikasi_konfirmasi='$komplikasi_konfirmasi',
+    prognosis_konfirmasi='$prognosis_konfirmasi',
+    alternatif_konfirmasi='$alternatif_konfirmasi',
+    biaya_konfirmasi='$biaya_konfirmasi',
+    lain_lain_konfirmasi='$lain_lain_konfirmasi',
+    pernyataan='$pilihansetuju'
+    where no_pernyataan='$nopernyataan'"
+);
+
+// UPDATE TABEL TAMBAHAN CUSTOM RSIL
+Ubah2(
+    "rsi_persetujuan_penolakan_tindakan_tambahan",
+    "kondisi_konfirmasi='$kondisi_konfirmasi',
+    kemungkinan_hasil_tidak_terduga_konfirmasi='$kemungkinan_hasil_tidak_terduga_konfirmasi',
+    kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi='$kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi'
+    where no_pernyataan='$nopernyataan'"
+);
 ?>
 
 <head>

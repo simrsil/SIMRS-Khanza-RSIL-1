@@ -64,20 +64,52 @@ $hubungan_penerima_informasi = "";
 $saksi_keluarga         = "";
 
 $kondisi                = "";
-$_sql2  = "select persetujuan_penolakan_tindakan.tanggal,persetujuan_penolakan_tindakan.diagnosa,persetujuan_penolakan_tindakan.tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan,
-               persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.komplikasi,
-               persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.biaya,
-               persetujuan_penolakan_tindakan.lain_lain,persetujuan_penolakan_tindakan.kd_dokter,persetujuan_penolakan_tindakan.nip,persetujuan_penolakan_tindakan.penerima_informasi,
-               persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,if(persetujuan_penolakan_tindakan.jk_penerima_informasi='L','LAKI-LAKI','PEREMPUAN') as jk_penerima_informasi,
-               DATE_FORMAT(persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,'%d-%m-%Y') as tanggal_lahir_penerima_informasi,
-               persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,
-               persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.saksi_keluarga,
-                persetujuan_penolakan_tindakan.kondisi,
-                persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_terduga,
-                persetujuan_penolakan_tindakan.kemungkinan_hasil_tidak_dilakukan_tindakan 
-               from persetujuan_penolakan_tindakan where persetujuan_penolakan_tindakan.no_pernyataan='$nopernyataan'";
+$_sql2 = "SELECT
+    persetujuan_penolakan_tindakan.tanggal,
+    persetujuan_penolakan_tindakan.diagnosa,
+    persetujuan_penolakan_tindakan.tindakan,
+    persetujuan_penolakan_tindakan.indikasi_tindakan,
+    persetujuan_penolakan_tindakan.tata_cara,
+    persetujuan_penolakan_tindakan.tujuan,
+    persetujuan_penolakan_tindakan.risiko,
+    persetujuan_penolakan_tindakan.komplikasi,
+    persetujuan_penolakan_tindakan.prognosis,
+    persetujuan_penolakan_tindakan.alternatif_dan_risikonya,
+    persetujuan_penolakan_tindakan.biaya,
+    persetujuan_penolakan_tindakan.lain_lain,
+    persetujuan_penolakan_tindakan.kd_dokter,
+    persetujuan_penolakan_tindakan.nip,
+    persetujuan_penolakan_tindakan.penerima_informasi,
+    persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,
+    IF(persetujuan_penolakan_tindakan.jk_penerima_informasi='L','LAKI-LAKI','PEREMPUAN') AS jk_penerima_informasi,
+    DATE_FORMAT(persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,'%d-%m-%Y') AS tanggal_lahir_penerima_informasi,
+    persetujuan_penolakan_tindakan.umur_penerima_informasi,
+    persetujuan_penolakan_tindakan.alamat_penerima_informasi,
+    persetujuan_penolakan_tindakan.no_hp,
+    persetujuan_penolakan_tindakan.hubungan_penerima_informasi,
+    persetujuan_penolakan_tindakan.saksi_keluarga,
+
+    -- CUSTOM RSIL (TABEL TAMBAHAN)
+    rsi_persetujuan_penolakan_tindakan_tambahan.kd_pemberi_informasi,
+    rsi_persetujuan_penolakan_tindakan_tambahan.kondisi,
+    rsi_persetujuan_penolakan_tindakan_tambahan.kondisi_konfirmasi,
+    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_terduga,
+    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_terduga_konfirmasi,
+    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_dilakukan_tindakan,
+    rsi_persetujuan_penolakan_tindakan_tambahan.kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi,
+    rsi_persetujuan_penolakan_tindakan_tambahan.nm_tindakan,
+    rsi_persetujuan_penolakan_tindakan_tambahan.tgl_tindakan,
+    rsi_persetujuan_penolakan_tindakan_tambahan.jenis_pernyataan
+
+FROM persetujuan_penolakan_tindakan
+LEFT JOIN rsi_persetujuan_penolakan_tindakan_tambahan
+    ON rsi_persetujuan_penolakan_tindakan_tambahan.no_pernyataan = persetujuan_penolakan_tindakan.no_pernyataan
+
+WHERE persetujuan_penolakan_tindakan.no_pernyataan='$nopernyataan'";
+
 $hasil2 = bukaquery2($_sql2);
-while ($data2  = mysqli_fetch_array($hasil2)) {
+
+while ($data2 = mysqli_fetch_array($hasil2)) {
     $tanggal                = $data2['tanggal'];
     $diagnosa               = $data2['diagnosa'];
     $tindakan               = $data2['tindakan'];
@@ -102,9 +134,17 @@ while ($data2  = mysqli_fetch_array($hasil2)) {
     $hubungan_penerima_informasi = $data2['hubungan_penerima_informasi'];
     $saksi_keluarga         = $data2['saksi_keluarga'];
 
+    // CUSTOM RSIL
+    $kd_pemberi_informasi   = $data2['kd_pemberi_informasi'];
     $kondisi                = $data2['kondisi'];
+    $kondisi_konfirmasi     = $data2['kondisi_konfirmasi'];
     $kemungkinan_hasil_tidak_terduga = $data2['kemungkinan_hasil_tidak_terduga'];
+    $kemungkinan_hasil_tidak_terduga_konfirmasi = $data2['kemungkinan_hasil_tidak_terduga_konfirmasi'];
     $kemungkinan_hasil_tidak_dilakukan_tindakan = $data2['kemungkinan_hasil_tidak_dilakukan_tindakan'];
+    $kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi = $data2['kemungkinan_hasil_tidak_dilakukan_tindakan_konfirmasi'];
+    $nm_tindakan             = $data2['nm_tindakan'];
+    $tgl_tindakan            = $data2['tgl_tindakan'];
+    $jenis_pernyataan        = $data2['jenis_pernyataan'];
 }
 ?>
 
