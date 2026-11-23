@@ -265,7 +265,7 @@
         </Property>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
           <StringArray count="1">
-            <StringItem index="0" value="05-06-2026 09:21:06"/>
+            <StringItem index="0" value="16-11-2026 14:11:55"/>
           </StringArray>
         </Property>
         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy HH:mm:ss"/>
@@ -2614,6 +2614,9 @@
                                   <Dimension value="[245, 22]"/>
                                 </Property>
                               </Properties>
+                              <Events>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkMonitoringGiziActionPerformed"/>
+                              </Events>
                             </Component>
                             <Component class="widget.CekBox" name="chkCatatanADIMEGizi">
                               <Properties>
@@ -2626,6 +2629,9 @@
                                   <Dimension value="[245, 22]"/>
                                 </Property>
                               </Properties>
+                              <Events>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkCatatanADIMEGiziActionPerformed"/>
+                              </Events>
                             </Component>
                             <Component class="widget.CekBox" name="chkSkriningMerokokUsiaRemaja">
                               <Properties>

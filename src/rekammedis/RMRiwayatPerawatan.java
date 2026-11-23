@@ -685,7 +685,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-05-2026 15:08:59" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-06-2026 09:21:06" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setOpaque(false);
@@ -2112,6 +2112,11 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkMonitoringGizi.setName("chkMonitoringGizi"); // NOI18N
         chkMonitoringGizi.setOpaque(false);
         chkMonitoringGizi.setPreferredSize(new java.awt.Dimension(245, 22));
+        chkMonitoringGizi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkMonitoringGiziActionPerformed(evt);
+            }
+        });
         FormMenu.add(chkMonitoringGizi);
 
         chkCatatanADIMEGizi.setSelected(true);
@@ -2120,6 +2125,11 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkCatatanADIMEGizi.setName("chkCatatanADIMEGizi"); // NOI18N
         chkCatatanADIMEGizi.setOpaque(false);
         chkCatatanADIMEGizi.setPreferredSize(new java.awt.Dimension(245, 22));
+        chkCatatanADIMEGizi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkCatatanADIMEGiziActionPerformed(evt);
+            }
+        });
         FormMenu.add(chkCatatanADIMEGizi);
 
         chkSkriningMerokokUsiaRemaja.setSelected(true);
@@ -3981,6 +3991,14 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
         }
     }//GEN-LAST:event_tbRegistrasiMouseClicked
+
+    private void chkCatatanADIMEGiziActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkCatatanADIMEGiziActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkCatatanADIMEGiziActionPerformed
+
+    private void chkMonitoringGiziActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMonitoringGiziActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkMonitoringGiziActionPerformed
 
     /**
     * @param args the command line arguments
@@ -37139,7 +37157,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     
     //CUSTOM RSIL
     private void pilihanRiwayatPerawatan() { //--> FULL CUSTOM
-        Object[] options = {"Riwayat Penunjang Medis", "Riwayat SBAR", "Riwayat Diagnosa", "Riwayat Operasi", "Semua Riwayat"};
+        Object[] options = {"Riwayat Penunjang Medis", "Riwayat SBAR", "Riwayat Diagnosa", "Riwayat Operasi", "Riwayat ADIME / Gizi", "Semua Riwayat"};
         try {
             String input = (String) JOptionPane.showInputDialog(null, "Silahkan pilih yang mau ditampilkan!", "Riwayat Perawatan", JOptionPane.QUESTION_MESSAGE, null, options, "Riwayat Penunjang Medis");
 
@@ -37166,6 +37184,11 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         chkSemua.setSelected(false);
                         chkSemuaItemStateChanged(null);
                         chkOperasiVK.setSelected(true);
+                        break;
+                    case "Riwayat ADIME / Gizi":
+                        chkSemua.setSelected(false);
+                        chkSemuaItemStateChanged(null);
+                        chkCatatanADIMEGizi.setSelected(true);
                         break;
                     case "Semua Riwayat":
                         chkSemua.setSelected(true);
