@@ -1787,38 +1787,54 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     }//GEN-LAST:event_BtnPrint1KeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+        if (tabMode.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
-        }else if(tbDokter.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
-        }else {
-            if(Kd2.getText().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!"); 
-            }else{
-                if(HasilPeriksa.getText().equals("")){
-                    Sequel.queryu2("delete from hasil_radiologi where no_rawat=? and tgl_periksa=? and jam=?",3,new String[]{
-                        NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText()
+        } else if (tbDokter.getSelectedRow() <= -1) {
+            JOptionPane.showMessageDialog(null, "Maaf, Silahkan pilih data..!!");
+        } else {
+            if (Kd2.getText().equals("")) {
+                JOptionPane.showMessageDialog(null, "Maaf, silahkan pilih data terlebih dahulu...!!!!");
+            } else {
+                if (HasilPeriksa.getText().equals("")) {
+                    Sequel.queryu2("delete from hasil_radiologi where no_rawat=? and tgl_periksa=? and jam=?", 3, new String[]{
+                        NoRawatDicari.getText(), TglDicari.getText(), JamDicari.getText()
                     });
-                }else{
-                    Sequel.queryu2("delete from hasil_radiologi where no_rawat=? and tgl_periksa=? and jam=?",3,new String[]{
-                        NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText()
+                } else {
+                    Sequel.queryu2("delete from hasil_radiologi where no_rawat=? and tgl_periksa=? and jam=?", 3, new String[]{
+                        NoRawatDicari.getText(), TglDicari.getText(), JamDicari.getText()
                     });
-                    Sequel.menyimpan("hasil_radiologi","?,?,?,?","Hasil Pemeriksaan", 4,new String[]{
-                        NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText(),HasilPeriksa.getText()
+                    Sequel.menyimpan("hasil_radiologi", "?,?,?,?", "Hasil Pemeriksaan", 4, new String[]{
+                        NoRawatDicari.getText(), TglDicari.getText(), JamDicari.getText(), HasilPeriksa.getText()
                     });
-                    if(akses.getjml2()>=1){
-                        NmDokterPj.setText(Sequel.CariDokter(akses.getkode()));
-                        if(!NmDokterPj.getText().equals("")){
-                            if(Sequel.queryu2tf("update periksa_radiologi set kd_dokter=? where no_rawat=? and tgl_periksa=? and jam=?",4,new String[]{
-                                akses.getkode(),NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText()
-                            })==true){
-                                runBackground(() -> tampil());
-                            } 
+                    //CUSTOMM hilangkan refresh saat update hasil bacaan untuk login dokter
+                    if (akses.getjml2() >= 1) {
+                        String namaDokter = Sequel.CariDokter(akses.getkode());
+                        if (namaDokter != null && !namaDokter.trim().equals("")) {
+                            NmDokterPj.setText(namaDokter);
+                            if (Sequel.queryu2tf("update periksa_radiologi set kd_dokter=? where no_rawat=? and tgl_periksa=? and jam=?", 4, new String[]{
+                                akses.getkode(), NoRawatDicari.getText(), TglDicari.getText(), JamDicari.getText()
+                            })) {
+                                int row = tbDokter.getSelectedRow();
+                                if (row > -1) {
+                                    tabMode.setValueAt(namaDokter, row, 6);
+                                }
+                            }
                         }
                     }
-                }   
-                JOptionPane.showMessageDialog(null,"Proses update selesai...!!!!"); 
+//                    if(akses.getjml2()>=1){
+//                        NmDokterPj.setText(Sequel.CariDokter(akses.getkode()));
+//                        if(!NmDokterPj.getText().equals("")){
+//                            if(Sequel.queryu2tf("update periksa_radiologi set kd_dokter=? where no_rawat=? and tgl_periksa=? and jam=?",4,new String[]{
+//                                akses.getkode(),NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText()
+//                            })==true){
+//                                runBackground(() -> tampil());
+//                                  tampil();
+//                            } 
+//                        }
+//                    }
+                }
+                JOptionPane.showMessageDialog(null, "Proses update selesai...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
