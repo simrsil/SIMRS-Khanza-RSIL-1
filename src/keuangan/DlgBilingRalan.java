@@ -34,9 +34,11 @@ import simrskhanza.DlgCariPeriksaLab;
 import simrskhanza.DlgCariPeriksaRadiologi;
 import simrskhanza.DlgCariPoli;
 import inventory.DlgPemberianObat;
+import java.awt.event.WindowAdapter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import simrskhanza.DlgCariPeriksaLabPA;
 import simrskhanza.DlgCariCaraBayar;
@@ -189,6 +191,8 @@ public class DlgBilingRalan extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode response;
     private FileReader myObj;
+    private DlgCariTambahanRalan caritambahan;
+    private DlgCariPotonganRalan caripotongan;
 
     /** Creates new form DlgBiling
      * @param parent
@@ -1146,6 +1150,11 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         ));
         tbTambahan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbTambahan.setName("tbTambahan"); // NOI18N
+        tbTambahan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbTambahanKeyPressed(evt);
+            }
+        });
         scrollPane1.setViewportView(tbTambahan);
 
         internalFrame4.add(scrollPane1, java.awt.BorderLayout.CENTER);
@@ -1319,6 +1328,11 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         ));
         tbPotongan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbPotongan.setName("tbPotongan"); // NOI18N
+        tbPotongan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbPotonganKeyPressed(evt);
+            }
+        });
         scrollPane2.setViewportView(tbPotongan);
 
         internalFrame6.add(scrollPane2, java.awt.BorderLayout.CENTER);
@@ -1567,7 +1581,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         jLabel4.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass1.add(jLabel4);
 
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-03-2026 08:38:10" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-11-2026 13:20:22" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.setOpaque(false);
@@ -3915,6 +3929,82 @@ private void MnPeriksaLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
             periksalab.setVisible(true);
         }
     }//GEN-LAST:event_MnCariPeriksaLabMBActionPerformed
+
+    private void tbTambahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbTambahanKeyPressed
+       if (tbTambahan.getRowCount() != 0) {
+            try {
+                i = tbTambahan.getSelectedColumn();
+                if (evt.getKeyCode() == KeyEvent.VK_RIGHT) {
+//                 pesanaktif=false;
+                    if (caritambahan == null || !caritambahan.isDisplayable()) {
+                        caritambahan = new DlgCariTambahanRalan(null, false);
+                        caritambahan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        caritambahan.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if (caritambahan.getTable().getSelectedRow() != -1) {
+                                    tbTambahan.setValueAt(caritambahan.getTable().getValueAt(caritambahan.getTable().getSelectedRow(), 2).toString(), tbTambahan.getSelectedRow(), 0);
+                                    tbTambahan.setValueAt(caritambahan.getTable().getValueAt(caritambahan.getTable().getSelectedRow(), 3).toString(), tbTambahan.getSelectedRow(), 1);
+                                    caritambahan.requestFocus();
+                                }
+                                caritambahan = null;
+                            }
+                        });
+
+                        caritambahan.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+                        caritambahan.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (caritambahan == null) {
+                        return;
+                    }
+                    if (caritambahan.isVisible()) {
+                        caritambahan.toFront();
+                        return;
+                    }
+                    caritambahan.setVisible(true);
+                }
+            } catch (Exception e) {
+            }
+        }
+    }//GEN-LAST:event_tbTambahanKeyPressed
+
+    private void tbPotonganKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbPotonganKeyPressed
+        if (tbPotongan.getRowCount() != 0) {
+            try {
+                i = tbPotongan.getSelectedColumn();
+                if (evt.getKeyCode() == KeyEvent.VK_RIGHT) {
+//                 pesanaktif=false;
+                    if (caripotongan == null || !caritambahan.isDisplayable()) {
+                        caripotongan = new DlgCariPotonganRalan(null, false);
+                        caripotongan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        caripotongan.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if (caripotongan.getTable().getSelectedRow() != -1) {
+                                    tbPotongan.setValueAt(caripotongan.getTable().getValueAt(caripotongan.getTable().getSelectedRow(), 2).toString(), tbPotongan.getSelectedRow(), 0);
+                                    tbPotongan.setValueAt(caripotongan.getTable().getValueAt(caripotongan.getTable().getSelectedRow(), 3).toString(), tbPotongan.getSelectedRow(), 1);
+                                    caripotongan.requestFocus();
+                                }
+                                caripotongan = null;
+                            }
+                        });
+
+                        caripotongan.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+                        caripotongan.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (caripotongan == null) {
+                        return;
+                    }
+                    if (caripotongan.isVisible()) {
+                        caripotongan.toFront();
+                        return;
+                    }
+                    caripotongan.setVisible(true);
+                }
+            } catch (Exception e) {
+            }
+        }
+    }//GEN-LAST:event_tbPotonganKeyPressed
 
  
 
