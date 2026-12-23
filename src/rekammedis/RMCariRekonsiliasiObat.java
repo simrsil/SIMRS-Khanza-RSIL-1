@@ -114,6 +114,8 @@ public class RMCariRekonsiliasiObat extends javax.swing.JDialog {
         KodePetugas = new widget.TextBox();
         NamaPetugas = new widget.TextBox();
         BtnPetugas = new widget.Button();
+        jPopupMenu1 = new javax.swing.JPopupMenu();
+        MnLembarRekonsiliasiObat = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -203,7 +205,7 @@ public class RMCariRekonsiliasiObat extends javax.swing.JDialog {
         NoRekonsiliasi.setBounds(134, 10, 140, 23);
 
         DiterimaFarmasi.setForeground(new java.awt.Color(50, 70, 50));
-        DiterimaFarmasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026 13:34:23" }));
+        DiterimaFarmasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-11-2026 14:48:35" }));
         DiterimaFarmasi.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         DiterimaFarmasi.setName("DiterimaFarmasi"); // NOI18N
         DiterimaFarmasi.setOpaque(false);
@@ -226,7 +228,7 @@ public class RMCariRekonsiliasiObat extends javax.swing.JDialog {
         jLabel101.setBounds(0, 40, 130, 23);
 
         DikonfirmasiApoteker.setForeground(new java.awt.Color(50, 70, 50));
-        DikonfirmasiApoteker.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026 13:34:23" }));
+        DikonfirmasiApoteker.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-11-2026 14:48:35" }));
         DikonfirmasiApoteker.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         DikonfirmasiApoteker.setName("DikonfirmasiApoteker"); // NOI18N
         DikonfirmasiApoteker.setOpaque(false);
@@ -244,7 +246,7 @@ public class RMCariRekonsiliasiObat extends javax.swing.JDialog {
         jLabel102.setBounds(296, 40, 120, 23);
 
         DiserahkanPasien.setForeground(new java.awt.Color(50, 70, 50));
-        DiserahkanPasien.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026 13:34:23" }));
+        DiserahkanPasien.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-11-2026 14:48:35" }));
         DiserahkanPasien.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         DiserahkanPasien.setName("DiserahkanPasien"); // NOI18N
         DiserahkanPasien.setOpaque(false);
@@ -293,6 +295,22 @@ public class RMCariRekonsiliasiObat extends javax.swing.JDialog {
 
         DlgKonfirmasiObatRekonsiliasi.getContentPane().add(internalFrame4, java.awt.BorderLayout.CENTER);
 
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnLembarRekonsiliasiObat.setBackground(new java.awt.Color(255, 255, 254));
+        MnLembarRekonsiliasiObat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnLembarRekonsiliasiObat.setForeground(new java.awt.Color(50, 50, 50));
+        MnLembarRekonsiliasiObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnLembarRekonsiliasiObat.setText("Lembar Rekonsiliasi Obat");
+        MnLembarRekonsiliasiObat.setName("MnLembarRekonsiliasiObat"); // NOI18N
+        MnLembarRekonsiliasiObat.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnLembarRekonsiliasiObat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnLembarRekonsiliasiObatActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnLembarRekonsiliasiObat);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
@@ -320,7 +338,13 @@ public class RMCariRekonsiliasiObat extends javax.swing.JDialog {
 
             }
         ));
+        tbDokter.setComponentPopupMenu(jPopupMenu1);
         tbDokter.setName("tbDokter"); // NOI18N
+        tbDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbDokterKeyPressed(evt);
+            }
+        });
         scrollPane1.setViewportView(tbDokter);
 
         internalFrame1.add(scrollPane1, java.awt.BorderLayout.CENTER);
@@ -955,6 +979,59 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbDokterKeyPressed
+     
+    }//GEN-LAST:event_tbDokterKeyPressed
+
+    // Ambil No. Rekonsiliasi dari baris terpilih (baris obat → telusuri ke atas ke baris header)
+    private String getNoRekonsiliasiTerpilih() {
+        int row = tbDokter.getSelectedRow();
+        if (row < 0) {
+            return "";
+        }
+        for (int r = tbDokter.convertRowIndexToModel(row); r >= 0; r--) {
+            Object v = tbDokter.getModel().getValueAt(r, 0);
+            if (v != null && v.toString().trim().matches("RO\\d+")) {
+                return v.toString().trim();
+            }
+        }
+        return "";
+    }
+
+    
+    private void MnLembarRekonsiliasiObatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarRekonsiliasiObatActionPerformed
+        String noro = getNoRekonsiliasiTerpilih();   // hanya berisi "RO" + angka, aman untuk query
+        if (noro.equals("")) {
+            JOptionPane.showMessageDialog(rootPane, "Silakan pilih data rekonsiliasi yang akan dicetak..!!");
+            return;
+        }
+
+        Map<String, Object> param = new HashMap<>();
+        param.put("namars", akses.getnamars());
+        param.put("alamatrs", akses.getalamatrs());
+        param.put("kotars", akses.getkabupatenrs());
+        param.put("propinsirs", akses.getpropinsirs());
+        param.put("kontakrs", akses.getkontakrs());
+        param.put("emailrs", akses.getemailrs());
+        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+
+        Valid.MyReportqry("rptLembarRekonsiliasiObat.jasper", "report", "::[ Form Rekonsiliasi Obat ]::",
+                "select r.no_rekonsiliasi, r.no_rawat, rp.no_rkm_medis, p.nm_pasien, p.jk, p.tgl_lahir, "
+                + "date_format(r.tanggal_wawancara,'%d-%m-%Y') as tanggal, "
+                + "date_format(r.tanggal_wawancara,'%H:%i') as jam, "
+                + "r.alergi_obat, r.manifestasi_alergi, r.dampak_alergi, r.rekonsiliasi_obat_saat, "
+                + "pt.nama as perawat, "
+                + "d.nama_obat, d.dosis_obat, d.frekuensi, d.cara_pemberian, "
+                + "d.waktu_pemberian_terakhir, d.tindak_lanjut, d.perubahan_aturan_pakai "
+                + "from rekonsiliasi_obat r "
+                + "inner join reg_periksa rp on rp.no_rawat=r.no_rawat "
+                + "inner join pasien p on p.no_rkm_medis=rp.no_rkm_medis "
+                + "inner join petugas pt on pt.nip=r.nip "
+                + "left join rekonsiliasi_obat_detail_obat d on d.no_rekonsiliasi=r.no_rekonsiliasi "
+                + "where r.no_rawat=(select no_rawat from rekonsiliasi_obat where no_rekonsiliasi='" + noro + "') "
+                + "order by r.tanggal_wawancara, r.no_rekonsiliasi, d.nama_obat", param);
+    }//GEN-LAST:event_MnLembarRekonsiliasiObatActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -986,6 +1063,7 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.Tanggal DiterimaFarmasi;
     private javax.swing.JDialog DlgKonfirmasiObatRekonsiliasi;
     private widget.TextBox KodePetugas;
+    private javax.swing.JMenuItem MnLembarRekonsiliasiObat;
     private widget.TextBox NamaPetugas;
     private widget.TextBox NoRawat;
     private widget.TextBox NoRekonsiliasi;
@@ -1001,6 +1079,7 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.Label jLabel102;
     private widget.Label jLabel9;
     private widget.Label jLabel99;
+    private javax.swing.JPopupMenu jPopupMenu1;
     private widget.TextBox kdmem;
     private widget.TextBox kdptg;
     private widget.Label label10;
