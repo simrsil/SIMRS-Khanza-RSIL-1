@@ -60,6 +60,9 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import org.apache.hc.core5.http.io.entity.StringEntity;
+//CUSTOM RSIL
+import laporan.DlgPenyakit;
+import laporan.DlgICD9;
 
 
 /**
@@ -80,6 +83,10 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
     private String kodekamar="",namakamar="",tglkeluar="",jamkeluar="",finger="",json;
     private ObjectMapper mapper= new ObjectMapper();
     private JsonNode root;
+    
+    private DlgPenyakit icd10;
+    private DlgICD9 icd9;
+
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -440,6 +447,16 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         ObatSelamaDiRS = new widget.TextArea();
         jLabel13 = new widget.Label();
         BtnDokter6 = new widget.Button();
+        BtnDokter7 = new widget.Button();
+        BtnDokter8 = new widget.Button();
+        BtnDokter9 = new widget.Button();
+        BtnDokter10 = new widget.Button();
+        BtnDokter11 = new widget.Button();
+        BtnDokter21 = new widget.Button();
+        BtnDokter12 = new widget.Button();
+        BtnDokter13 = new widget.Button();
+        BtnDokter14 = new widget.Button();
+        BtnDokter15 = new widget.Button();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -836,7 +853,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-11-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -850,7 +867,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-11-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -1151,7 +1168,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         jLabel31.setText("Kode ICD :");
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
-        jLabel31.setBounds(530, 560, 210, 23);
+        jLabel31.setBounds(480, 560, 210, 23);
 
         KodeDiagnosaUtama.setHighlighter(null);
         KodeDiagnosaUtama.setName("KodeDiagnosaUtama"); // NOI18N
@@ -1161,17 +1178,22 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeDiagnosaUtama);
-        KodeDiagnosaUtama.setBounds(710, 580, 75, 23);
+        KodeDiagnosaUtama.setBounds(680, 580, 75, 23);
 
         KodeDiagnosaSekunder1.setHighlighter(null);
         KodeDiagnosaSekunder1.setName("KodeDiagnosaSekunder1"); // NOI18N
+        KodeDiagnosaSekunder1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                KodeDiagnosaSekunder1ActionPerformed(evt);
+            }
+        });
         KodeDiagnosaSekunder1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 KodeDiagnosaSekunder1KeyPressed(evt);
             }
         });
         FormInput.add(KodeDiagnosaSekunder1);
-        KodeDiagnosaSekunder1.setBounds(710, 610, 75, 23);
+        KodeDiagnosaSekunder1.setBounds(680, 610, 75, 23);
 
         KodeDiagnosaSekunder2.setHighlighter(null);
         KodeDiagnosaSekunder2.setName("KodeDiagnosaSekunder2"); // NOI18N
@@ -1181,7 +1203,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeDiagnosaSekunder2);
-        KodeDiagnosaSekunder2.setBounds(710, 640, 75, 23);
+        KodeDiagnosaSekunder2.setBounds(680, 640, 75, 23);
 
         KodeDiagnosaSekunder3.setHighlighter(null);
         KodeDiagnosaSekunder3.setName("KodeDiagnosaSekunder3"); // NOI18N
@@ -1191,7 +1213,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeDiagnosaSekunder3);
-        KodeDiagnosaSekunder3.setBounds(710, 670, 75, 23);
+        KodeDiagnosaSekunder3.setBounds(680, 670, 75, 23);
 
         KodeDiagnosaSekunder4.setHighlighter(null);
         KodeDiagnosaSekunder4.setName("KodeDiagnosaSekunder4"); // NOI18N
@@ -1201,7 +1223,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeDiagnosaSekunder4);
-        KodeDiagnosaSekunder4.setBounds(710, 700, 75, 23);
+        KodeDiagnosaSekunder4.setBounds(680, 700, 75, 23);
 
         jLabel32.setText("Prosedur Utama :");
         jLabel32.setName("jLabel32"); // NOI18N
@@ -1226,7 +1248,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeProsedurUtama);
-        KodeProsedurUtama.setBounds(710, 730, 75, 23);
+        KodeProsedurUtama.setBounds(680, 730, 75, 23);
 
         ProsedurSekunder1.setHighlighter(null);
         ProsedurSekunder1.setName("ProsedurSekunder1"); // NOI18N
@@ -1251,7 +1273,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeProsedurSekunder1);
-        KodeProsedurSekunder1.setBounds(710, 760, 75, 23);
+        KodeProsedurSekunder1.setBounds(680, 760, 75, 23);
 
         jLabel34.setText("Prosedur Sekunder 2 :");
         jLabel34.setName("jLabel34"); // NOI18N
@@ -1276,7 +1298,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeProsedurSekunder2);
-        KodeProsedurSekunder2.setBounds(710, 790, 75, 23);
+        KodeProsedurSekunder2.setBounds(680, 790, 75, 23);
 
         KodeProsedurSekunder3.setHighlighter(null);
         KodeProsedurSekunder3.setName("KodeProsedurSekunder3"); // NOI18N
@@ -1286,7 +1308,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeProsedurSekunder3);
-        KodeProsedurSekunder3.setBounds(710, 820, 75, 23);
+        KodeProsedurSekunder3.setBounds(680, 820, 75, 23);
 
         ProsedurSekunder3.setHighlighter(null);
         ProsedurSekunder3.setName("ProsedurSekunder3"); // NOI18N
@@ -1355,7 +1377,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter1);
-        BtnDokter1.setBounds(192, 186, 28, 23);
+        BtnDokter1.setBounds(191, 186, 28, 23);
 
         BtnDokter2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter2.setMnemonic('2');
@@ -1703,7 +1725,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KetDilanjutkan.setBounds(236, 1081, 270, 23);
 
         Kontrol.setForeground(new java.awt.Color(50, 70, 50));
-        Kontrol.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026 17:35:55" }));
+        Kontrol.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-11-2026 13:55:48" }));
         Kontrol.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         Kontrol.setName("Kontrol"); // NOI18N
         Kontrol.setOpaque(false);
@@ -1832,7 +1854,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter20);
-        BtnDokter20.setBounds(192, 528, 28, 23);
+        BtnDokter20.setBounds(190, 530, 28, 23);
 
         scrollPane12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane12.setName("scrollPane12"); // NOI18N
@@ -1868,6 +1890,136 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         });
         FormInput.add(BtnDokter6);
         BtnDokter6.setBounds(192, 300, 28, 23);
+
+        BtnDokter7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter7.setMnemonic('2');
+        BtnDokter7.setToolTipText("Alt+2");
+        BtnDokter7.setName("BtnDokter7"); // NOI18N
+        BtnDokter7.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter7ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter7);
+        BtnDokter7.setBounds(760, 580, 28, 23);
+
+        BtnDokter8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter8.setMnemonic('2');
+        BtnDokter8.setToolTipText("Alt+2");
+        BtnDokter8.setName("BtnDokter8"); // NOI18N
+        BtnDokter8.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter8ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter8);
+        BtnDokter8.setBounds(760, 610, 28, 23);
+
+        BtnDokter9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter9.setMnemonic('2');
+        BtnDokter9.setToolTipText("Alt+2");
+        BtnDokter9.setName("BtnDokter9"); // NOI18N
+        BtnDokter9.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter9ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter9);
+        BtnDokter9.setBounds(760, 640, 28, 23);
+
+        BtnDokter10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter10.setMnemonic('2');
+        BtnDokter10.setToolTipText("Alt+2");
+        BtnDokter10.setName("BtnDokter10"); // NOI18N
+        BtnDokter10.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter10ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter10);
+        BtnDokter10.setBounds(760, 670, 28, 23);
+
+        BtnDokter11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter11.setMnemonic('2');
+        BtnDokter11.setToolTipText("Alt+2");
+        BtnDokter11.setName("BtnDokter11"); // NOI18N
+        BtnDokter11.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter11ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter11);
+        BtnDokter11.setBounds(760, 700, 28, 23);
+
+        BtnDokter21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter21.setMnemonic('2');
+        BtnDokter21.setToolTipText("Alt+2");
+        BtnDokter21.setName("BtnDokter21"); // NOI18N
+        BtnDokter21.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter21.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter21ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter21);
+        BtnDokter21.setBounds(150, 530, 28, 23);
+
+        BtnDokter12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter12.setMnemonic('2');
+        BtnDokter12.setToolTipText("Alt+2");
+        BtnDokter12.setName("BtnDokter12"); // NOI18N
+        BtnDokter12.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter12ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter12);
+        BtnDokter12.setBounds(760, 760, 28, 23);
+
+        BtnDokter13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter13.setMnemonic('2');
+        BtnDokter13.setToolTipText("Alt+2");
+        BtnDokter13.setName("BtnDokter13"); // NOI18N
+        BtnDokter13.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter13.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter13ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter13);
+        BtnDokter13.setBounds(760, 790, 28, 23);
+
+        BtnDokter14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter14.setMnemonic('2');
+        BtnDokter14.setToolTipText("Alt+2");
+        BtnDokter14.setName("BtnDokter14"); // NOI18N
+        BtnDokter14.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter14.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter14ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter14);
+        BtnDokter14.setBounds(760, 730, 28, 23);
+
+        BtnDokter15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter15.setMnemonic('2');
+        BtnDokter15.setToolTipText("Alt+2");
+        BtnDokter15.setName("BtnDokter15"); // NOI18N
+        BtnDokter15.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnDokter15.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDokter15ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnDokter15);
+        BtnDokter15.setBounds(760, 820, 28, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -3063,6 +3215,593 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void KodeDiagnosaSekunder1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KodeDiagnosaSekunder1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KodeDiagnosaSekunder1ActionPerformed
+
+    private void BtnDokter7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter7ActionPerformed
+        //CUSTOM RSIL
+        if (icd10 == null || !icd10.isDisplayable()) {
+            icd10 = new DlgPenyakit(null, false);
+            icd10.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd10.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd10 != null && icd10.getTabel().getSelectedRow() != -1) {
+                        int baris = icd10.getTabel().getSelectedRow();
+                        KodeDiagnosaUtama.setText(icd10.getTabel().getValueAt(baris, 1).toString());
+                        DiagnosaUtama.setText(icd10.getTabel().getValueAt(baris, 2).toString());
+                        KodeDiagnosaUtama.requestFocus();
+                    }
+                    icd10 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd10.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                            || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                            && icd10.getTabel().getSelectedRow() != -1) {
+                        ev.consume();
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            // Klik 2x pada baris = pilih data lalu tutup dialog
+            icd10.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent ev) {
+                    if (ev.getClickCount() == 2 && icd10.getTabel().getSelectedRow() != -1) {
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            icd10.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            icd10.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd10 == null) {
+            return;
+        }
+        if (!icd10.isVisible()) {
+            icd10.isCek();
+            icd10.emptTeks();
+        }
+        if (icd10.isVisible()) {
+            icd10.toFront();
+            return;
+        }
+        icd10.setVisible(true);
+    }//GEN-LAST:event_BtnDokter7ActionPerformed
+
+    private void BtnDokter8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter8ActionPerformed
+        //CUSTOM RSIL
+        if (icd10 == null || !icd10.isDisplayable()) {
+            icd10 = new DlgPenyakit(null, false);
+            icd10.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd10.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd10 != null && icd10.getTabel().getSelectedRow() != -1) {
+                        int baris = icd10.getTabel().getSelectedRow();
+                        KodeDiagnosaSekunder1.setText(icd10.getTabel().getValueAt(baris, 1).toString());
+                        DiagnosaSekunder1.setText(icd10.getTabel().getValueAt(baris, 2).toString());
+                        KodeDiagnosaSekunder1.requestFocus();
+                    }
+                    icd10 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd10.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                            || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                            && icd10.getTabel().getSelectedRow() != -1) {
+                        ev.consume();
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            // Klik 2x pada baris = pilih data lalu tutup dialog
+            icd10.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent ev) {
+                    if (ev.getClickCount() == 2 && icd10.getTabel().getSelectedRow() != -1) {
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            icd10.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            icd10.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd10 == null) {
+            return;
+        }
+        if (!icd10.isVisible()) {
+            icd10.isCek();
+            icd10.emptTeks();
+        }
+        if (icd10.isVisible()) {
+            icd10.toFront();
+            return;
+        }
+        icd10.setVisible(true);
+    }//GEN-LAST:event_BtnDokter8ActionPerformed
+
+    private void BtnDokter9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter9ActionPerformed
+        //CUSTOM RSIL
+        if (icd10 == null || !icd10.isDisplayable()) {
+            icd10 = new DlgPenyakit(null, false);
+            icd10.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd10.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd10 != null && icd10.getTabel().getSelectedRow() != -1) {
+                        int baris = icd10.getTabel().getSelectedRow();
+                        KodeDiagnosaSekunder2.setText(icd10.getTabel().getValueAt(baris, 1).toString());
+                        DiagnosaSekunder2.setText(icd10.getTabel().getValueAt(baris, 2).toString());
+                        KodeDiagnosaSekunder2.requestFocus();
+                    }
+                    icd10 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd10.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                            || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                            && icd10.getTabel().getSelectedRow() != -1) {
+                        ev.consume();
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            // Klik 2x pada baris = pilih data lalu tutup dialog
+            icd10.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent ev) {
+                    if (ev.getClickCount() == 2 && icd10.getTabel().getSelectedRow() != -1) {
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            icd10.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            icd10.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd10 == null) {
+            return;
+        }
+        if (!icd10.isVisible()) {
+            icd10.isCek();
+            icd10.emptTeks();
+        }
+        if (icd10.isVisible()) {
+            icd10.toFront();
+            return;
+        }
+        icd10.setVisible(true);
+    }//GEN-LAST:event_BtnDokter9ActionPerformed
+
+    private void BtnDokter10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter10ActionPerformed
+        //CUSTOM RSIL
+        if (icd10 == null || !icd10.isDisplayable()) {
+            icd10 = new DlgPenyakit(null, false);
+            icd10.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd10.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd10 != null && icd10.getTabel().getSelectedRow() != -1) {
+                        int baris = icd10.getTabel().getSelectedRow();
+                        KodeDiagnosaSekunder3.setText(icd10.getTabel().getValueAt(baris, 1).toString());
+                        DiagnosaSekunder3.setText(icd10.getTabel().getValueAt(baris, 2).toString());
+                        KodeDiagnosaSekunder3.requestFocus();
+                    }
+                    icd10 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd10.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                            || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                            && icd10.getTabel().getSelectedRow() != -1) {
+                        ev.consume();
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            // Klik 2x pada baris = pilih data lalu tutup dialog
+            icd10.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent ev) {
+                    if (ev.getClickCount() == 2 && icd10.getTabel().getSelectedRow() != -1) {
+                        icd10.dispose();
+                    }
+                }
+            });
+
+            icd10.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            icd10.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd10 == null) {
+            return;
+        }
+        if (!icd10.isVisible()) {
+            icd10.isCek();
+            icd10.emptTeks();
+        }
+        if (icd10.isVisible()) {
+            icd10.toFront();
+            return;
+        }
+        icd10.setVisible(true);
+    }//GEN-LAST:event_BtnDokter10ActionPerformed
+
+    private void BtnDokter21ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter21ActionPerformed
+        if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
+            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+        }else{
+            RMCariRencanaRSI carirencana=new RMCariRencanaRSI(null,false);
+            carirencana.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {}
+                @Override
+                public void windowClosing(WindowEvent e) {}
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(carirencana.getTable().getSelectedRow()!= -1){
+                        ObatSelamaDiRS.append(carirencana.getTable().getValueAt(carirencana.getTable().getSelectedRow(),2).toString()+", ");
+                        ObatSelamaDiRS.requestFocus();
+                    }
+                }
+                @Override
+                public void windowIconified(WindowEvent e) {}
+                @Override
+                public void windowDeiconified(WindowEvent e) {}
+                @Override
+                public void windowActivated(WindowEvent e) {}
+                @Override
+                public void windowDeactivated(WindowEvent e) {}
+            });
+            carirencana.setNoRawat(TNoRw.getText());
+            carirencana.tampil();
+            carirencana.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            carirencana.setLocationRelativeTo(internalFrame1);
+            carirencana.setVisible(true);
+        }
+    }//GEN-LAST:event_BtnDokter21ActionPerformed
+
+    private void BtnDokter12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter12ActionPerformed
+        //CUSTOM RSIL
+        if (icd9 == null || !icd9.isDisplayable()) {
+            icd9 = new DlgICD9(null, false);
+            icd9.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd9.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd9 != null && icd9.getTabel().getSelectedRow() != -1) {
+                        int baris = icd9.getTabel().getSelectedRow();
+                        KodeProsedurSekunder1.setText(icd9.getTabel().getValueAt(baris, 1).toString());
+                        ProsedurSekunder1.setText(icd9.getTabel().getValueAt(baris, 2).toString());
+                        KodeProsedurSekunder1.requestFocus();
+                    }
+                    icd9 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd9.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                        || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                    && icd9.getTabel().getSelectedRow() != -1) {
+                    ev.consume();
+                    icd9.dispose();
+                }
+            }
+        });
+
+        // Klik 2x pada baris = pilih data lalu tutup dialog
+        icd9.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent ev) {
+                if (ev.getClickCount() == 2 && icd9.getTabel().getSelectedRow() != -1) {
+                    icd9.dispose();
+                }
+            }
+        });
+
+        icd9.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        icd9.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd9 == null) {
+            return;
+        }
+        if (!icd9.isVisible()) {
+            icd9.isCek();
+            icd9.emptTeks();
+        }
+        if (icd9.isVisible()) {
+            icd9.toFront();
+            return;
+        }
+        icd9.setVisible(true);
+    }//GEN-LAST:event_BtnDokter12ActionPerformed
+
+    private void BtnDokter11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter11ActionPerformed
+        //CUSTOM RSIL
+        if (icd10 == null || !icd10.isDisplayable()) {
+            icd10 = new DlgPenyakit(null, false);
+            icd10.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd10.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd10 != null && icd10.getTabel().getSelectedRow() != -1) {
+                        int baris = icd10.getTabel().getSelectedRow();
+                        KodeDiagnosaSekunder4.setText(icd10.getTabel().getValueAt(baris, 1).toString());
+                        DiagnosaSekunder4.setText(icd10.getTabel().getValueAt(baris, 2).toString());
+                        KodeDiagnosaSekunder4.requestFocus();
+                    }
+                    icd10 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd10.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                        || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                    && icd10.getTabel().getSelectedRow() != -1) {
+                    ev.consume();
+                    icd10.dispose();
+                }
+            }
+        });
+
+        // Klik 2x pada baris = pilih data lalu tutup dialog
+        icd10.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent ev) {
+                if (ev.getClickCount() == 2 && icd10.getTabel().getSelectedRow() != -1) {
+                    icd10.dispose();
+                }
+            }
+        });
+
+        icd10.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        icd10.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd10 == null) {
+            return;
+        }
+        if (!icd10.isVisible()) {
+            icd10.isCek();
+            icd10.emptTeks();
+        }
+        if (icd10.isVisible()) {
+            icd10.toFront();
+            return;
+        }
+        icd10.setVisible(true);
+    }//GEN-LAST:event_BtnDokter11ActionPerformed
+
+    private void BtnDokter13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter13ActionPerformed
+        //CUSTOM RSIL
+        if (icd9 == null || !icd9.isDisplayable()) {
+            icd9 = new DlgICD9(null, false);
+            icd9.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd9.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd9 != null && icd9.getTabel().getSelectedRow() != -1) {
+                        int baris = icd9.getTabel().getSelectedRow();
+                        KodeProsedurSekunder2.setText(icd9.getTabel().getValueAt(baris, 1).toString());
+                        ProsedurSekunder2.setText(icd9.getTabel().getValueAt(baris, 2).toString());
+                        KodeProsedurSekunder2.requestFocus();
+                    }
+                    icd9 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd9.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                        || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                    && icd9.getTabel().getSelectedRow() != -1) {
+                    ev.consume();
+                    icd9.dispose();
+                }
+            }
+        });
+
+        // Klik 2x pada baris = pilih data lalu tutup dialog
+        icd9.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent ev) {
+                if (ev.getClickCount() == 2 && icd9.getTabel().getSelectedRow() != -1) {
+                    icd9.dispose();
+                }
+            }
+        });
+
+        icd9.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        icd9.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd9 == null) {
+            return;
+        }
+        if (!icd9.isVisible()) {
+            icd9.isCek();
+            icd9.emptTeks();
+        }
+        if (icd9.isVisible()) {
+            icd9.toFront();
+            return;
+        }
+        icd9.setVisible(true);
+    }//GEN-LAST:event_BtnDokter13ActionPerformed
+
+    private void BtnDokter14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter14ActionPerformed
+        //CUSTOM RSIL
+        if (icd9 == null || !icd9.isDisplayable()) {
+            icd9 = new DlgICD9(null, false);
+            icd9.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd9.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd9 != null && icd9.getTabel().getSelectedRow() != -1) {
+                        int baris = icd9.getTabel().getSelectedRow();
+                        KodeProsedurUtama.setText(icd9.getTabel().getValueAt(baris, 1).toString());
+                        ProsedurUtama.setText(icd9.getTabel().getValueAt(baris, 2).toString());
+                        KodeProsedurUtama.requestFocus();
+                    }
+                    icd9 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd9.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                        || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                    && icd9.getTabel().getSelectedRow() != -1) {
+                    ev.consume();
+                    icd9.dispose();
+                }
+            }
+        });
+
+        // Klik 2x pada baris = pilih data lalu tutup dialog
+        icd9.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent ev) {
+                if (ev.getClickCount() == 2 && icd9.getTabel().getSelectedRow() != -1) {
+                    icd9.dispose();
+                }
+            }
+        });
+
+        icd9.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        icd9.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd9 == null) {
+            return;
+        }
+        if (!icd9.isVisible()) {
+            icd9.isCek();
+            icd9.emptTeks();
+        }
+        if (icd9.isVisible()) {
+            icd9.toFront();
+            return;
+        }
+        icd9.setVisible(true);
+    }//GEN-LAST:event_BtnDokter14ActionPerformed
+
+    private void BtnDokter15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter15ActionPerformed
+        //CUSTOM RSIL
+        if (icd9 == null || !icd9.isDisplayable()) {
+            icd9 = new DlgICD9(null, false);
+            icd9.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+            // Data dibawa ke form saat dialog ditutup
+            icd9.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (icd9 != null && icd9.getTabel().getSelectedRow() != -1) {
+                        int baris = icd9.getTabel().getSelectedRow();
+                        KodeProsedurSekunder3.setText(icd9.getTabel().getValueAt(baris, 1).toString());
+                        ProsedurSekunder3.setText(icd9.getTabel().getValueAt(baris, 2).toString());
+                        KodeProsedurSekunder3.requestFocus();
+                    }
+                    icd9 = null;
+                }
+            });
+
+            // Space atau Enter di tabel = pilih data lalu tutup dialog
+            icd9.getTabel().addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent ev) {
+                    if ((ev.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE
+                        || ev.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER)
+                    && icd9.getTabel().getSelectedRow() != -1) {
+                    ev.consume();
+                    icd9.dispose();
+                }
+            }
+        });
+
+        // Klik 2x pada baris = pilih data lalu tutup dialog
+        icd9.getTabel().addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent ev) {
+                if (ev.getClickCount() == 2 && icd9.getTabel().getSelectedRow() != -1) {
+                    icd9.dispose();
+                }
+            }
+        });
+
+        icd9.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        icd9.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (icd9 == null) {
+            return;
+        }
+        if (!icd9.isVisible()) {
+            icd9.isCek();
+            icd9.emptTeks();
+        }
+        if (icd9.isVisible()) {
+            icd9.toFront();
+            return;
+        }
+        icd9.setVisible(true);
+    }//GEN-LAST:event_BtnDokter15ActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -3090,15 +3829,25 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
     private widget.Button BtnCloseUrl;
     private widget.Button BtnDokter;
     private widget.Button BtnDokter1;
+    private widget.Button BtnDokter10;
+    private widget.Button BtnDokter11;
+    private widget.Button BtnDokter12;
+    private widget.Button BtnDokter13;
+    private widget.Button BtnDokter14;
+    private widget.Button BtnDokter15;
     private widget.Button BtnDokter16;
     private widget.Button BtnDokter17;
     private widget.Button BtnDokter18;
     private widget.Button BtnDokter19;
     private widget.Button BtnDokter2;
     private widget.Button BtnDokter20;
+    private widget.Button BtnDokter21;
     private widget.Button BtnDokter3;
     private widget.Button BtnDokter5;
     private widget.Button BtnDokter6;
+    private widget.Button BtnDokter7;
+    private widget.Button BtnDokter8;
+    private widget.Button BtnDokter9;
     private widget.Button BtnDownloadBukaFile;
     private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
