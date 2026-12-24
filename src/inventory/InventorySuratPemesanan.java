@@ -81,10 +81,14 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
                 java.lang.String.class,java.lang.Double.class,java.lang.Double.class,java.lang.Double.class,
                 java.lang.Double.class,java.lang.Double.class,java.lang.Double.class ,java.lang.Double.class ,java.lang.Double.class 
              };
-             @Override
-             public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
-             }
+            //CUSTOM RSIL
+            @Override
+            public Class getColumnClass(int columnIndex) {
+                if (columnIndex >= types.length) {
+                    return java.lang.Double.class; // kolom tambahan: Stok Gudang & Ke Pasien
+                }
+                return types[columnIndex];
+            }
         };
         tbDokter.setModel(tabMode);
 
@@ -141,6 +145,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         Popup = new javax.swing.JPopupMenu();
         ppBersihkan = new javax.swing.JMenuItem();
         ppStok1 = new javax.swing.JMenuItem();
+        ppSirkulasiStok = new javax.swing.JMenuItem();
         DlgCetak = new javax.swing.JDialog();
         internalFrame5 = new widget.InternalFrame();
         panelBiasa4 = new widget.PanelBiasa();
@@ -152,6 +157,15 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         Apoteker = new widget.TextBox();
         BtnSeek6 = new widget.Button();
         BtnSeek5 = new widget.Button();
+        DlgFilterSirkulasiStok = new javax.swing.JDialog();
+        internalFrame6 = new widget.InternalFrame();
+        FormInput = new widget.panelisi();
+        BtnSimpan4 = new widget.Button();
+        BtnCloseIn4 = new widget.Button();
+        jLabel23 = new widget.Label();
+        jLabel26 = new widget.Label();
+        Tgl2SirkulasiStok = new widget.Tanggal();
+        Tgl1SirkulasiStok = new widget.Tanggal();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -226,6 +240,22 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
             }
         });
         Popup.add(ppStok1);
+
+        ppSirkulasiStok.setBackground(new java.awt.Color(255, 255, 254));
+        ppSirkulasiStok.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppSirkulasiStok.setForeground(new java.awt.Color(50, 50, 50));
+        ppSirkulasiStok.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppSirkulasiStok.setText("Sirkulasi Stok");
+        ppSirkulasiStok.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppSirkulasiStok.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppSirkulasiStok.setName("ppSirkulasiStok"); // NOI18N
+        ppSirkulasiStok.setPreferredSize(new java.awt.Dimension(180, 25));
+        ppSirkulasiStok.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppSirkulasiStokActionPerformed(evt);
+            }
+        });
+        Popup.add(ppSirkulasiStok);
 
         DlgCetak.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         DlgCetak.setName("DlgCetak"); // NOI18N
@@ -320,6 +350,72 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         internalFrame5.add(panelBiasa4, java.awt.BorderLayout.CENTER);
 
         DlgCetak.getContentPane().add(internalFrame5, java.awt.BorderLayout.CENTER);
+
+        DlgFilterSirkulasiStok.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        DlgFilterSirkulasiStok.setName("DlgFilterSirkulasiStok"); // NOI18N
+        DlgFilterSirkulasiStok.setUndecorated(true);
+        DlgFilterSirkulasiStok.setResizable(false);
+
+        internalFrame6.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)), "::[ Filter Sirkulasi 3 Stok ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame6.setMaximumSize(new java.awt.Dimension(238, 152));
+        internalFrame6.setName("internalFrame6"); // NOI18N
+        internalFrame6.setPreferredSize(new java.awt.Dimension(238, 152));
+        internalFrame6.setLayout(new java.awt.BorderLayout(1, 1));
+
+        FormInput.setName("FormInput"); // NOI18N
+        FormInput.setPreferredSize(new java.awt.Dimension(238, 152));
+        FormInput.setLayout(null);
+
+        BtnSimpan4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnSimpan4.setMnemonic('S');
+        BtnSimpan4.setToolTipText("Alt+S");
+        BtnSimpan4.setName("BtnSimpan4"); // NOI18N
+        BtnSimpan4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpan4ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnSimpan4);
+        BtnSimpan4.setBounds(130, 90, 30, 30);
+
+        BtnCloseIn4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn4.setMnemonic('U');
+        BtnCloseIn4.setToolTipText("Alt+U");
+        BtnCloseIn4.setName("BtnCloseIn4"); // NOI18N
+        BtnCloseIn4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseIn4ActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnCloseIn4);
+        BtnCloseIn4.setBounds(170, 90, 30, 30);
+
+        jLabel23.setText("Tanggal Awal :");
+        jLabel23.setName("jLabel23"); // NOI18N
+        FormInput.add(jLabel23);
+        jLabel23.setBounds(10, 10, 92, 23);
+
+        jLabel26.setText("Tanggal Akhir :");
+        jLabel26.setName("jLabel26"); // NOI18N
+        FormInput.add(jLabel26);
+        jLabel26.setBounds(10, 50, 92, 23);
+
+        Tgl2SirkulasiStok.setDisplayFormat("dd-MM-yyyy");
+        Tgl2SirkulasiStok.setName("Tgl2SirkulasiStok"); // NOI18N
+        Tgl2SirkulasiStok.setPreferredSize(new java.awt.Dimension(90, 23));
+        FormInput.add(Tgl2SirkulasiStok);
+        Tgl2SirkulasiStok.setBounds(110, 50, 80, 23);
+
+        Tgl1SirkulasiStok.setDisplayFormat("dd-MM-yyyy");
+        Tgl1SirkulasiStok.setName("Tgl1SirkulasiStok"); // NOI18N
+        Tgl1SirkulasiStok.setPreferredSize(new java.awt.Dimension(90, 23));
+        FormInput.add(Tgl1SirkulasiStok);
+        Tgl1SirkulasiStok.setBounds(110, 10, 80, 23);
+
+        internalFrame6.add(FormInput, java.awt.BorderLayout.CENTER);
+
+        DlgFilterSirkulasiStok.getContentPane().add(internalFrame6, java.awt.BorderLayout.CENTER);
+        internalFrame6.getAccessibleContext().setAccessibleName("::[ Filter Sirkulasi 3 Stok ]::");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1425,6 +1521,20 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
         pegawai.setVisible(true);
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 
+    private void ppSirkulasiStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppSirkulasiStokActionPerformed
+        DlgFilterSirkulasiStok.setSize(238, 152);
+        DlgFilterSirkulasiStok.setLocationRelativeTo(internalFrame1);
+        DlgFilterSirkulasiStok.setVisible(true);
+    }//GEN-LAST:event_ppSirkulasiStokActionPerformed
+
+    private void BtnSimpan4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpan4ActionPerformed
+        prosesSirkulasiStok();
+    }//GEN-LAST:event_BtnSimpan4ActionPerformed
+
+    private void BtnCloseIn4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseIn4ActionPerformed
+        DlgFilterSirkulasiStok.dispose();
+    }//GEN-LAST:event_BtnCloseIn4ActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1446,6 +1556,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     private widget.Button BtnAll;
     private widget.Button BtnCari;
     private widget.Button BtnCari1;
+    private widget.Button BtnCloseIn4;
     private widget.Button BtnKeluar;
     private widget.Button BtnKeluar4;
     private widget.Button BtnPrint;
@@ -1453,9 +1564,12 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     private widget.Button BtnSeek5;
     private widget.Button BtnSeek6;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpan4;
     private widget.Button BtnTambah;
     private widget.TextBox Departemen;
     private javax.swing.JDialog DlgCetak;
+    private javax.swing.JDialog DlgFilterSirkulasiStok;
+    private widget.panelisi FormInput;
     private widget.TextBox KabidKeu;
     private widget.Label LPotongan;
     private widget.Label LPpn;
@@ -1467,12 +1581,17 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     private javax.swing.JPopupMenu Popup;
     private widget.TextBox TCari;
     private widget.Tanggal Tanggal;
+    private widget.Tanggal Tgl1SirkulasiStok;
+    private widget.Tanggal Tgl2SirkulasiStok;
     private widget.Button btnPetugas;
     private widget.Button btnSuplier;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame5;
+    private widget.InternalFrame internalFrame6;
+    private widget.Label jLabel23;
     private widget.Label jLabel24;
     private widget.Label jLabel25;
+    private widget.Label jLabel26;
     private widget.TextBox kdptg;
     private widget.TextBox kdsup;
     private widget.Label label10;
@@ -1493,6 +1612,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
     private javax.swing.JMenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppSirkulasiStok;
     private javax.swing.JMenuItem ppStok1;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
@@ -1794,6 +1914,111 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
             });
         } catch (RejectedExecutionException ex) {
             ceksukses = false;
+        }
+    }
+    
+    private void prosesSirkulasiStok() {
+        final String HDR_STOK = "Stok Gudang";
+        final String HDR_PASIEN = "Ke Pasien";
+        java.sql.PreparedStatement pst = null;
+        java.sql.ResultSet rst = null;
+        try {
+            // 1. Ambil tanggal filter
+            String tgl1 = Valid.SetTgl(Tgl1SirkulasiStok.getSelectedItem() + "");
+            String tgl2 = Valid.SetTgl(Tgl2SirkulasiStok.getSelectedItem() + "");
+
+            // 2. Tambah 2 kolom di kanan (hanya jika belum ada)
+            if (tabMode.findColumn(HDR_STOK) == -1) {
+                int n = tbDokter.getColumnCount();
+                int[] pref = new int[n], min = new int[n], max = new int[n];
+                for (int i = 0; i < n; i++) {
+                    javax.swing.table.TableColumn c = tbDokter.getColumnModel().getColumn(i);
+                    pref[i] = c.getPreferredWidth();
+                    min[i] = c.getMinWidth();
+                    max[i] = c.getMaxWidth();
+                }
+
+                tabMode.addColumn(HDR_STOK);
+                tabMode.addColumn(HDR_PASIEN);
+
+                // jika JTable tidak otomatis membuat kolom dari model
+                while (tbDokter.getColumnCount() < tabMode.getColumnCount()) {
+                    tbDokter.addColumn(new javax.swing.table.TableColumn(tbDokter.getColumnCount()));
+                }
+
+                // pulihkan lebar & kolom tersembunyi milik kolom lama
+                for (int i = 0; i < n; i++) {
+                    javax.swing.table.TableColumn c = tbDokter.getColumnModel().getColumn(i);
+                    c.setMinWidth(min[i]);
+                    c.setMaxWidth(max[i]);
+                    c.setPreferredWidth(pref[i]);
+                }
+                // lebar kolom baru
+                for (int i = n; i < tbDokter.getColumnCount(); i++) {
+                    tbDokter.getColumnModel().getColumn(i).setPreferredWidth(90);
+                }
+            }
+
+            int colStok = tabMode.findColumn(HDR_STOK);
+            int colPasien = tabMode.findColumn(HDR_PASIEN);
+
+            // 3. Stok per barang (mengikuti DlgSirkulasiBarang3)
+            java.util.HashMap<String, Double> mapStok = new java.util.HashMap<>();
+            String qryStok = fungsi.koneksiDB.AKTIFKANBATCHOBAT().equals("yes")
+                    ? "select kode_brng, sum(stok) from gudangbarang where no_batch<>'' and no_faktur<>'' group by kode_brng"
+                    : "select kode_brng, sum(stok) from gudangbarang where no_batch='' and no_faktur='' group by kode_brng";
+            pst = koneksi.prepareStatement(qryStok);
+            try {
+                rst = pst.executeQuery();
+                while (rst.next()) {
+                    mapStok.put(rst.getString(1), rst.getDouble(2));
+                }
+            } finally {
+                if (rst != null) {
+                    rst.close();
+                }
+                if (pst != null) {
+                    pst.close();
+                }
+            }
+
+            // 4. Pemakaian ke pasien per barang, sesuai rentang tanggal
+            java.util.HashMap<String, Double> mapPasien = new java.util.HashMap<>();
+            pst = koneksi.prepareStatement(
+                    "select kode_brng, sum(jml) from detail_pemberian_obat "
+                    + "where tgl_perawatan between ? and ? group by kode_brng");
+            try {
+                pst.setString(1, tgl1);
+                pst.setString(2, tgl2);
+                rst = pst.executeQuery();
+                while (rst.next()) {
+                    mapPasien.put(rst.getString(1), rst.getDouble(2));
+                }
+            } finally {
+                if (rst != null) {
+                    rst.close();
+                }
+                if (pst != null) {
+                    pst.close();
+                }
+            }
+
+            // 5. Isi kolom baru untuk semua baris (kode barang ada di kolom index 2)
+            for (int i = 0; i < tabMode.getRowCount(); i++) {
+                Object kode = tabMode.getValueAt(i, 2);
+                if (kode == null || kode.toString().trim().equals("")) {
+                    continue;
+                }
+                Double s = mapStok.get(kode.toString());
+                Double p = mapPasien.get(kode.toString());
+                tabMode.setValueAt(s == null ? 0d : s, i, colStok);
+                tabMode.setValueAt(p == null ? 0d : p, i, colPasien);
+            }
+
+            // 6. Tutup dialog filter
+            DlgFilterSirkulasiStok.dispose();
+        } catch (Exception e) {
+            System.out.println("Notifikasi Sirkulasi Stok : " + e);
         }
     }
     
