@@ -86,7 +86,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
 
         tabMode = new DefaultTableModel(null, new Object[]{
             "No.Rawat", "No.RM", "Nama Pasien", "J.K.", "Agama", "Bahasa", "Cacat Fisik", "Tgl.Lahir", "Tgl.Asuhan", "Informasi", "Riwayat Penyakit Sekarang", "Riwayat Penyakit Dahulu", "Riwayat Penggunaan obat",
-            "Status Hamil", "Gravida", "Para", "Abortus", "HPHT","Kesadaran","GCS","TD","RR","Suhu","Nadi","GDA" ,"Tekanan Intrakranial", "Pupil", "Neurosensorik/Muskuloskeletal", "Integumen", "Turgor Kulit", "Edema", "Mukosa Mulut", "Perdarahan",
+            "Status Hamil", "Gravida", "Para", "Abortus", "HPHT", "Kesadaran", "GCS", "TD", "RR", "Suhu", "Nadi", "GDA", "SPO1", "Tekanan Intrakranial", "Pupil", "Neurosensorik/Muskuloskeletal", "Integumen", "Turgor Kulit", "Edema", "Mukosa Mulut", "Perdarahan",
             "Jml Perdarahan (cc)", "Warna Perdarahan", "Intoksikasi", "Frekuensi BAB", "x/", "Konsistensi BAB", "Warna BAB", "Frekuensi BAK", "x/", "Warna BAK", "Lain-lain BAK", "Kondisi Psikologis",
             "Gangguan Jiwa Di Masa Lalu", "Adakah Perilaku", "Dilaporkan Ke", "Sebutkan", "Hubungan Pasien Dengan Anggota Keluarga", "Status Pernikahan", "Tinggal Dengan", "Ket. Tinggal Dengan",
             "Pekerjaan", "Pembayaran", "Nilai-nilai Kebudayaan", "Ket. Nilai-nilai Kebudayaan", "Pendidikan Pasien", "Pendidikan PJ", "Ket. Pendidikan PJ",
@@ -94,12 +94,19 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             "Hambatan Belajar", "Ket.Hambatan Belajar", "Hambatan Cara Bicara", "Hambatan Bahasa Isyarat", "Cara Belajar Disukai", "Kesediaan Menerima Informasi", "Ket.Kesediaan Menerima Informasi", "Pemahaman Nutrisi",
             "Pemahaman Penyakit", "Pemahaman Pengobatan", "Pemahaman Perawatan", "Keyakinan Nilai", "Keterbatasan Fisik", "Hambatan Emosional", "Motivasi", "Kemampuan Aktifitas Sehari-hari", "Aktifitas", "Alat bantu", "Ket. Alat bantu",
             "Tingkat Nyeri", "Provokes", "Ket. Provokes", "Kualitas", "Ket. Kualitas", "Lokasi", "Menyebar", "Skala Nyeri", "Durasi", "Nyeri Hilang", "Ket. Hilang Nyeri", "Lapor Ke Dokter",
-            "Jam Lapor", "Cara Berjalan A", "Cara Berjalan B", "Cara Berjalan C", "Hasil Pengkajian Resiko Jatuh", "Lapor Dokter", "Ket. Lapor","Anak Tampak Kurus","Nilai","Penurunan Berat Badan Anak Dalam 1 Bulan Terakhir","Nilai","Diare >5 kali sehari/Muntah > 3 Kali Sehari","Nilai","Keadaan Yang Menyebabkan Malnutrisi","Nilai","Total Nilai",
-            "Penurunan Berat Badan Selama 6 Bulan Terakhir","Nilai","Nafsu Makan Berkurang","Nilai","Total Nilai","Informasi Perencanaan Pulang", "Lama Rata-Rata", "Tgl Pulang", "Kondisi Saat Pulang", "Perawatan Lanjutan", "Cara Transportasi", "Transportasi Digunakan", "Rencana","Status Rawat","Indikasi Rujuk","Jam Meninggal Di iGD","Status Pelayanan","Kd Dokter","DPJP","Pendidikan Kesehatan","Status Pulang","Transportasi Pukang","NIP", "Nama Petugas"
+            "Jam Lapor", "Cara Berjalan A", "Cara Berjalan B", "Cara Berjalan C", "Hasil Pengkajian Resiko Jatuh", "Lapor Dokter", "Ket. Lapor", "Anak Tampak Kurus", "Nilai", "Penurunan Berat Badan Anak Dalam 1 Bulan Terakhir", "Nilai", "Diare >5 kali sehari/Muntah > 3 Kali Sehari", "Nilai", "Keadaan Yang Menyebabkan Malnutrisi", "Nilai", "Total Nilai",
+            "Penurunan Berat Badan Selama 6 Bulan Terakhir", "Nilai", "Nafsu Makan Berkurang", "Nilai", "Keadaan Yang Menyebabkan Malnutrisi", "Nilai", "Total Nilai", "Informasi Perencanaan Pulang", "Lama Rata-Rata", "Tgl Pulang", "Kondisi Saat Pulang", "Perawatan Lanjutan", "Cara Transportasi", "Transportasi Digunakan", "Rencana", "Status Rawat", "Indikasi Rujuk", "Jam Meninggal Di iGD", "Status Pelayanan", "Kd Dokter", "DPJP", "Pendidikan Kesehatan", "Status Pulang", "Transportasi Pulang", "NIP", "Nama Petugas"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
                 return false;
+            }
+            //untuk handle kolom null
+
+            @Override
+            public Object getValueAt(int row, int column) {
+                Object val = super.getValueAt(row, column);
+                return val != null ? val : "";
             }
         };
         tbObat.setModel(tabMode);
@@ -108,7 +115,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 136; i++) {
+        for (i = 0; i < 140; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(105);
@@ -117,7 +124,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             } else if (i == 2) {
                 column.setPreferredWidth(160);
             } else if (i == 3) {
-                column.setPreferredWidth(50);
+                column.setPreferredWidth(70);
             } else if (i == 4) {
                 column.setPreferredWidth(60);
             } else if (i == 5) {
@@ -125,7 +132,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             } else if (i == 6) {
                 column.setPreferredWidth(90);
             } else if (i == 7) {
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(70);
             } else if (i == 8) {
                 column.setPreferredWidth(120);
             } else if (i == 9) {
@@ -137,7 +144,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             } else if (i == 12) {
                 column.setPreferredWidth(200);
             } else if (i == 13) {
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(80);
             } else if (i == 14) {
                 column.setPreferredWidth(50);
             } else if (i == 15) {
@@ -151,25 +158,25 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             } else if (i == 19) {
                 column.setPreferredWidth(50);
             } else if (i == 20) {
-                column.setPreferredWidth(160);
+                column.setPreferredWidth(70);
             } else if (i == 21) {
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(40);
             } else if (i == 22) {
-                column.setPreferredWidth(67);
+                column.setPreferredWidth(45);
             } else if (i == 23) {
-                column.setPreferredWidth(77);
+                column.setPreferredWidth(45);
             } else if (i == 24) {
-                column.setPreferredWidth(77);
+                column.setPreferredWidth(45);
             } else if (i == 25) {
-                column.setPreferredWidth(66);
+                column.setPreferredWidth(45);
             } else if (i == 26) {
                 column.setPreferredWidth(107);
             } else if (i == 27) {
-                column.setPreferredWidth(105);
+                column.setPreferredWidth(70);
             } else if (i == 28) {
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(160);
             } else if (i == 29) {
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(100);
             } else if (i == 30) {
                 column.setPreferredWidth(65);
             } else if (i == 31) {
@@ -179,208 +186,216 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             } else if (i == 33) {
                 column.setPreferredWidth(77);
             } else if (i == 34) {
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(85);
             } else if (i == 35) {
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(90);
             } else if (i == 36) {
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(100);
             } else if (i == 37) {
                 column.setPreferredWidth(100);
             } else if (i == 38) {
-                column.setPreferredWidth(147);
+                column.setPreferredWidth(60);
             } else if (i == 39) {
-                column.setPreferredWidth(190);
+                column.setPreferredWidth(100);
             } else if (i == 40) {
                 column.setPreferredWidth(90);
             } else if (i == 41) {
                 column.setPreferredWidth(100);
             } else if (i == 42) {
-                column.setPreferredWidth(220);
+                column.setPreferredWidth(60);
             } else if (i == 43) {
-                column.setPreferredWidth(95);
+                column.setPreferredWidth(90);
             } else if (i == 44) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(90);
             } else if (i == 45) {
                 column.setPreferredWidth(105);
             } else if (i == 46) {
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(130);
             } else if (i == 47) {
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(140);
             } else if (i == 48) {
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(100);
             } else if (i == 49) {
-                column.setPreferredWidth(150);
+                column.setPreferredWidth(100);
             } else if (i == 50) {
-                column.setPreferredWidth(97);
+                column.setPreferredWidth(150);
             } else if (i == 51) {
-                column.setPreferredWidth(97);
+                column.setPreferredWidth(90);
             } else if (i == 52) {
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(100);
             } else if (i == 53) {
-                column.setPreferredWidth(135);
+                column.setPreferredWidth(110);
             } else if (i == 54) {
-                column.setPreferredWidth(155);
+                column.setPreferredWidth(100);
             } else if (i == 55) {
-                column.setPreferredWidth(175);
+                column.setPreferredWidth(120);
             } else if (i == 56) {
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(100);
             } else if (i == 57) {
-                column.setPreferredWidth(63);
+                column.setPreferredWidth(120);
             } else if (i == 58) {
-                column.setPreferredWidth(97);
+                column.setPreferredWidth(90);
             } else if (i == 59) {
-                column.setPreferredWidth(87);
+                column.setPreferredWidth(90);
             } else if (i == 60) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(100);
             } else if (i == 61) {
                 column.setPreferredWidth(100);
             } else if (i == 62) {
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(110);
             } else if (i == 63) {
-                column.setPreferredWidth(150);
+                column.setPreferredWidth(110);
             } else if (i == 64) {
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(90);
             } else if (i == 65) {
-                column.setPreferredWidth(58);
+                column.setPreferredWidth(120);
             } else if (i == 66) {
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(120);
             } else if (i == 67) {
-                column.setPreferredWidth(45);
+                column.setPreferredWidth(150);
             } else if (i == 68) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(120);
             } else if (i == 69) {
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(120);
             } else if (i == 70) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(110);
             } else if (i == 71) {
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(110);
             } else if (i == 72) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(130);
             } else if (i == 73) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(130);
             } else if (i == 74) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(100);
             } else if (i == 75) {
-                column.setPreferredWidth(203);
+                column.setPreferredWidth(100);
             } else if (i == 76) {
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(110);
             } else if (i == 77) {
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(110);
             } else if (i == 78) {
-                column.setPreferredWidth(210);
+                column.setPreferredWidth(100);
             } else if (i == 79) {
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(140);
             } else if (i == 80) {
-                column.setPreferredWidth(150);
+                column.setPreferredWidth(110);
             } else if (i == 81) {
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(70);
             } else if (i == 82) {
-                column.setPreferredWidth(85);
-            } else if (i == 83) {
-                column.setPreferredWidth(85);
-            } else if (i == 84) {
-                column.setPreferredWidth(85);
-            } else if (i == 85) {
-                column.setPreferredWidth(203);
-            } else if (i == 86) {
-                column.setPreferredWidth(70);
-            } else if (i == 87) {
-                column.setPreferredWidth(90);
-            } else if (i == 88) {
-                column.setPreferredWidth(210);
-            } else if (i == 89) {
-                column.setPreferredWidth(75);
-            } else if (i == 90) {
                 column.setPreferredWidth(150);
-            } else if (i == 91) {
-                column.setPreferredWidth(60);
-            } else if (i == 92) {
-                column.setPreferredWidth(85);
-            } else if (i == 93) {
-                column.setPreferredWidth(85);
-            } else if (i == 94) {
-                column.setPreferredWidth(85);
-            } else if (i == 95) {
-                column.setPreferredWidth(203);
-            } else if (i == 96) {
+            } else if (i == 83) {
+                column.setPreferredWidth(80);
+            } else if (i == 84) {
                 column.setPreferredWidth(70);
+            } else if (i == 85) {
+                column.setPreferredWidth(120);
+            } else if (i == 86) {
+                column.setPreferredWidth(100);
+            } else if (i == 87) {
+                column.setPreferredWidth(110);
+            } else if (i == 88) {
+                column.setPreferredWidth(120);
+            } else if (i == 89) {
+                column.setPreferredWidth(110);
+            } else if (i == 90) {
+                column.setPreferredWidth(120);
+            } else if (i == 91) {
+                column.setPreferredWidth(100);
+            } else if (i == 92) {
+                column.setPreferredWidth(70);
+            } else if (i == 93) {
+                column.setPreferredWidth(70);
+            } else if (i == 94) {
+                column.setPreferredWidth(80);
+            } else if (i == 95) {
+                column.setPreferredWidth(110);
+            } else if (i == 96) {
+                column.setPreferredWidth(120);
             } else if (i == 97) {
                 column.setPreferredWidth(90);
             } else if (i == 98) {
-                column.setPreferredWidth(210);
-            } else if (i == 99) {
-                column.setPreferredWidth(75);
-            } else if (i == 100) {
-                column.setPreferredWidth(150);
-            } else if (i == 101) {
-                column.setPreferredWidth(203);
-            } else if (i == 102) {
-                column.setPreferredWidth(70);
-            } else if (i == 103) {
                 column.setPreferredWidth(90);
+            } else if (i == 99) {
+                column.setPreferredWidth(90);
+            } else if (i == 100) {
+                column.setPreferredWidth(90);
+            } else if (i == 101) {
+                column.setPreferredWidth(90);
+            } else if (i == 102) {
+                column.setPreferredWidth(250);
+            } else if (i == 103) {
+                column.setPreferredWidth(80);
             } else if (i == 104) {
-                column.setPreferredWidth(210);
+                column.setPreferredWidth(90);
             } else if (i == 105) {
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(150);
             } else if (i == 106) {
+                column.setPreferredWidth(50);
+            } else if (i == 107) {
                 column.setPreferredWidth(150);
-            }else if (i == 107) {
+            } else if (i == 108) {
+                column.setPreferredWidth(50);
+            } else if (i == 109) {
                 column.setPreferredWidth(150);
-            }else if (i == 108) {
+            } else if (i == 110) {
+                column.setPreferredWidth(50);
+            } else if (i == 111) {
                 column.setPreferredWidth(150);
-            }else if (i == 109) {
+            } else if (i == 112) {
+                column.setPreferredWidth(50);
+            } else if (i == 113) {
+                column.setPreferredWidth(70);
+            } else if (i == 114) {
+                column.setPreferredWidth(130);
+            } else if (i == 115) {
+                column.setPreferredWidth(50);
+            } else if (i == 116) {
+                column.setPreferredWidth(130);
+            } else if (i == 117) {
+                column.setPreferredWidth(50);
+            } else if (i == 118) {
+                column.setPreferredWidth(70);
+            } else if (i == 119) {
                 column.setPreferredWidth(150);
-            }else if (i == 110) {
+            } else if (i == 120) {
+                column.setPreferredWidth(80);
+            } else if (i == 121) {
+                column.setPreferredWidth(80);
+            } else if (i == 122) {
                 column.setPreferredWidth(150);
-            }else if (i == 111) {
+            } else if (i == 123) {
                 column.setPreferredWidth(150);
-            }else if (i == 112) {
+            } else if (i == 124) {
+                column.setPreferredWidth(130);
+            } else if (i == 125) {
+                column.setPreferredWidth(130);
+            } else if (i == 126) {
+                column.setPreferredWidth(200);
+            } else if (i == 127) {
+                column.setPreferredWidth(90);
+            } else if (i == 128) {
+                column.setPreferredWidth(120);
+            } else if (i == 129) {
+                column.setPreferredWidth(100);
+            } else if (i == 130) {
+                column.setPreferredWidth(130);
+            } else if (i == 131) {
+                column.setPreferredWidth(70);
+            } else if (i == 132) {
                 column.setPreferredWidth(150);
-            }else if (i == 113) {
+            } else if (i == 133) {
                 column.setPreferredWidth(150);
-            }else if (i == 114) {
+            } else if (i == 134) {
+                column.setPreferredWidth(90);
+            } else if (i == 135) {
+                column.setPreferredWidth(130);
+            } else if (i == 136) {
+                column.setPreferredWidth(100);
+            } else if (i == 137) {
                 column.setPreferredWidth(150);
-            }else if (i == 115) {
+            } else if (i == 138) {
                 column.setPreferredWidth(150);
-            }else if (i == 116) {
-                column.setPreferredWidth(150);
-            }else if (i == 117) {
-                column.setPreferredWidth(150);
-            }else if (i == 118) {
-                column.setPreferredWidth(150);
-            }else if (i == 119) {
-                column.setPreferredWidth(150);
-            }else if (i == 120) {
-                column.setPreferredWidth(150);
-            }else if (i == 121) {
-                column.setPreferredWidth(150);
-            }else if (i == 122) {
-                column.setPreferredWidth(150);
-            }else if (i == 123) {
-                column.setPreferredWidth(150);
-            }else if (i == 124) {
-                column.setPreferredWidth(150);
-            }else if (i == 125) {
-                column.setPreferredWidth(150);
-            }else if (i == 126) {
-                column.setPreferredWidth(150);
-            }else if (i == 127) {
-                column.setPreferredWidth(150);
-            }else if (i == 128) {
-                column.setPreferredWidth(150);
-            }else if (i == 129) {
-                column.setPreferredWidth(150);
-            }else if (i == 130) {
-                column.setPreferredWidth(150);
-            }else if (i == 131) {
-                column.setPreferredWidth(150);
-            }else if (i == 132) {
-                column.setPreferredWidth(150);
-            }else if (i == 133) {
-                column.setPreferredWidth(150);
-            }else if (i == 134) {
-                column.setPreferredWidth(150);
-            }else if (i == 135) {
+            } else if (i == 139) {
                 column.setPreferredWidth(150);
             }
         }
@@ -1001,23 +1016,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel265 = new widget.Label();
         jLabel266 = new widget.Label();
         TransportasiYangDigunakan = new widget.ComboBox();
-        GCS = new widget.TextBox();
-        TD = new widget.TextBox();
-        jLabel40 = new widget.Label();
-        jLabel23 = new widget.Label();
-        jLabel26 = new widget.Label();
-        RR = new widget.TextBox();
-        jLabel25 = new widget.Label();
-        jLabel18 = new widget.Label();
-        Suhu = new widget.TextBox();
-        jLabel20 = new widget.Label();
-        Nadi = new widget.TextBox();
-        jLabel17 = new widget.Label();
-        jLabel16 = new widget.Label();
-        jLabel202 = new widget.Label();
-        Kesadaran = new widget.ComboBox();
-        jLabel22 = new widget.Label();
-        jLabel92 = new widget.Label();
         jLabel278 = new widget.Label();
         jLabel73 = new widget.Label();
         jLabel41 = new widget.Label();
@@ -1053,11 +1051,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel140 = new widget.Label();
         jLabel141 = new widget.Label();
         jLabel47 = new widget.Label();
-        SG6Dewasa = new widget.ComboBox();
         jLabel142 = new widget.Label();
-        Nilai6Dewasa = new widget.ComboBox();
         jLabel143 = new widget.Label();
-        TotalHasilDewasa = new widget.TextBox();
         jLabel48 = new widget.Label();
         jSeparator16 = new javax.swing.JSeparator();
         jSeparator2 = new javax.swing.JSeparator();
@@ -1081,8 +1076,37 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         IndikasiRujuk = new widget.TextBox();
         jLabel281 = new widget.Label();
         PendidikanKesehatan = new widget.TextBox();
+        GCS = new widget.TextBox();
+        TD = new widget.TextBox();
+        jLabel40 = new widget.Label();
+        jLabel23 = new widget.Label();
+        jLabel26 = new widget.Label();
+        RR = new widget.TextBox();
+        jLabel25 = new widget.Label();
+        jLabel18 = new widget.Label();
+        Suhu = new widget.TextBox();
+        jLabel20 = new widget.Label();
+        Nadi = new widget.TextBox();
+        jLabel17 = new widget.Label();
+        jLabel16 = new widget.Label();
+        jLabel202 = new widget.Label();
+        Kesadaran = new widget.ComboBox();
+        jLabel22 = new widget.Label();
+        jLabel92 = new widget.Label();
         jLabel24 = new widget.Label();
         GDA = new widget.TextBox();
+        jLabel27 = new widget.Label();
+        jLabel28 = new widget.Label();
+        jLabel53 = new widget.Label();
+        jLabel54 = new widget.Label();
+        jLabel161 = new widget.Label();
+        jLabel144 = new widget.Label();
+        TotalHasilDewasa = new widget.TextBox();
+        SPO = new widget.TextBox();
+        Nilai6Dewasa = new widget.ComboBox();
+        SG7Dewasa = new widget.ComboBox();
+        SG6Dewasa = new widget.ComboBox();
+        Nilai7Dewasa = new widget.ComboBox();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1284,7 +1308,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 2467));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 2498));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -1519,7 +1543,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel58.setText("n. Edukasi Diberikan Kepada :");
         jLabel58.setName("jLabel58"); // NOI18N
         FormInput.add(jLabel58);
-        jLabel58.setBounds(450, 620, 160, 23);
+        jLabel58.setBounds(450, 660, 160, 23);
 
         TinggalDengan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sendiri", "Orang Tua", "Suami / Istri", "Lainnya" }));
         TinggalDengan.setName("TinggalDengan"); // NOI18N
@@ -1529,7 +1553,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TinggalDengan);
-        TinggalDengan.setBounds(150, 560, 112, 23);
+        TinggalDengan.setBounds(150, 600, 112, 23);
 
         KetTinggal.setFocusTraversalPolicyProvider(true);
         KetTinggal.setName("KetTinggal"); // NOI18N
@@ -1539,12 +1563,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KetTinggal);
-        KetTinggal.setBounds(270, 560, 126, 23);
+        KetTinggal.setBounds(270, 600, 126, 23);
 
         jLabel60.setText("h. Tinggal Dengan :");
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
-        jLabel60.setBounds(10, 560, 138, 23);
+        jLabel60.setBounds(10, 600, 138, 23);
 
         Edukasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Pasien", "Keluarga" }));
         Edukasi.setName("Edukasi"); // NOI18N
@@ -1554,7 +1578,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Edukasi);
-        Edukasi.setBounds(610, 620, 100, 23);
+        Edukasi.setBounds(610, 660, 100, 23);
 
         KetEdukasi.setFocusTraversalPolicyProvider(true);
         KetEdukasi.setName("KetEdukasi"); // NOI18N
@@ -1564,7 +1588,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KetEdukasi);
-        KetEdukasi.setBounds(710, 620, 150, 23);
+        KetEdukasi.setBounds(710, 660, 150, 23);
 
         jLabel64.setText("Jam  :");
         jLabel64.setName("jLabel64"); // NOI18N
@@ -1844,7 +1868,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         KetDokter.setBounds(780, 1450, 80, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2026 08:40:37" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026 15:35:08" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.setOpaque(false);
@@ -1860,7 +1884,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel94.setText("III. RIWAYAT PSIKOLOGIS - SOSIAL - EKONOMI - BUDAYA - SPIRITUAL");
         jLabel94.setName("jLabel94"); // NOI18N
         FormInput.add(jLabel94);
-        jLabel94.setBounds(10, 450, 360, 23);
+        jLabel94.setBounds(10, 490, 360, 23);
 
         jLabel51.setText("c. Cacat Fisik :");
         jLabel51.setName("jLabel51"); // NOI18N
@@ -1882,7 +1906,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel95.setText("l. Kepercayaan / Budaya / Nilai-nilai Khusus Yang Perlu Diperhatikan :");
         jLabel95.setName("jLabel95"); // NOI18N
         FormInput.add(jLabel95);
-        jLabel95.setBounds(230, 590, 350, 23);
+        jLabel95.setBounds(230, 630, 350, 23);
 
         StatusBudaya.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Ada" }));
         StatusBudaya.setName("StatusBudaya"); // NOI18N
@@ -1892,7 +1916,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(StatusBudaya);
-        StatusBudaya.setBounds(580, 590, 100, 23);
+        StatusBudaya.setBounds(580, 630, 100, 23);
 
         KetBudaya.setFocusTraversalPolicyProvider(true);
         KetBudaya.setName("KetBudaya"); // NOI18N
@@ -1902,7 +1926,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KetBudaya);
-        KetBudaya.setBounds(680, 590, 180, 23);
+        KetBudaya.setBounds(680, 630, 180, 23);
 
         jLabel63.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel63.setText("IX. SKRINING GIZI");
@@ -1972,23 +1996,23 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Bahasa.setFocusTraversalPolicyProvider(true);
         Bahasa.setName("Bahasa"); // NOI18N
         FormInput.add(Bahasa);
-        Bahasa.setBounds(530, 560, 120, 23);
+        Bahasa.setBounds(530, 600, 120, 23);
 
         jLabel76.setText("i. Bahasa Sehari-hari :");
         jLabel76.setName("jLabel76"); // NOI18N
         FormInput.add(jLabel76);
-        jLabel76.setBounds(400, 560, 125, 23);
+        jLabel76.setBounds(400, 600, 125, 23);
 
         jLabel77.setText("k. Agama :");
         jLabel77.setName("jLabel77"); // NOI18N
         FormInput.add(jLabel77);
-        jLabel77.setBounds(10, 590, 95, 23);
+        jLabel77.setBounds(10, 630, 95, 23);
 
         Agama.setEditable(false);
         Agama.setFocusTraversalPolicyProvider(true);
         Agama.setName("Agama"); // NOI18N
         FormInput.add(Agama);
-        Agama.setBounds(110, 590, 110, 23);
+        Agama.setBounds(110, 630, 110, 23);
 
         jLabel78.setText("Status Kehamilan :");
         jLabel78.setName("jLabel78"); // NOI18N
@@ -2081,7 +2105,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel90.setText("Tekanan Intrakranial :");
         jLabel90.setName("jLabel90"); // NOI18N
         FormInput.add(jLabel90);
-        jLabel90.setBounds(0, 270, 150, 23);
+        jLabel90.setBounds(0, 300, 150, 23);
 
         Tekanan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Sakit Kepala", "Muntah", "Pusing", "Bingung" }));
         Tekanan.setName("Tekanan"); // NOI18N
@@ -2091,12 +2115,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Tekanan);
-        Tekanan.setBounds(150, 270, 112, 23);
+        Tekanan.setBounds(150, 300, 112, 23);
 
         jLabel91.setText("Pupil :");
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
-        jLabel91.setBounds(290, 270, 50, 23);
+        jLabel91.setBounds(290, 300, 50, 23);
 
         Pupil.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Miosis", "Isokor", "Anisokor" }));
         Pupil.setName("Pupil"); // NOI18N
@@ -2106,7 +2130,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Pupil);
-        Pupil.setBounds(350, 270, 93, 23);
+        Pupil.setBounds(350, 300, 93, 23);
 
         Neurosensorik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Spasme Otot", "Perubahan Sensorik", "Perubahan Motorik", "Perubahan Bentuk Ekstremitas", "Penurunan Tingkat Kesadaran", "Fraktur/Dislokasi", "Luksasio", "Kerusakan Jaringan/Luka" }));
         Neurosensorik.setName("Neurosensorik"); // NOI18N
@@ -2116,17 +2140,17 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Neurosensorik);
-        Neurosensorik.setBounds(650, 270, 200, 23);
+        Neurosensorik.setBounds(650, 300, 200, 23);
 
         jLabel100.setText("Neurosensorik / Muskuloskeletal :");
         jLabel100.setName("jLabel100"); // NOI18N
         FormInput.add(jLabel100);
-        jLabel100.setBounds(470, 270, 180, 23);
+        jLabel100.setBounds(470, 300, 180, 23);
 
         jLabel101.setText("Integumen :");
         jLabel101.setName("jLabel101"); // NOI18N
         FormInput.add(jLabel101);
-        jLabel101.setBounds(0, 300, 150, 23);
+        jLabel101.setBounds(0, 330, 150, 23);
 
         Integumen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TAK", "Luka Bakar", "Luka Robek", "Lecet", "Luka Decubitus", "Luka Gangren" }));
         Integumen.setName("Integumen"); // NOI18N
@@ -2136,12 +2160,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Integumen);
-        Integumen.setBounds(150, 300, 125, 23);
+        Integumen.setBounds(150, 330, 125, 23);
 
         jLabel102.setText("Turgor Kulit :");
         jLabel102.setName("jLabel102"); // NOI18N
         FormInput.add(jLabel102);
-        jLabel102.setBounds(290, 300, 80, 23);
+        jLabel102.setBounds(290, 330, 80, 23);
 
         Turgor.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Baik", "Menurun" }));
         Turgor.setName("Turgor"); // NOI18N
@@ -2151,12 +2175,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Turgor);
-        Turgor.setBounds(370, 300, 93, 23);
+        Turgor.setBounds(370, 330, 93, 23);
 
         jLabel103.setText("Edema :");
         jLabel103.setName("jLabel103"); // NOI18N
         FormInput.add(jLabel103);
-        jLabel103.setBounds(480, 300, 50, 23);
+        jLabel103.setBounds(480, 330, 50, 23);
 
         Edema.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Ekstremitas", "Seluruh Tubuh", "Asites", "Palpebrae" }));
         Edema.setName("Edema"); // NOI18N
@@ -2166,12 +2190,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Edema);
-        Edema.setBounds(540, 300, 120, 23);
+        Edema.setBounds(540, 330, 120, 23);
 
         jLabel104.setText("Mukosa Mulut :");
         jLabel104.setName("jLabel104"); // NOI18N
         FormInput.add(jLabel104);
-        jLabel104.setBounds(670, 300, 90, 23);
+        jLabel104.setBounds(670, 330, 90, 23);
 
         Mukosa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Lembab", "Kering" }));
         Mukosa.setName("Mukosa"); // NOI18N
@@ -2181,12 +2205,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Mukosa);
-        Mukosa.setBounds(760, 300, 90, 23);
+        Mukosa.setBounds(760, 330, 90, 23);
 
         jLabel105.setText("Perdarahan :");
         jLabel105.setName("jLabel105"); // NOI18N
         FormInput.add(jLabel105);
-        jLabel105.setBounds(0, 330, 150, 23);
+        jLabel105.setBounds(0, 360, 150, 23);
 
         Perdarahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Ada" }));
         Perdarahan.setName("Perdarahan"); // NOI18N
@@ -2196,13 +2220,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Perdarahan);
-        Perdarahan.setBounds(150, 330, 100, 23);
+        Perdarahan.setBounds(150, 360, 100, 23);
 
         jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel36.setText("cc");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
-        jLabel36.setBounds(380, 330, 20, 23);
+        jLabel36.setBounds(380, 360, 20, 23);
 
         JumlahPerdarahan.setHighlighter(null);
         JumlahPerdarahan.setName("JumlahPerdarahan"); // NOI18N
@@ -2212,12 +2236,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(JumlahPerdarahan);
-        JumlahPerdarahan.setBounds(300, 330, 70, 23);
+        JumlahPerdarahan.setBounds(300, 360, 70, 23);
 
         jLabel37.setText(", Warna :");
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
-        jLabel37.setBounds(380, 330, 50, 23);
+        jLabel37.setBounds(380, 360, 50, 23);
 
         WarnaPerdarahan.setHighlighter(null);
         WarnaPerdarahan.setName("WarnaPerdarahan"); // NOI18N
@@ -2227,18 +2251,18 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(WarnaPerdarahan);
-        WarnaPerdarahan.setBounds(440, 330, 170, 23);
+        WarnaPerdarahan.setBounds(440, 360, 170, 23);
 
         jLabel38.setText(", Jumlah :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(250, 330, 50, 23);
+        jLabel38.setBounds(250, 360, 50, 23);
 
         jLabel106.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel106.setText("X/");
         jLabel106.setName("jLabel106"); // NOI18N
         FormInput.add(jLabel106);
-        jLabel106.setBounds(280, 380, 13, 23);
+        jLabel106.setBounds(280, 410, 13, 23);
 
         Intoksikasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Ada", "Gigitan Binatang", "Zat Kimia", "Gas", "Obat" }));
         Intoksikasi.setSelectedIndex(2);
@@ -2249,17 +2273,17 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Intoksikasi);
-        Intoksikasi.setBounds(720, 330, 135, 23);
+        Intoksikasi.setBounds(720, 360, 135, 23);
 
         jLabel107.setText("Intoksikasi :");
         jLabel107.setName("jLabel107"); // NOI18N
         FormInput.add(jLabel107);
-        jLabel107.setBounds(620, 330, 90, 23);
+        jLabel107.setBounds(620, 360, 90, 23);
 
         jLabel108.setText("Eliminasi :");
         jLabel108.setName("jLabel108"); // NOI18N
         FormInput.add(jLabel108);
-        jLabel108.setBounds(0, 360, 150, 23);
+        jLabel108.setBounds(0, 390, 150, 23);
 
         KBAB.setHighlighter(null);
         KBAB.setName("KBAB"); // NOI18N
@@ -2269,12 +2293,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KBAB);
-        KBAB.setBounds(440, 380, 175, 23);
+        KBAB.setBounds(440, 410, 175, 23);
 
         jLabel109.setText("Konsistensi :");
         jLabel109.setName("jLabel109"); // NOI18N
         FormInput.add(jLabel109);
-        jLabel109.setBounds(370, 380, 70, 23);
+        jLabel109.setBounds(370, 410, 70, 23);
 
         BAB.setHighlighter(null);
         BAB.setName("BAB"); // NOI18N
@@ -2284,12 +2308,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BAB);
-        BAB.setBounds(230, 380, 50, 23);
+        BAB.setBounds(230, 410, 50, 23);
 
         jLabel110.setText("BAB : Frekuensi :");
         jLabel110.setName("jLabel110"); // NOI18N
         FormInput.add(jLabel110);
-        jLabel110.setBounds(130, 380, 90, 23);
+        jLabel110.setBounds(130, 410, 90, 23);
 
         XBAB.setHighlighter(null);
         XBAB.setName("XBAB"); // NOI18N
@@ -2299,12 +2323,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(XBAB);
-        XBAB.setBounds(300, 380, 70, 23);
+        XBAB.setBounds(300, 410, 70, 23);
 
         jLabel111.setText("Warna :");
         jLabel111.setName("jLabel111"); // NOI18N
         FormInput.add(jLabel111);
-        jLabel111.setBounds(620, 380, 55, 23);
+        jLabel111.setBounds(620, 410, 55, 23);
 
         WBAB.setHighlighter(null);
         WBAB.setName("WBAB"); // NOI18N
@@ -2314,12 +2338,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(WBAB);
-        WBAB.setBounds(680, 380, 175, 23);
+        WBAB.setBounds(680, 410, 175, 23);
 
         jLabel112.setText("BAK : Frekuensi :");
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
-        jLabel112.setBounds(130, 410, 90, 23);
+        jLabel112.setBounds(130, 440, 90, 23);
 
         BAK.setHighlighter(null);
         BAK.setName("BAK"); // NOI18N
@@ -2329,13 +2353,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BAK);
-        BAK.setBounds(230, 410, 50, 23);
+        BAK.setBounds(230, 440, 50, 23);
 
         jLabel113.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel113.setText("X/");
         jLabel113.setName("jLabel113"); // NOI18N
         FormInput.add(jLabel113);
-        jLabel113.setBounds(280, 410, 13, 23);
+        jLabel113.setBounds(280, 440, 13, 23);
 
         XBAK.setHighlighter(null);
         XBAK.setName("XBAK"); // NOI18N
@@ -2345,12 +2369,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(XBAK);
-        XBAK.setBounds(300, 410, 70, 23);
+        XBAK.setBounds(300, 440, 70, 23);
 
         jLabel114.setText("Warna :");
         jLabel114.setName("jLabel114"); // NOI18N
         FormInput.add(jLabel114);
-        jLabel114.setBounds(370, 410, 70, 23);
+        jLabel114.setBounds(370, 440, 70, 23);
 
         WBAK.setHighlighter(null);
         WBAK.setName("WBAK"); // NOI18N
@@ -2360,12 +2384,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(WBAK);
-        WBAK.setBounds(440, 410, 175, 23);
+        WBAK.setBounds(440, 440, 175, 23);
 
         jLabel115.setText("Lain-lain :");
         jLabel115.setName("jLabel115"); // NOI18N
         FormInput.add(jLabel115);
-        jLabel115.setBounds(620, 410, 55, 23);
+        jLabel115.setBounds(620, 440, 55, 23);
 
         LBAK.setHighlighter(null);
         LBAK.setName("LBAK"); // NOI18N
@@ -2375,14 +2399,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(LBAK);
-        LBAK.setBounds(680, 410, 175, 23);
+        LBAK.setBounds(680, 440, 175, 23);
 
         jSeparator12.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator12.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator12.setName("jSeparator12"); // NOI18N
         FormInput.add(jSeparator12);
-        jSeparator12.setBounds(10, 450, 880, 1);
+        jSeparator12.setBounds(10, 480, 880, 1);
 
         jLabel116.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel116.setText("II. PEMERIKSAAN FISIK");
@@ -2393,7 +2417,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel117.setText("a. Kondisi Psikologis :");
         jLabel117.setName("jLabel117"); // NOI18N
         FormInput.add(jLabel117);
-        jLabel117.setBounds(10, 470, 148, 23);
+        jLabel117.setBounds(10, 510, 148, 23);
 
         Psikologis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada Masalah", "Marah", "Takut", "Depresi", "Cepat Lelah", "Cemas", "Gelisah", "Lain-lain" }));
         Psikologis.setName("Psikologis"); // NOI18N
@@ -2403,12 +2427,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Psikologis);
-        Psikologis.setBounds(160, 470, 160, 23);
+        Psikologis.setBounds(160, 510, 160, 23);
 
         jLabel119.setText("b. Gangguan Jiwa Di Masa Lalu :");
         jLabel119.setName("jLabel119"); // NOI18N
         FormInput.add(jLabel119);
-        jLabel119.setBounds(320, 470, 180, 23);
+        jLabel119.setBounds(320, 510, 180, 23);
 
         Jiwa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         Jiwa.setName("Jiwa"); // NOI18N
@@ -2418,12 +2442,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Jiwa);
-        Jiwa.setBounds(500, 470, 90, 23);
+        Jiwa.setBounds(500, 510, 90, 23);
 
         jLabel120.setText("c. Status Pernikahan :");
         jLabel120.setName("jLabel120"); // NOI18N
         FormInput.add(jLabel120);
-        jLabel120.setBounds(600, 470, 120, 23);
+        jLabel120.setBounds(600, 510, 120, 23);
 
         Perilaku.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Perilaku Kekerasan", "Gangguan Efek", "Gangguan Memori", "Halusinasi", "Kecenderungan Percobaan Bunuh Diri", "Lainnya", "-" }));
         Perilaku.setSelectedIndex(6);
@@ -2434,12 +2458,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Perilaku);
-        Perilaku.setBounds(150, 500, 235, 23);
+        Perilaku.setBounds(150, 540, 235, 23);
 
         jLabel118.setText(", Dilaporkan Ke :");
         jLabel118.setName("jLabel118"); // NOI18N
         FormInput.add(jLabel118);
-        jLabel118.setBounds(390, 500, 82, 23);
+        jLabel118.setBounds(390, 540, 82, 23);
 
         Dilaporkan.setHighlighter(null);
         Dilaporkan.setName("Dilaporkan"); // NOI18N
@@ -2449,13 +2473,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Dilaporkan);
-        Dilaporkan.setBounds(470, 500, 163, 23);
+        Dilaporkan.setBounds(470, 540, 163, 23);
         Dilaporkan.getAccessibleContext().setAccessibleName("");
 
         jLabel121.setText(", Sebutkan :");
         jLabel121.setName("jLabel121"); // NOI18N
         FormInput.add(jLabel121);
-        jLabel121.setBounds(630, 500, 62, 23);
+        jLabel121.setBounds(630, 540, 62, 23);
 
         Sebutkan.setHighlighter(null);
         Sebutkan.setName("Sebutkan"); // NOI18N
@@ -2465,13 +2489,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Sebutkan);
-        Sebutkan.setBounds(700, 500, 163, 23);
+        Sebutkan.setBounds(700, 540, 163, 23);
         Sebutkan.getAccessibleContext().setAccessibleName("");
 
         jLabel122.setText("e. Hubungan Pasien Dengan Anggota Keluarga :");
         jLabel122.setName("jLabel122"); // NOI18N
         FormInput.add(jLabel122);
-        jLabel122.setBounds(10, 530, 276, 23);
+        jLabel122.setBounds(10, 570, 276, 23);
 
         Hubungan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Harmonis", "Kurang Harmonis", "Tidak Harmonis", "Konflik Besar" }));
         Hubungan.setName("Hubungan"); // NOI18N
@@ -2481,12 +2505,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Hubungan);
-        Hubungan.setBounds(290, 530, 135, 23);
+        Hubungan.setBounds(290, 570, 135, 23);
 
         jLabel123.setText("d. Adakah Perilaku :");
         jLabel123.setName("jLabel123"); // NOI18N
         FormInput.add(jLabel123);
-        jLabel123.setBounds(10, 500, 140, 23);
+        jLabel123.setBounds(10, 540, 140, 23);
 
         StatusPernikahan.setEditable(false);
         StatusPernikahan.setHighlighter(null);
@@ -2497,45 +2521,45 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(StatusPernikahan);
-        StatusPernikahan.setBounds(720, 470, 140, 23);
+        StatusPernikahan.setBounds(720, 510, 140, 23);
 
         jLabel124.setText("f. Pekerjaan :");
         jLabel124.setName("jLabel124"); // NOI18N
         FormInput.add(jLabel124);
-        jLabel124.setBounds(440, 530, 70, 23);
+        jLabel124.setBounds(440, 570, 70, 23);
 
         Pekerjaan.setEditable(false);
         Pekerjaan.setHighlighter(null);
         Pekerjaan.setName("Pekerjaan"); // NOI18N
         FormInput.add(Pekerjaan);
-        Pekerjaan.setBounds(520, 530, 120, 23);
+        Pekerjaan.setBounds(520, 570, 120, 23);
 
         jLabel125.setText("g. Pembayaran :");
         jLabel125.setName("jLabel125"); // NOI18N
         FormInput.add(jLabel125);
-        jLabel125.setBounds(650, 530, 90, 23);
+        jLabel125.setBounds(650, 570, 90, 23);
 
         Pembayaran.setEditable(false);
         Pembayaran.setHighlighter(null);
         Pembayaran.setName("Pembayaran"); // NOI18N
         FormInput.add(Pembayaran);
-        Pembayaran.setBounds(740, 530, 120, 23);
+        Pembayaran.setBounds(740, 570, 120, 23);
 
         jLabel126.setText("j. Pendidikan :");
         jLabel126.setName("jLabel126"); // NOI18N
         FormInput.add(jLabel126);
-        jLabel126.setBounds(660, 560, 80, 23);
+        jLabel126.setBounds(660, 600, 80, 23);
 
         PendidikanPasien.setEditable(false);
         PendidikanPasien.setFocusTraversalPolicyProvider(true);
         PendidikanPasien.setName("PendidikanPasien"); // NOI18N
         FormInput.add(PendidikanPasien);
-        PendidikanPasien.setBounds(740, 560, 120, 23);
+        PendidikanPasien.setBounds(740, 600, 120, 23);
 
         jLabel127.setText("m. Pendidikan P.J. :");
         jLabel127.setName("jLabel127"); // NOI18N
         FormInput.add(jLabel127);
-        jLabel127.setBounds(10, 620, 138, 23);
+        jLabel127.setBounds(10, 660, 138, 23);
 
         PendidikanPJ.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "TS", "TK", "SD", "SMP", "SMA", "SLTA/SEDERAJAT", "D1", "D2", "D3", "D4", "S1", "S2", "S3" }));
         PendidikanPJ.setName("PendidikanPJ"); // NOI18N
@@ -2545,7 +2569,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(PendidikanPJ);
-        PendidikanPJ.setBounds(150, 620, 137, 23);
+        PendidikanPJ.setBounds(150, 660, 137, 23);
 
         KetPendidikanPJ.setFocusTraversalPolicyProvider(true);
         KetPendidikanPJ.setName("KetPendidikanPJ"); // NOI18N
@@ -2555,7 +2579,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KetPendidikanPJ);
-        KetPendidikanPJ.setBounds(290, 620, 150, 23);
+        KetPendidikanPJ.setBounds(290, 660, 150, 23);
 
         jLabel39.setText("Informasi didapat dari :");
         jLabel39.setName("jLabel39"); // NOI18N
@@ -2593,7 +2617,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Scroll8.setViewportView(tbMasalahKeperawatan);
 
         FormInput.add(Scroll8);
-        Scroll8.setBounds(20, 1960, 400, 130);
+        Scroll8.setBounds(20, 2000, 400, 130);
 
         BtnTambahMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahMasalah.setMnemonic('3');
@@ -2606,7 +2630,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahMasalah);
-        BtnTambahMasalah.setBounds(350, 2110, 28, 23);
+        BtnTambahMasalah.setBounds(350, 2150, 28, 23);
 
         BtnAllMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllMasalah.setMnemonic('2');
@@ -2624,7 +2648,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllMasalah);
-        BtnAllMasalah.setBounds(320, 2110, 28, 23);
+        BtnAllMasalah.setBounds(320, 2150, 28, 23);
 
         BtnCariMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariMasalah.setMnemonic('1');
@@ -2642,7 +2666,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariMasalah);
-        BtnCariMasalah.setBounds(290, 2110, 28, 23);
+        BtnCariMasalah.setBounds(290, 2150, 28, 23);
 
         TCariMasalah.setToolTipText("Alt+C");
         TCariMasalah.setName("TCariMasalah"); // NOI18N
@@ -2653,13 +2677,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariMasalah);
-        TCariMasalah.setBounds(70, 2110, 215, 23);
+        TCariMasalah.setBounds(70, 2150, 215, 23);
 
         label12.setText("Key Word :");
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label12);
-        label12.setBounds(10, 2110, 60, 23);
+        label12.setBounds(10, 2150, 60, 23);
 
         TabRencanaKeperawatan.setBackground(new java.awt.Color(255, 255, 254));
         TabRencanaKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
@@ -2699,13 +2723,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         TabRencanaKeperawatan.addTab("Rencana Keperawatan Lainnya", scrollPane5);
 
         FormInput.add(TabRencanaKeperawatan);
-        TabRencanaKeperawatan.setBounds(440, 1960, 420, 143);
+        TabRencanaKeperawatan.setBounds(440, 2000, 420, 143);
 
         label13.setText("Key Word :");
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label13);
-        label13.setBounds(440, 2110, 60, 23);
+        label13.setBounds(440, 2150, 60, 23);
 
         TCariRencana.setToolTipText("Alt+C");
         TCariRencana.setName("TCariRencana"); // NOI18N
@@ -2716,7 +2740,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariRencana);
-        TCariRencana.setBounds(500, 2110, 235, 23);
+        TCariRencana.setBounds(500, 2150, 235, 23);
 
         BtnCariRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariRencana.setMnemonic('1');
@@ -2734,7 +2758,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariRencana);
-        BtnCariRencana.setBounds(740, 2110, 28, 23);
+        BtnCariRencana.setBounds(740, 2150, 28, 23);
 
         BtnAllRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllRencana.setMnemonic('2');
@@ -2752,7 +2776,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllRencana);
-        BtnAllRencana.setBounds(770, 2110, 28, 23);
+        BtnAllRencana.setBounds(770, 2150, 28, 23);
 
         BtnTambahRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahRencana.setMnemonic('3');
@@ -2765,14 +2789,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahRencana);
-        BtnTambahRencana.setBounds(800, 2110, 28, 23);
+        BtnTambahRencana.setBounds(800, 2150, 28, 23);
 
         jSeparator7.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator7.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator7.setName("jSeparator7"); // NOI18N
         FormInput.add(jSeparator7);
-        jSeparator7.setBounds(10, 2310, 880, 1);
+        jSeparator7.setBounds(10, 2360, 880, 1);
 
         jLabel99.setText("Dilaporkan kepada dokter ?");
         jLabel99.setName("jLabel99"); // NOI18N
@@ -2784,12 +2808,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jSeparator14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator14.setName("jSeparator14"); // NOI18N
         FormInput.add(jSeparator14);
-        jSeparator14.setBounds(10, 660, 880, 1);
+        jSeparator14.setBounds(10, 700, 880, 1);
 
         jLabel217.setText("Kemampuan Baca & Tulis :");
         jLabel217.setName("jLabel217"); // NOI18N
         FormInput.add(jLabel217);
-        jLabel217.setBounds(60, 680, 140, 23);
+        jLabel217.setBounds(50, 730, 140, 23);
 
         KemampuanBacaTulis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Baik", "Kurang", "Tidak Bisa" }));
         KemampuanBacaTulis.setName("KemampuanBacaTulis"); // NOI18N
@@ -2799,12 +2823,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KemampuanBacaTulis);
-        KemampuanBacaTulis.setBounds(210, 680, 100, 23);
+        KemampuanBacaTulis.setBounds(200, 730, 100, 23);
 
         jLabel218.setText("Butuh Penerjamah :");
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
-        jLabel218.setBounds(310, 680, 110, 23);
+        jLabel218.setBounds(300, 730, 110, 23);
 
         ButuhPenerjemah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         ButuhPenerjemah.setName("ButuhPenerjemah"); // NOI18N
@@ -2814,12 +2838,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(ButuhPenerjemah);
-        ButuhPenerjemah.setBounds(420, 680, 80, 23);
+        ButuhPenerjemah.setBounds(410, 730, 80, 23);
 
         jLabel219.setText("Jika Ya :");
         jLabel219.setName("jLabel219"); // NOI18N
         FormInput.add(jLabel219);
-        jLabel219.setBounds(500, 680, 50, 23);
+        jLabel219.setBounds(490, 730, 50, 23);
 
         KeteranganButuhPenerjemah.setFocusTraversalPolicyProvider(true);
         KeteranganButuhPenerjemah.setName("KeteranganButuhPenerjemah"); // NOI18N
@@ -2829,18 +2853,18 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeteranganButuhPenerjemah);
-        KeteranganButuhPenerjemah.setBounds(550, 680, 310, 23);
+        KeteranganButuhPenerjemah.setBounds(540, 730, 310, 23);
 
         jLabel220.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel220.setText(",");
         jLabel220.setName("jLabel220"); // NOI18N
         FormInput.add(jLabel220);
-        jLabel220.setBounds(360, 710, 20, 23);
+        jLabel220.setBounds(350, 760, 20, 23);
 
         jLabel221.setText(":");
         jLabel221.setName("jLabel221"); // NOI18N
         FormInput.add(jLabel221);
-        jLabel221.setBounds(10, 710, 252, 23);
+        jLabel221.setBounds(0, 760, 252, 23);
 
         TerdapatHambatanBelajar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         TerdapatHambatanBelajar.setName("TerdapatHambatanBelajar"); // NOI18N
@@ -2850,12 +2874,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TerdapatHambatanBelajar);
-        TerdapatHambatanBelajar.setBounds(270, 710, 90, 23);
+        TerdapatHambatanBelajar.setBounds(260, 760, 90, 23);
 
         jLabel222.setText("Jika Ya :");
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
-        jLabel222.setBounds(350, 710, 60, 23);
+        jLabel222.setBounds(340, 760, 60, 23);
 
         HambatanBelajar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Gangguan Pendengaran", "Gangguan Penglihatan", "Gangguan Kognitif", "Gangguan Fisik", "Gangguan Emosi", "Keterbatasan Bahasa", "Keterbatasan Budaya", "Keterbatasan Spiritual", "Agama", "Lainnya" }));
         HambatanBelajar.setName("HambatanBelajar"); // NOI18N
@@ -2865,7 +2889,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(HambatanBelajar);
-        HambatanBelajar.setBounds(410, 710, 177, 23);
+        HambatanBelajar.setBounds(400, 760, 177, 23);
 
         KeteranganHambatanBelajar.setFocusTraversalPolicyProvider(true);
         KeteranganHambatanBelajar.setName("KeteranganHambatanBelajar"); // NOI18N
@@ -2875,24 +2899,24 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeteranganHambatanBelajar);
-        KeteranganHambatanBelajar.setBounds(590, 710, 274, 23);
+        KeteranganHambatanBelajar.setBounds(580, 760, 274, 23);
 
         jLabel224.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel224.setText("Terdapat Hambatan Dalam Pembelajaran");
         jLabel224.setName("jLabel224"); // NOI18N
         FormInput.add(jLabel224);
-        jLabel224.setBounds(60, 710, 240, 23);
+        jLabel224.setBounds(50, 760, 240, 23);
 
         jLabel225.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel225.setText(",");
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
-        jLabel225.setBounds(500, 680, 30, 23);
+        jLabel225.setBounds(490, 730, 30, 23);
 
         jLabel223.setText(":");
         jLabel223.setName("jLabel223"); // NOI18N
         FormInput.add(jLabel223);
-        jLabel223.setBounds(10, 740, 160, 23);
+        jLabel223.setBounds(0, 790, 160, 23);
 
         HambatanCaraBicara.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Gangguan Bicara" }));
         HambatanCaraBicara.setName("HambatanCaraBicara"); // NOI18N
@@ -2902,7 +2926,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(HambatanCaraBicara);
-        HambatanCaraBicara.setBounds(180, 740, 150, 23);
+        HambatanCaraBicara.setBounds(170, 790, 150, 23);
 
         HambatanBahasaIsyarat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         HambatanBahasaIsyarat.setName("HambatanBahasaIsyarat"); // NOI18N
@@ -2912,17 +2936,17 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(HambatanBahasaIsyarat);
-        HambatanBahasaIsyarat.setBounds(490, 740, 90, 23);
+        HambatanBahasaIsyarat.setBounds(480, 790, 90, 23);
 
         jLabel226.setText("Hambatan Bahasa Isyarat :");
         jLabel226.setName("jLabel226"); // NOI18N
         FormInput.add(jLabel226);
-        jLabel226.setBounds(330, 740, 150, 23);
+        jLabel226.setBounds(320, 790, 150, 23);
 
         jLabel227.setText("Cara Belajar Yang Disukai :");
         jLabel227.setName("jLabel227"); // NOI18N
         FormInput.add(jLabel227);
-        jLabel227.setBounds(580, 740, 150, 23);
+        jLabel227.setBounds(570, 790, 150, 23);
 
         CaraBelajarDisukai.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Audio", "Lisan", "Visual", "Demonstrasi", "Tulisan" }));
         CaraBelajarDisukai.setName("CaraBelajarDisukai"); // NOI18N
@@ -2932,18 +2956,18 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(CaraBelajarDisukai);
-        CaraBelajarDisukai.setBounds(740, 740, 130, 23);
+        CaraBelajarDisukai.setBounds(730, 790, 130, 23);
 
         jLabel228.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel228.setText("Hambatan Cara Bicara");
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
-        jLabel228.setBounds(60, 740, 140, 23);
+        jLabel228.setBounds(50, 790, 140, 23);
 
         jLabel229.setText(":");
         jLabel229.setName("jLabel229"); // NOI18N
         FormInput.add(jLabel229);
-        jLabel229.setBounds(10, 770, 202, 23);
+        jLabel229.setBounds(0, 820, 202, 23);
 
         KesediaanMenerimaInformasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         KesediaanMenerimaInformasi.setName("KesediaanMenerimaInformasi"); // NOI18N
@@ -2953,7 +2977,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KesediaanMenerimaInformasi);
-        KesediaanMenerimaInformasi.setBounds(220, 770, 90, 23);
+        KesediaanMenerimaInformasi.setBounds(210, 820, 90, 23);
 
         KeteranganKesediaanMenerimaInformasi.setFocusTraversalPolicyProvider(true);
         KeteranganKesediaanMenerimaInformasi.setName("KeteranganKesediaanMenerimaInformasi"); // NOI18N
@@ -2963,18 +2987,18 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeteranganKesediaanMenerimaInformasi);
-        KeteranganKesediaanMenerimaInformasi.setBounds(310, 770, 273, 23);
+        KeteranganKesediaanMenerimaInformasi.setBounds(300, 820, 273, 23);
 
         jLabel230.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel230.setText("Kesediaan Menerima Informasi");
         jLabel230.setName("jLabel230"); // NOI18N
         FormInput.add(jLabel230);
-        jLabel230.setBounds(60, 770, 170, 23);
+        jLabel230.setBounds(50, 820, 170, 23);
 
         jLabel231.setText("Pemahaman Tentang Nutrisi/Diet :");
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
-        jLabel231.setBounds(590, 770, 180, 23);
+        jLabel231.setBounds(580, 820, 180, 23);
 
         PemahamanNutrisi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         PemahamanNutrisi.setName("PemahamanNutrisi"); // NOI18N
@@ -2984,7 +3008,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(PemahamanNutrisi);
-        PemahamanNutrisi.setBounds(780, 770, 90, 23);
+        PemahamanNutrisi.setBounds(770, 820, 90, 23);
 
         PemahamanPenyakit.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         PemahamanPenyakit.setName("PemahamanPenyakit"); // NOI18N
@@ -2994,23 +3018,23 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(PemahamanPenyakit);
-        PemahamanPenyakit.setBounds(220, 800, 90, 23);
+        PemahamanPenyakit.setBounds(210, 850, 90, 23);
 
         jLabel232.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel232.setText("Pemahaman Tentang Penyakit");
         jLabel232.setName("jLabel232"); // NOI18N
         FormInput.add(jLabel232);
-        jLabel232.setBounds(60, 800, 180, 23);
+        jLabel232.setBounds(50, 850, 180, 23);
 
         jLabel233.setText(":");
         jLabel233.setName("jLabel233"); // NOI18N
         FormInput.add(jLabel233);
-        jLabel233.setBounds(10, 800, 198, 23);
+        jLabel233.setBounds(0, 850, 198, 23);
 
         jLabel234.setText("Pemahaman Tentang Perawatan :");
         jLabel234.setName("jLabel234"); // NOI18N
         FormInput.add(jLabel234);
-        jLabel234.setBounds(590, 800, 180, 23);
+        jLabel234.setBounds(580, 850, 180, 23);
 
         PemahamanPerawatan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         PemahamanPerawatan.setName("PemahamanPerawatan"); // NOI18N
@@ -3020,7 +3044,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(PemahamanPerawatan);
-        PemahamanPerawatan.setBounds(780, 800, 90, 23);
+        PemahamanPerawatan.setBounds(770, 850, 90, 23);
 
         PemahamanPengobatan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         PemahamanPengobatan.setName("PemahamanPengobatan"); // NOI18N
@@ -3030,23 +3054,23 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(PemahamanPengobatan);
-        PemahamanPengobatan.setBounds(500, 800, 90, 23);
+        PemahamanPengobatan.setBounds(490, 850, 90, 23);
 
         jLabel235.setText("Pemahaman Tentang Pengobatan :");
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
-        jLabel235.setBounds(320, 800, 180, 23);
+        jLabel235.setBounds(310, 850, 180, 23);
 
         jLabel273.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel273.setText("Keterbatasan Fisik:");
         jLabel273.setName("jLabel273"); // NOI18N
         FormInput.add(jLabel273);
-        jLabel273.setBounds(350, 830, 100, 23);
+        jLabel273.setBounds(340, 880, 100, 23);
 
         jLabel274.setText("Hambatan Emosional :");
         jLabel274.setName("jLabel274"); // NOI18N
         FormInput.add(jLabel274);
-        jLabel274.setBounds(630, 830, 110, 23);
+        jLabel274.setBounds(620, 880, 110, 23);
 
         KeyakinanNilai.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Flexible", "Primitive", "Kaku", "Sulit Berubah", "Modern", "Mudah Berubah" }));
         KeyakinanNilai.setName("KeyakinanNilai"); // NOI18N
@@ -3056,13 +3080,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeyakinanNilai);
-        KeyakinanNilai.setBounds(180, 830, 90, 23);
+        KeyakinanNilai.setBounds(170, 880, 90, 23);
 
         jLabel275.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel275.setText("Motivasi :");
         jLabel275.setName("jLabel275"); // NOI18N
         FormInput.add(jLabel275);
-        jLabel275.setBounds(120, 860, 60, 23);
+        jLabel275.setBounds(110, 910, 60, 23);
 
         HambatanEmosional.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sabar", "Pemarah" }));
         HambatanEmosional.setName("HambatanEmosional"); // NOI18N
@@ -3072,7 +3096,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(HambatanEmosional);
-        HambatanEmosional.setBounds(740, 830, 90, 23);
+        HambatanEmosional.setBounds(730, 880, 90, 23);
 
         KeterbatasanFisik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada Keterbatasan", "Gangguan Penglihatan", "Gangguan Pendengaran", "Sulit Mengerti Sesuatu", "Keterbatasan Fisik" }));
         KeterbatasanFisik.setName("KeterbatasanFisik"); // NOI18N
@@ -3082,7 +3106,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeterbatasanFisik);
-        KeterbatasanFisik.setBounds(450, 830, 150, 23);
+        KeterbatasanFisik.setBounds(440, 880, 150, 23);
 
         Motivasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Aktif", "Apatis" }));
         Motivasi.setName("Motivasi"); // NOI18N
@@ -3092,13 +3116,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Motivasi);
-        Motivasi.setBounds(180, 860, 90, 23);
+        Motivasi.setBounds(170, 910, 90, 23);
 
         jLabel276.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel276.setText("Keyakinan & Nilai :");
         jLabel276.setName("jLabel276"); // NOI18N
         FormInput.add(jLabel276);
-        jLabel276.setBounds(80, 830, 100, 23);
+        jLabel276.setBounds(70, 880, 100, 23);
 
         jLabel277.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel277.setText("V. PERENCANAAN KEBUTUHAN EDUKASI/KOMUNIKASI");
@@ -3301,13 +3325,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jSeparator15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator15.setName("jSeparator15"); // NOI18N
         FormInput.add(jSeparator15);
-        jSeparator15.setBounds(10, 2140, 880, 1);
+        jSeparator15.setBounds(10, 2180, 880, 1);
 
         jLabel272.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel272.setText("X. PERENCANAAN PULANG (DISCHARGE PLANNING)");
         jLabel272.setName("jLabel272"); // NOI18N
         FormInput.add(jLabel272);
-        jLabel272.setBounds(10, 2140, 380, 23);
+        jLabel272.setBounds(10, 2190, 380, 23);
 
         InformasiPerencanaanPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         InformasiPerencanaanPulang.setName("InformasiPerencanaanPulang"); // NOI18N
@@ -3317,23 +3341,23 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(InformasiPerencanaanPulang);
-        InformasiPerencanaanPulang.setBounds(360, 2160, 80, 23);
+        InformasiPerencanaanPulang.setBounds(360, 2210, 80, 23);
 
         jLabel250.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel250.setText("Pasien Diberikan Informasi Perencanaan Pulang");
         jLabel250.setName("jLabel250"); // NOI18N
         FormInput.add(jLabel250);
-        jLabel250.setBounds(50, 2160, 280, 23);
+        jLabel250.setBounds(50, 2210, 280, 23);
 
         jLabel257.setText("?");
         jLabel257.setName("jLabel257"); // NOI18N
         FormInput.add(jLabel257);
-        jLabel257.setBounds(10, 2160, 347, 23);
+        jLabel257.setBounds(10, 2210, 347, 23);
 
         jLabel260.setText(":");
         jLabel260.setName("jLabel260"); // NOI18N
         FormInput.add(jLabel260);
-        jLabel260.setBounds(10, 2190, 176, 23);
+        jLabel260.setBounds(10, 2240, 176, 23);
 
         KondisiPulang.setFocusTraversalPolicyProvider(true);
         KondisiPulang.setName("KondisiPulang"); // NOI18N
@@ -3343,22 +3367,22 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KondisiPulang);
-        KondisiPulang.setBounds(190, 2190, 674, 23);
+        KondisiPulang.setBounds(190, 2240, 674, 23);
 
         jLabel259.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel259.setText("Kondisi Klinis Saat Pulang");
         jLabel259.setName("jLabel259"); // NOI18N
         FormInput.add(jLabel259);
-        jLabel259.setBounds(50, 2190, 180, 23);
+        jLabel259.setBounds(50, 2240, 180, 23);
 
         label29.setText("Perencanaan Pulang :");
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label29);
-        label29.setBounds(640, 2160, 130, 23);
+        label29.setBounds(640, 2210, 130, 23);
 
         TanggalPulang.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2026" }));
+        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         TanggalPulang.setDisplayFormat("dd-MM-yyyy");
         TanggalPulang.setName("TanggalPulang"); // NOI18N
         TanggalPulang.setOpaque(false);
@@ -3373,12 +3397,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TanggalPulang);
-        TanggalPulang.setBounds(770, 2160, 90, 23);
+        TanggalPulang.setBounds(770, 2210, 90, 23);
 
         jLabel261.setText("Lama Rawat Rata-rata :");
         jLabel261.setName("jLabel261"); // NOI18N
         FormInput.add(jLabel261);
-        jLabel261.setBounds(450, 2160, 130, 23);
+        jLabel261.setBounds(450, 2210, 130, 23);
 
         LamaRatarata.setFocusTraversalPolicyProvider(true);
         LamaRatarata.setName("LamaRatarata"); // NOI18N
@@ -3388,13 +3412,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(LamaRatarata);
-        LamaRatarata.setBounds(580, 2160, 55, 23);
+        LamaRatarata.setBounds(580, 2210, 55, 23);
 
         jLabel262.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel262.setText("Perawatan Lanjutan Yang Diberikan Di Rumah");
         jLabel262.setName("jLabel262"); // NOI18N
         FormInput.add(jLabel262);
-        jLabel262.setBounds(50, 2220, 240, 23);
+        jLabel262.setBounds(50, 2270, 240, 23);
 
         scrollPane8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane8.setName("scrollPane8"); // NOI18N
@@ -3411,12 +3435,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         scrollPane8.setViewportView(PerawatanLanjutan);
 
         FormInput.add(scrollPane8);
-        scrollPane8.setBounds(290, 2220, 576, 43);
+        scrollPane8.setBounds(290, 2270, 576, 43);
 
         jLabel263.setText(":");
         jLabel263.setName("jLabel263"); // NOI18N
         FormInput.add(jLabel263);
-        jLabel263.setBounds(10, 2220, 274, 23);
+        jLabel263.setBounds(10, 2270, 274, 23);
 
         CaraTransportasiPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Mandiri", "Dibantu Sebagian", "Dibantu Keseluruhan", "Menggunakan Rostul", "Menggunakan Brankar", "Berjalan" }));
         CaraTransportasiPulang.setName("CaraTransportasiPulang"); // NOI18N
@@ -3426,23 +3450,23 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(CaraTransportasiPulang);
-        CaraTransportasiPulang.setBounds(190, 2270, 160, 23);
+        CaraTransportasiPulang.setBounds(190, 2320, 160, 23);
 
         jLabel264.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel264.setText("Status Pelayanan :");
         jLabel264.setName("jLabel264"); // NOI18N
         FormInput.add(jLabel264);
-        jLabel264.setBounds(340, 2360, 100, 23);
+        jLabel264.setBounds(340, 2410, 100, 23);
 
         jLabel265.setText(":");
         jLabel265.setName("jLabel265"); // NOI18N
         FormInput.add(jLabel265);
-        jLabel265.setBounds(10, 2270, 174, 23);
+        jLabel265.setBounds(10, 2320, 174, 23);
 
         jLabel266.setText("Transportasi Yang Digunakan :");
         jLabel266.setName("jLabel266"); // NOI18N
         FormInput.add(jLabel266);
-        jLabel266.setBounds(350, 2270, 167, 23);
+        jLabel266.setBounds(350, 2320, 167, 23);
 
         TransportasiYangDigunakan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kendaraan Pribadi", "Mobil Ambulance", "Kendaraan Umum" }));
         TransportasiYangDigunakan.setName("TransportasiYangDigunakan"); // NOI18N
@@ -3452,149 +3476,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TransportasiYangDigunakan);
-        TransportasiYangDigunakan.setBounds(520, 2270, 140, 23);
-
-        GCS.setFocusTraversalPolicyProvider(true);
-        GCS.setName("GCS"); // NOI18N
-        GCS.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                GCSKeyPressed(evt);
-            }
-        });
-        FormInput.add(GCS);
-        GCS.setBounds(290, 240, 60, 23);
-
-        TD.setFocusTraversalPolicyProvider(true);
-        TD.setName("TD"); // NOI18N
-        TD.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TDKeyPressed(evt);
-            }
-        });
-        FormInput.add(TD);
-        TD.setBounds(370, 240, 60, 23);
-
-        jLabel40.setText("GCS(E,V,M) :");
-        jLabel40.setName("jLabel40"); // NOI18N
-        FormInput.add(jLabel40);
-        jLabel40.setBounds(220, 240, 70, 23);
-
-        jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel23.setText("mmHg");
-        jLabel23.setName("jLabel23"); // NOI18N
-        FormInput.add(jLabel23);
-        jLabel23.setBounds(430, 240, 50, 23);
-
-        jLabel26.setText("RR :");
-        jLabel26.setName("jLabel26"); // NOI18N
-        FormInput.add(jLabel26);
-        jLabel26.setBounds(460, 240, 30, 20);
-
-        RR.setFocusTraversalPolicyProvider(true);
-        RR.setName("RR"); // NOI18N
-        RR.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                RRActionPerformed(evt);
-            }
-        });
-        RR.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                RRKeyPressed(evt);
-            }
-        });
-        FormInput.add(RR);
-        RR.setBounds(490, 240, 45, 20);
-
-        jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel25.setText("x/menit");
-        jLabel25.setName("jLabel25"); // NOI18N
-        FormInput.add(jLabel25);
-        jLabel25.setBounds(540, 240, 50, 20);
-
-        jLabel18.setText("Suhu :");
-        jLabel18.setName("jLabel18"); // NOI18N
-        FormInput.add(jLabel18);
-        jLabel18.setBounds(570, 240, 40, 23);
-
-        Suhu.setFocusTraversalPolicyProvider(true);
-        Suhu.setName("Suhu"); // NOI18N
-        Suhu.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                SuhuActionPerformed(evt);
-            }
-        });
-        Suhu.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                SuhuKeyPressed(evt);
-            }
-        });
-        FormInput.add(Suhu);
-        Suhu.setBounds(610, 240, 45, 23);
-
-        jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel20.setText("°C");
-        jLabel20.setName("jLabel20"); // NOI18N
-        FormInput.add(jLabel20);
-        jLabel20.setBounds(660, 240, 20, 23);
-
-        Nadi.setFocusTraversalPolicyProvider(true);
-        Nadi.setName("Nadi"); // NOI18N
-        Nadi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                NadiActionPerformed(evt);
-            }
-        });
-        Nadi.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NadiKeyPressed(evt);
-            }
-        });
-        FormInput.add(Nadi);
-        Nadi.setBounds(700, 240, 45, 23);
-
-        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel17.setText("Nadi");
-        jLabel17.setName("jLabel17"); // NOI18N
-        FormInput.add(jLabel17);
-        jLabel17.setBounds(680, 240, 40, 23);
-
-        jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel16.setText("x/menit");
-        jLabel16.setName("jLabel16"); // NOI18N
-        FormInput.add(jLabel16);
-        jLabel16.setBounds(750, 240, 50, 23);
-
-        jLabel202.setText(":");
-        jLabel202.setName("jLabel202"); // NOI18N
-        FormInput.add(jLabel202);
-        jLabel202.setBounds(100, 240, 10, 23);
-
-        Kesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Apatis", "Somnolen", "Sopor", "Soporcoma", "Coma" }));
-        Kesadaran.setName("Kesadaran"); // NOI18N
-        Kesadaran.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                KesadaranKeyPressed(evt);
-            }
-        });
-        FormInput.add(Kesadaran);
-        Kesadaran.setBounds(100, 240, 125, 23);
-
-        jLabel22.setText("TD :");
-        jLabel22.setName("jLabel22"); // NOI18N
-        FormInput.add(jLabel22);
-        jLabel22.setBounds(350, 240, 20, 23);
-
-        jLabel92.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel92.setText("Kesadaran");
-        jLabel92.setName("jLabel92"); // NOI18N
-        FormInput.add(jLabel92);
-        jLabel92.setBounds(40, 240, 70, 23);
+        TransportasiYangDigunakan.setBounds(520, 2320, 140, 23);
 
         jLabel278.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel278.setText("IV. KEBUTUHAN KOMUNIKASI DAN BELAJAR/EDUKASI (ORANGTUA)");
         jLabel278.setName("jLabel278"); // NOI18N
         FormInput.add(jLabel278);
-        jLabel278.setBounds(20, 660, 400, 23);
+        jLabel278.setBounds(10, 710, 400, 23);
 
         jLabel73.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel73.setText("VIII. PENGKAJIAN RESIKO JATUH (GET UP AND GO)");
@@ -3822,10 +3710,10 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jLabel159.setBounds(50, 1760, 540, 23);
 
         jLabel160.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel160.setText("Apakah terdapat penyakit atau keadaan yang menyebabkan pasien beresiko mengalami malnutrisi?");
+        jLabel160.setText("3. Apakah terdapat penyakit atau keadaan yang menyebabkan pasien beresiko mengalami malnutrisi?");
         jLabel160.setName("jLabel160"); // NOI18N
         FormInput.add(jLabel160);
-        jLabel160.setBounds(50, 1790, 540, 23);
+        jLabel160.setBounds(70, 1920, 500, 23);
 
         jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel42.setText("B. Skrining Gizi Awal Dengan MST (Malnutrition Screening Tool) Bagi Perawat (Dewasa) :");
@@ -3851,7 +3739,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(SG5Dewasa);
-        SG5Dewasa.setBounds(530, 1860, 130, 23);
+        SG5Dewasa.setBounds(590, 1860, 100, 23);
 
         Nilai5Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "2", "1", "2", "3", "4" }));
         Nilai5Dewasa.setName("Nilai5Dewasa"); // NOI18N
@@ -3890,54 +3778,22 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         FormInput.add(jLabel47);
         jLabel47.setBounds(70, 1890, 440, 23);
 
-        SG6Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        SG6Dewasa.setName("SG6Dewasa"); // NOI18N
-        SG6Dewasa.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                SG6DewasaItemStateChanged(evt);
-            }
-        });
-        SG6Dewasa.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                SG6DewasaKeyPressed(evt);
-            }
-        });
-        FormInput.add(SG6Dewasa);
-        SG6Dewasa.setBounds(530, 1890, 130, 23);
-
         jLabel142.setText("Nilai :");
         jLabel142.setName("jLabel142"); // NOI18N
         FormInput.add(jLabel142);
-        jLabel142.setBounds(660, 1890, 70, 23);
-
-        Nilai6Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1" }));
-        Nilai6Dewasa.setName("Nilai6Dewasa"); // NOI18N
-        Nilai6Dewasa.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                Nilai6DewasaKeyPressed(evt);
-            }
-        });
-        FormInput.add(Nilai6Dewasa);
-        Nilai6Dewasa.setBounds(730, 1890, 60, 23);
+        jLabel142.setBounds(660, 1920, 70, 23);
 
         jLabel143.setText("Total Skor :");
         jLabel143.setName("jLabel143"); // NOI18N
         FormInput.add(jLabel143);
-        jLabel143.setBounds(660, 1920, 70, 23);
-
-        TotalHasilDewasa.setEditable(false);
-        TotalHasilDewasa.setText("0");
-        TotalHasilDewasa.setFocusTraversalPolicyProvider(true);
-        TotalHasilDewasa.setName("TotalHasilDewasa"); // NOI18N
-        FormInput.add(TotalHasilDewasa);
-        TotalHasilDewasa.setBounds(730, 1920, 60, 23);
+        jLabel143.setBounds(660, 1960, 70, 23);
 
         jLabel48.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel48.setText("Bila Skor >= 2, Pasien Beresiko Malnutrisi, Konsul Ke Ahli Gizi");
         jLabel48.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
-        jLabel48.setBounds(70, 1920, 440, 23);
+        jLabel48.setBounds(70, 1960, 440, 23);
 
         jSeparator16.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator16.setForeground(new java.awt.Color(239, 244, 234));
@@ -3950,19 +3806,19 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         jSeparator2.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator2.setName("jSeparator2"); // NOI18N
         FormInput.add(jSeparator2);
-        jSeparator2.setBounds(0, 1953, 900, 3);
+        jSeparator2.setBounds(0, 1990, 900, 3);
 
         jLabel97.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel97.setText("XI. KESIMPULAN");
         jLabel97.setName("jLabel97"); // NOI18N
         FormInput.add(jLabel97);
-        jLabel97.setBounds(10, 2320, 90, 23);
+        jLabel97.setBounds(10, 2370, 90, 23);
 
         jLabel267.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel267.setText("Cara Transportasi Pulang");
         jLabel267.setName("jLabel267"); // NOI18N
         FormInput.add(jLabel267);
-        jLabel267.setBounds(50, 2270, 140, 23);
+        jLabel267.setBounds(50, 2320, 140, 23);
 
         StatusPelayanan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Preventif", "Kuratif", "Rehabilitatif", "Paliatif", "Pelayanan Khusus/Spesifik", "Pelayanan Intensif" }));
         StatusPelayanan.setName("StatusPelayanan"); // NOI18N
@@ -3972,19 +3828,19 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(StatusPelayanan);
-        StatusPelayanan.setBounds(430, 2360, 160, 20);
+        StatusPelayanan.setBounds(430, 2410, 160, 20);
 
         jLabel128.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel128.setText("TINDAK LANJUT");
         jLabel128.setName("jLabel128"); // NOI18N
         FormInput.add(jLabel128);
-        jLabel128.setBounds(30, 2340, 110, 23);
+        jLabel128.setBounds(30, 2390, 110, 23);
 
         jLabel268.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel268.setText("DPJP :");
         jLabel268.setName("jLabel268"); // NOI18N
         FormInput.add(jLabel268);
-        jLabel268.setBounds(370, 2390, 40, 23);
+        jLabel268.setBounds(370, 2440, 40, 23);
 
         StatusRawat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Rawat Inap", "Dirujuk" }));
         StatusRawat.setName("StatusRawat"); // NOI18N
@@ -3994,13 +3850,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(StatusRawat);
-        StatusRawat.setBounds(120, 2360, 160, 20);
+        StatusRawat.setBounds(120, 2410, 160, 20);
 
         jLabel269.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel269.setText("Status Pulang/Keluar :");
         jLabel269.setName("jLabel269"); // NOI18N
         FormInput.add(jLabel269);
-        jLabel269.setBounds(630, 2360, 110, 23);
+        jLabel269.setBounds(630, 2410, 110, 23);
 
         StatusPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sembuh", "Meninggal", "APS", "DOA" }));
         StatusPulang.setName("StatusPulang"); // NOI18N
@@ -4010,13 +3866,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(StatusPulang);
-        StatusPulang.setBounds(740, 2360, 160, 20);
+        StatusPulang.setBounds(740, 2410, 160, 20);
 
         jLabel270.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel270.setText("Status Rawat :");
         jLabel270.setName("jLabel270"); // NOI18N
         FormInput.add(jLabel270);
-        jLabel270.setBounds(40, 2360, 80, 23);
+        jLabel270.setBounds(40, 2410, 80, 23);
 
         MeninggalJam.setFocusTraversalPolicyProvider(true);
         MeninggalJam.setName("MeninggalJam"); // NOI18N
@@ -4031,13 +3887,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(MeninggalJam);
-        MeninggalJam.setBounds(120, 2420, 160, 24);
+        MeninggalJam.setBounds(120, 2470, 160, 24);
 
         jLabel271.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel271.setText("Meninggal Jam :");
         jLabel271.setName("jLabel271"); // NOI18N
         FormInput.add(jLabel271);
-        jLabel271.setBounds(40, 2420, 80, 23);
+        jLabel271.setBounds(40, 2470, 80, 23);
 
         KdDPJP.setEditable(false);
         KdDPJP.setName("KdDPJP"); // NOI18N
@@ -4053,13 +3909,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdDPJP);
-        KdDPJP.setBounds(400, 2390, 60, 23);
+        KdDPJP.setBounds(400, 2440, 60, 23);
 
         Dokter.setEditable(false);
         Dokter.setName("Dokter"); // NOI18N
         Dokter.setPreferredSize(new java.awt.Dimension(207, 23));
         FormInput.add(Dokter);
-        Dokter.setBounds(460, 2390, 130, 23);
+        Dokter.setBounds(460, 2440, 130, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter.setMnemonic('2');
@@ -4077,13 +3933,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter);
-        BtnDokter.setBounds(590, 2390, 28, 23);
+        BtnDokter.setBounds(590, 2440, 28, 23);
 
         jLabel279.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel279.setText("Transportasi Pulang :");
         jLabel279.setName("jLabel279"); // NOI18N
         FormInput.add(jLabel279);
-        jLabel279.setBounds(630, 2390, 110, 23);
+        jLabel279.setBounds(630, 2440, 110, 23);
 
         TransportasiPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kendaraan Pribadi", "Mobil Ambulance", "Kendaraan Umum" }));
         TransportasiPulang.setName("TransportasiPulang"); // NOI18N
@@ -4093,13 +3949,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TransportasiPulang);
-        TransportasiPulang.setBounds(740, 2390, 160, 20);
+        TransportasiPulang.setBounds(740, 2440, 160, 20);
 
         jLabel280.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel280.setText("Indikasi Rujuk :");
         jLabel280.setName("jLabel280"); // NOI18N
         FormInput.add(jLabel280);
-        jLabel280.setBounds(40, 2390, 80, 23);
+        jLabel280.setBounds(40, 2440, 80, 23);
 
         IndikasiRujuk.setFocusTraversalPolicyProvider(true);
         IndikasiRujuk.setName("IndikasiRujuk"); // NOI18N
@@ -4114,13 +3970,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(IndikasiRujuk);
-        IndikasiRujuk.setBounds(120, 2390, 160, 24);
+        IndikasiRujuk.setBounds(120, 2440, 160, 24);
 
         jLabel281.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel281.setText("Pendidikan Kesehatan Pasien Pulang :");
         jLabel281.setName("jLabel281"); // NOI18N
         FormInput.add(jLabel281);
-        jLabel281.setBounds(310, 2420, 190, 23);
+        jLabel281.setBounds(310, 2470, 190, 23);
 
         PendidikanKesehatan.setFocusTraversalPolicyProvider(true);
         PendidikanKesehatan.setName("PendidikanKesehatan"); // NOI18N
@@ -4135,13 +3991,149 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(PendidikanKesehatan);
-        PendidikanKesehatan.setBounds(500, 2420, 400, 24);
+        PendidikanKesehatan.setBounds(500, 2470, 400, 24);
+
+        GCS.setFocusTraversalPolicyProvider(true);
+        GCS.setName("GCS"); // NOI18N
+        GCS.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                GCSKeyPressed(evt);
+            }
+        });
+        FormInput.add(GCS);
+        GCS.setBounds(440, 240, 80, 23);
+
+        TD.setFocusTraversalPolicyProvider(true);
+        TD.setName("TD"); // NOI18N
+        TD.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TDKeyPressed(evt);
+            }
+        });
+        FormInput.add(TD);
+        TD.setBounds(560, 240, 90, 23);
+
+        jLabel40.setText("GCS(E,V,M) :");
+        jLabel40.setName("jLabel40"); // NOI18N
+        FormInput.add(jLabel40);
+        jLabel40.setBounds(370, 240, 70, 23);
+
+        jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel23.setText("mmHg");
+        jLabel23.setName("jLabel23"); // NOI18N
+        FormInput.add(jLabel23);
+        jLabel23.setBounds(650, 240, 50, 23);
+
+        jLabel26.setText("RR :");
+        jLabel26.setName("jLabel26"); // NOI18N
+        FormInput.add(jLabel26);
+        jLabel26.setBounds(700, 240, 30, 20);
+
+        RR.setFocusTraversalPolicyProvider(true);
+        RR.setName("RR"); // NOI18N
+        RR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RRActionPerformed(evt);
+            }
+        });
+        RR.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                RRKeyPressed(evt);
+            }
+        });
+        FormInput.add(RR);
+        RR.setBounds(730, 240, 70, 20);
+
+        jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel25.setText("x/menit");
+        jLabel25.setName("jLabel25"); // NOI18N
+        FormInput.add(jLabel25);
+        jLabel25.setBounds(810, 240, 50, 20);
+
+        jLabel18.setText("Suhu :");
+        jLabel18.setName("jLabel18"); // NOI18N
+        FormInput.add(jLabel18);
+        jLabel18.setBounds(110, 270, 40, 23);
+
+        Suhu.setFocusTraversalPolicyProvider(true);
+        Suhu.setName("Suhu"); // NOI18N
+        Suhu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SuhuActionPerformed(evt);
+            }
+        });
+        Suhu.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SuhuKeyPressed(evt);
+            }
+        });
+        FormInput.add(Suhu);
+        Suhu.setBounds(150, 270, 120, 23);
+
+        jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel20.setText("°C");
+        jLabel20.setName("jLabel20"); // NOI18N
+        FormInput.add(jLabel20);
+        jLabel20.setBounds(280, 270, 20, 23);
+
+        Nadi.setFocusTraversalPolicyProvider(true);
+        Nadi.setName("Nadi"); // NOI18N
+        Nadi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NadiActionPerformed(evt);
+            }
+        });
+        Nadi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                NadiKeyPressed(evt);
+            }
+        });
+        FormInput.add(Nadi);
+        Nadi.setBounds(360, 270, 100, 23);
+
+        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel17.setText(":");
+        jLabel17.setName("jLabel17"); // NOI18N
+        FormInput.add(jLabel17);
+        jLabel17.setBounds(350, 270, 10, 23);
+
+        jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel16.setText("x/menit");
+        jLabel16.setName("jLabel16"); // NOI18N
+        FormInput.add(jLabel16);
+        jLabel16.setBounds(460, 270, 50, 23);
+
+        jLabel202.setText(":");
+        jLabel202.setName("jLabel202"); // NOI18N
+        FormInput.add(jLabel202);
+        jLabel202.setBounds(110, 240, 10, 23);
+
+        Kesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Apatis", "Somnolen", "Sopor", "Soporcoma", "Coma" }));
+        Kesadaran.setName("Kesadaran"); // NOI18N
+        Kesadaran.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                KesadaranKeyPressed(evt);
+            }
+        });
+        FormInput.add(Kesadaran);
+        Kesadaran.setBounds(150, 240, 220, 23);
+
+        jLabel22.setText("TD :");
+        jLabel22.setName("jLabel22"); // NOI18N
+        FormInput.add(jLabel22);
+        jLabel22.setBounds(540, 240, 20, 23);
+
+        jLabel92.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel92.setText("Kesadaran");
+        jLabel92.setName("jLabel92"); // NOI18N
+        FormInput.add(jLabel92);
+        jLabel92.setBounds(90, 240, 70, 23);
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText("GDA :");
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
-        jLabel24.setBounds(790, 240, 40, 23);
+        jLabel24.setBounds(510, 270, 40, 23);
 
         GDA.setFocusTraversalPolicyProvider(true);
         GDA.setName("GDA"); // NOI18N
@@ -4156,7 +4148,149 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(GDA);
-        GDA.setBounds(820, 240, 45, 23);
+        GDA.setBounds(540, 270, 110, 23);
+
+        jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel27.setText("x/menit");
+        jLabel27.setName("jLabel27"); // NOI18N
+        FormInput.add(jLabel27);
+        jLabel27.setBounds(650, 270, 50, 23);
+
+        jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel28.setText("SPO2 :");
+        jLabel28.setName("jLabel28"); // NOI18N
+        FormInput.add(jLabel28);
+        jLabel28.setBounds(700, 270, 40, 23);
+
+        jLabel53.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel53.setText("%");
+        jLabel53.setName("jLabel53"); // NOI18N
+        FormInput.add(jLabel53);
+        jLabel53.setBounds(830, 270, 20, 20);
+
+        jLabel54.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel54.setText("Nadi");
+        jLabel54.setName("jLabel54"); // NOI18N
+        FormInput.add(jLabel54);
+        jLabel54.setBounds(320, 270, 40, 23);
+
+        jLabel161.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel161.setText("Apakah terdapat penyakit atau keadaan yang menyebabkan pasien beresiko mengalami malnutrisi?");
+        jLabel161.setName("jLabel161"); // NOI18N
+        FormInput.add(jLabel161);
+        jLabel161.setBounds(50, 1790, 540, 23);
+
+        jLabel144.setText("Nilai :");
+        jLabel144.setName("jLabel144"); // NOI18N
+        FormInput.add(jLabel144);
+        jLabel144.setBounds(660, 1890, 70, 23);
+
+        TotalHasilDewasa.setEditable(false);
+        TotalHasilDewasa.setText("0");
+        TotalHasilDewasa.setFocusTraversalPolicyProvider(true);
+        TotalHasilDewasa.setName("TotalHasilDewasa"); // NOI18N
+        TotalHasilDewasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TotalHasilDewasaActionPerformed(evt);
+            }
+        });
+        FormInput.add(TotalHasilDewasa);
+        TotalHasilDewasa.setBounds(730, 1960, 60, 23);
+
+        SPO.setFocusTraversalPolicyProvider(true);
+        SPO.setName("SPO"); // NOI18N
+        SPO.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SPOActionPerformed(evt);
+            }
+        });
+        SPO.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SPOKeyPressed(evt);
+            }
+        });
+        FormInput.add(SPO);
+        SPO.setBounds(740, 270, 90, 20);
+
+        Nilai6Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1" }));
+        Nilai6Dewasa.setName("Nilai6Dewasa"); // NOI18N
+        Nilai6Dewasa.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                Nilai6DewasaItemStateChanged(evt);
+            }
+        });
+        Nilai6Dewasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Nilai6DewasaActionPerformed(evt);
+            }
+        });
+        Nilai6Dewasa.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                Nilai6DewasaKeyPressed(evt);
+            }
+        });
+        FormInput.add(Nilai6Dewasa);
+        Nilai6Dewasa.setBounds(730, 1890, 60, 23);
+
+        SG7Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        SG7Dewasa.setName("SG7Dewasa"); // NOI18N
+        SG7Dewasa.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                SG7DewasaItemStateChanged(evt);
+            }
+        });
+        SG7Dewasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SG7DewasaActionPerformed(evt);
+            }
+        });
+        SG7Dewasa.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SG7DewasaKeyPressed(evt);
+            }
+        });
+        FormInput.add(SG7Dewasa);
+        SG7Dewasa.setBounds(590, 1920, 100, 23);
+
+        SG6Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        SG6Dewasa.setName("SG6Dewasa"); // NOI18N
+        SG6Dewasa.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                SG6DewasaItemStateChanged(evt);
+            }
+        });
+        SG6Dewasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SG6DewasaActionPerformed(evt);
+            }
+        });
+        SG6Dewasa.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SG6DewasaKeyPressed(evt);
+            }
+        });
+        FormInput.add(SG6Dewasa);
+        SG6Dewasa.setBounds(590, 1890, 100, 23);
+
+        Nilai7Dewasa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1" }));
+        Nilai7Dewasa.setName("Nilai7Dewasa"); // NOI18N
+        Nilai7Dewasa.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                Nilai7DewasaItemStateChanged(evt);
+            }
+        });
+        Nilai7Dewasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Nilai7DewasaActionPerformed(evt);
+            }
+        });
+        Nilai7Dewasa.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                Nilai7DewasaKeyPressed(evt);
+            }
+        });
+        FormInput.add(Nilai7Dewasa);
+        Nilai7Dewasa.setBounds(730, 1920, 60, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -4198,7 +4332,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -4212,7 +4346,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -4470,7 +4604,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             if (akses.getkode().equals("Admin Utama")) {
                 hapus();
             } else {
-                if (KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(), 135).toString())) {
+                if (KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(), 138).toString())) {
                     if (Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(), 8).toString(), Sequel.ambiltanggalsekarang()) == true) {
                         hapus();
                     }
@@ -4510,7 +4644,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 if (akses.getkode().equals("Admin Utama")) {
                     ganti();
                 } else {
-                    if (KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(), 135).toString())) {
+                    if (KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(), 138).toString())) {
                         if (Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(), 8).toString(), Sequel.ambiltanggalsekarang()) == true) {
                             if (TanggalRegistrasi.getText().equals("")) {
                                 TanggalRegistrasi.setText(Sequel.cariIsi("select concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat=?", TNoRw.getText()));
@@ -5996,19 +6130,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Valid.pindah(evt,SG1Anak,SG2Anak);
     }//GEN-LAST:event_Nilai5DewasaKeyPressed
 
-    private void SG6DewasaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG6DewasaItemStateChanged
-        Nilai6Dewasa.setSelectedIndex(SG6Dewasa.getSelectedIndex());
-        TotalHasilDewasa.setText(""+(Integer.parseInt(Nilai6Dewasa.getSelectedItem().toString())+Integer.parseInt(Nilai6Dewasa.getSelectedItem().toString())));
-    }//GEN-LAST:event_SG6DewasaItemStateChanged
-
-    private void SG6DewasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SG6DewasaKeyPressed
-        Valid.pindah(evt,Nilai1Anak,Nilai2Anak);
-    }//GEN-LAST:event_SG6DewasaKeyPressed
-
-    private void Nilai6DewasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Nilai6DewasaKeyPressed
-        Valid.pindah(evt,SG2Anak,BtnSimpan);
-    }//GEN-LAST:event_Nilai6DewasaKeyPressed
-
     private void StatusPelayananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_StatusPelayananKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_StatusPelayananKeyPressed
@@ -6140,6 +6261,68 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_GDAKeyPressed
 
+    private void TotalHasilDewasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TotalHasilDewasaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TotalHasilDewasaActionPerformed
+
+    private void SPOActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SPOActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SPOActionPerformed
+
+    private void SPOKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SPOKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SPOKeyPressed
+
+    private void Nilai6DewasaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Nilai6DewasaItemStateChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Nilai6DewasaItemStateChanged
+
+    private void Nilai6DewasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Nilai6DewasaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Nilai6DewasaActionPerformed
+
+    private void Nilai6DewasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Nilai6DewasaKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Nilai6DewasaKeyPressed
+
+    private void SG7DewasaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG7DewasaItemStateChanged
+        Nilai7Dewasa.setSelectedIndex(SG7Dewasa.getSelectedIndex());
+         TotalHasilDewasa.setText(""+(Integer.parseInt(Nilai5Dewasa.getSelectedItem().toString())+Integer.parseInt(Nilai6Dewasa.getSelectedItem().toString())+Integer.parseInt(Nilai7Dewasa.getSelectedItem().toString())));
+    }//GEN-LAST:event_SG7DewasaItemStateChanged
+
+    private void SG7DewasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SG7DewasaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SG7DewasaActionPerformed
+
+    private void SG7DewasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SG7DewasaKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SG7DewasaKeyPressed
+
+    private void SG6DewasaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG6DewasaItemStateChanged
+         Nilai6Dewasa.setSelectedIndex(SG6Dewasa.getSelectedIndex());
+         TotalHasilDewasa.setText(""+(Integer.parseInt(Nilai5Dewasa.getSelectedItem().toString())+Integer.parseInt(Nilai6Dewasa.getSelectedItem().toString())+Integer.parseInt(Nilai7Dewasa.getSelectedItem().toString())));
+    }//GEN-LAST:event_SG6DewasaItemStateChanged
+
+    private void SG6DewasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SG6DewasaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SG6DewasaActionPerformed
+
+    private void SG6DewasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SG6DewasaKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SG6DewasaKeyPressed
+
+    private void Nilai7DewasaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Nilai7DewasaItemStateChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Nilai7DewasaItemStateChanged
+
+    private void Nilai7DewasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Nilai7DewasaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Nilai7DewasaActionPerformed
+
+    private void Nilai7DewasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Nilai7DewasaKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Nilai7DewasaKeyPressed
+
     /**
      * @param args the command line arguments
      */
@@ -6268,6 +6451,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.TextBox Nilai4Anak;
     private widget.ComboBox Nilai5Dewasa;
     private widget.ComboBox Nilai6Dewasa;
+    private widget.ComboBox Nilai7Dewasa;
     private widget.TextBox NmPetugas;
     private widget.ComboBox Nyeri;
     private widget.ComboBox NyeriHilang;
@@ -6301,6 +6485,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.ComboBox SG4Anak;
     private widget.ComboBox SG5Dewasa;
     private widget.ComboBox SG6Dewasa;
+    private widget.ComboBox SG7Dewasa;
+    private widget.TextBox SPO;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll10;
     private widget.ScrollPane Scroll11;
@@ -6393,12 +6579,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Label jLabel141;
     private widget.Label jLabel142;
     private widget.Label jLabel143;
+    private widget.Label jLabel144;
     private widget.Label jLabel154;
     private widget.Label jLabel155;
     private widget.Label jLabel158;
     private widget.Label jLabel159;
     private widget.Label jLabel16;
     private widget.Label jLabel160;
+    private widget.Label jLabel161;
     private widget.Label jLabel17;
     private widget.Label jLabel18;
     private widget.Label jLabel19;
@@ -6442,6 +6630,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Label jLabel267;
     private widget.Label jLabel268;
     private widget.Label jLabel269;
+    private widget.Label jLabel27;
     private widget.Label jLabel270;
     private widget.Label jLabel271;
     private widget.Label jLabel272;
@@ -6452,6 +6641,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Label jLabel277;
     private widget.Label jLabel278;
     private widget.Label jLabel279;
+    private widget.Label jLabel28;
     private widget.Label jLabel280;
     private widget.Label jLabel281;
     private widget.Label jLabel29;
@@ -6477,6 +6667,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Label jLabel50;
     private widget.Label jLabel51;
     private widget.Label jLabel52;
+    private widget.Label jLabel53;
+    private widget.Label jLabel54;
     private widget.Label jLabel55;
     private widget.Label jLabel56;
     private widget.Label jLabel57;
@@ -6572,7 +6764,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 ps = koneksi.prepareStatement(
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_igd.tanggal,penilaian_awal_keperawatan_igd.informasi,"
                         + "penilaian_awal_keperawatan_igd.keluhan_utama,penilaian_awal_keperawatan_igd.rpd,penilaian_awal_keperawatan_igd.rpo,penilaian_awal_keperawatan_igd.status_kehamilan,penilaian_awal_keperawatan_igd.gravida,penilaian_awal_keperawatan_igd.para,"
-                        + "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.kesadaran,penilaian_awal_keperawatan_igd.gcs,penilaian_awal_keperawatan_igd.td,penilaian_awal_keperawatan_igd.rr,penilaian_awal_keperawatan_igd.suhu,penilaian_awal_keperawatan_igd.nadi,penilaian_awal_keperawatan_igd.gda,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"
+                        + "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.kesadaran,penilaian_awal_keperawatan_igd.gcs,penilaian_awal_keperawatan_igd.td,penilaian_awal_keperawatan_igd.rr,penilaian_awal_keperawatan_igd.suhu,penilaian_awal_keperawatan_igd.nadi,penilaian_awal_keperawatan_igd.gda,penilaian_awal_keperawatan_igd.spo,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"
                         + "penilaian_awal_keperawatan_igd.edema,penilaian_awal_keperawatan_igd.mukosa,penilaian_awal_keperawatan_igd.perdarahan,penilaian_awal_keperawatan_igd.jumlah_perdarahan,penilaian_awal_keperawatan_igd.warna_perdarahan,penilaian_awal_keperawatan_igd.intoksikasi,"
                         + "penilaian_awal_keperawatan_igd.bab,penilaian_awal_keperawatan_igd.xbab,penilaian_awal_keperawatan_igd.kbab,penilaian_awal_keperawatan_igd.wbab,penilaian_awal_keperawatan_igd.bak,penilaian_awal_keperawatan_igd.xbak,penilaian_awal_keperawatan_igd.wbak,"
                         + "penilaian_awal_keperawatan_igd.lbak,penilaian_awal_keperawatan_igd.psikologis,penilaian_awal_keperawatan_igd.jiwa,penilaian_awal_keperawatan_igd.perilaku,penilaian_awal_keperawatan_igd.dilaporkan,penilaian_awal_keperawatan_igd.sebutkan,penilaian_awal_keperawatan_igd.hubungan,pasien.stts_nikah,"
@@ -6583,7 +6775,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         + "penilaian_awal_keperawatan_igd.keyakinan_nilai,penilaian_awal_keperawatan_igd.keterbatasan_fisik,penilaian_awal_keperawatan_igd.hambatan_emosional,penilaian_awal_keperawatan_igd.motivasi,penilaian_awal_keperawatan_igd.kemampuan,penilaian_awal_keperawatan_igd.aktifitas,penilaian_awal_keperawatan_igd.alat_bantu,penilaian_awal_keperawatan_igd.ket_bantu,"
                         + "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"
                         + "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"
-                        + "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,penilaian_awal_keperawatan_igd.sg_anak1,penilaian_awal_keperawatan_igd.nilai_sg_anak1,penilaian_awal_keperawatan_igd.sg_anak2,penilaian_awal_keperawatan_igd.nilai_sg_anak2,penilaian_awal_keperawatan_igd.sg_anak3,penilaian_awal_keperawatan_igd.nilai_sg_anak3,penilaian_awal_keperawatan_igd.sg_anak4,penilaian_awal_keperawatan_igd.nilai_sg_anak4,penilaian_awal_keperawatan_igd.total_nilai_anak,penilaian_awal_keperawatan_igd.sg_dewasa1,penilaian_awal_keperawatan_igd.nilai_sg_dewasa1,penilaian_awal_keperawatan_igd.sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_total_dewasa,penilaian_awal_keperawatan_igd.informasi_perencanaan_pulang,"
+                        + "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,penilaian_awal_keperawatan_igd.sg_anak1,penilaian_awal_keperawatan_igd.nilai_sg_anak1,penilaian_awal_keperawatan_igd.sg_anak2,penilaian_awal_keperawatan_igd.nilai_sg_anak2,penilaian_awal_keperawatan_igd.sg_anak3,penilaian_awal_keperawatan_igd.nilai_sg_anak3,penilaian_awal_keperawatan_igd.sg_anak4,penilaian_awal_keperawatan_igd.nilai_sg_anak4,penilaian_awal_keperawatan_igd.total_nilai_anak,penilaian_awal_keperawatan_igd.sg_dewasa1,penilaian_awal_keperawatan_igd.nilai_sg_dewasa1,penilaian_awal_keperawatan_igd.sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_sg_dewasa2,penilaian_awal_keperawatan_igd.sg_dewasa3,penilaian_awal_keperawatan_igd.nilai_sg_dewasa3,penilaian_awal_keperawatan_igd.nilai_total_dewasa,penilaian_awal_keperawatan_igd.informasi_perencanaan_pulang,"
                         + "penilaian_awal_keperawatan_igd.lama_ratarata,penilaian_awal_keperawatan_igd.tanggal_pulang,penilaian_awal_keperawatan_igd.kondisi_saat_pulang,penilaian_awal_keperawatan_igd.perawatan_lanjutan,"
                         + "penilaian_awal_keperawatan_igd.cara_transportasi,penilaian_awal_keperawatan_igd.transportasi_digunakan,"
                         + "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.status_rawat,penilaian_awal_keperawatan_igd.indikasi_rujuk,penilaian_awal_keperawatan_igd.meninggal_jam,penilaian_awal_keperawatan_igd.status_pelayanan,penilaian_awal_keperawatan_igd.dpjp,penilaian_awal_keperawatan_igd.pendidikan_kesehatan,dokter.nm_dokter,penilaian_awal_keperawatan_igd.status_pulang,penilaian_awal_keperawatan_igd.transportasi_pulang,penilaian_awal_keperawatan_igd.nip,petugas.nama "
@@ -6592,14 +6784,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         + "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "
                         + "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "
                         + "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "
-                        + "inner join dokter on penilaian_awal_keperawatan_igd.dpjp=dokter.kd_dokter "
+                        + "left join dokter on penilaian_awal_keperawatan_igd.dpjp=dokter.kd_dokter "
                         + "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where "
                         + "penilaian_awal_keperawatan_igd.tanggal between ? and ? order by penilaian_awal_keperawatan_igd.tanggal");
             } else {
                 ps = koneksi.prepareStatement(
                          "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_igd.tanggal,penilaian_awal_keperawatan_igd.informasi,"
                         + "penilaian_awal_keperawatan_igd.keluhan_utama,penilaian_awal_keperawatan_igd.rpd,penilaian_awal_keperawatan_igd.rpo,penilaian_awal_keperawatan_igd.status_kehamilan,penilaian_awal_keperawatan_igd.gravida,penilaian_awal_keperawatan_igd.para,"
-                        + "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.kesadaran,penilaian_awal_keperawatan_igd.gcs,penilaian_awal_keperawatan_igd.td,penilaian_awal_keperawatan_igd.rr,penilaian_awal_keperawatan_igd.suhu,penilaian_awal_keperawatan_igd.nadi,penilaian_awal_keperawatan_igd.gda,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"
+                        + "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.kesadaran,penilaian_awal_keperawatan_igd.gcs,penilaian_awal_keperawatan_igd.td,penilaian_awal_keperawatan_igd.rr,penilaian_awal_keperawatan_igd.suhu,penilaian_awal_keperawatan_igd.nadi,penilaian_awal_keperawatan_igd.gda,penilaian_awal_keperawatan_igd.spo,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"
                         + "penilaian_awal_keperawatan_igd.edema,penilaian_awal_keperawatan_igd.mukosa,penilaian_awal_keperawatan_igd.perdarahan,penilaian_awal_keperawatan_igd.jumlah_perdarahan,penilaian_awal_keperawatan_igd.warna_perdarahan,penilaian_awal_keperawatan_igd.intoksikasi,"
                         + "penilaian_awal_keperawatan_igd.bab,penilaian_awal_keperawatan_igd.xbab,penilaian_awal_keperawatan_igd.kbab,penilaian_awal_keperawatan_igd.wbab,penilaian_awal_keperawatan_igd.bak,penilaian_awal_keperawatan_igd.xbak,penilaian_awal_keperawatan_igd.wbak,"
                         + "penilaian_awal_keperawatan_igd.lbak,penilaian_awal_keperawatan_igd.psikologis,penilaian_awal_keperawatan_igd.jiwa,penilaian_awal_keperawatan_igd.perilaku,penilaian_awal_keperawatan_igd.dilaporkan,penilaian_awal_keperawatan_igd.sebutkan,penilaian_awal_keperawatan_igd.hubungan,pasien.stts_nikah,"
@@ -6610,7 +6802,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         + "penilaian_awal_keperawatan_igd.keyakinan_nilai,penilaian_awal_keperawatan_igd.keterbatasan_fisik,penilaian_awal_keperawatan_igd.hambatan_emosional,penilaian_awal_keperawatan_igd.motivasi,penilaian_awal_keperawatan_igd.kemampuan,penilaian_awal_keperawatan_igd.aktifitas,penilaian_awal_keperawatan_igd.alat_bantu,penilaian_awal_keperawatan_igd.ket_bantu,"
                         + "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"
                         + "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"
-                        + "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,penilaian_awal_keperawatan_igd.sg_anak1,penilaian_awal_keperawatan_igd.nilai_sg_anak1,penilaian_awal_keperawatan_igd.sg_anak2,penilaian_awal_keperawatan_igd.nilai_sg_anak2,penilaian_awal_keperawatan_igd.sg_anak3,penilaian_awal_keperawatan_igd.nilai_sg_anak3,penilaian_awal_keperawatan_igd.sg_anak4,penilaian_awal_keperawatan_igd.nilai_sg_anak4,penilaian_awal_keperawatan_igd.total_nilai_anak,penilaian_awal_keperawatan_igd.sg_dewasa1,penilaian_awal_keperawatan_igd.nilai_sg_dewasa1,penilaian_awal_keperawatan_igd.sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_total_dewasa,penilaian_awal_keperawatan_igd.informasi_perencanaan_pulang,"
+                        + "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,penilaian_awal_keperawatan_igd.sg_anak1,penilaian_awal_keperawatan_igd.nilai_sg_anak1,penilaian_awal_keperawatan_igd.sg_anak2,penilaian_awal_keperawatan_igd.nilai_sg_anak2,penilaian_awal_keperawatan_igd.sg_anak3,penilaian_awal_keperawatan_igd.nilai_sg_anak3,penilaian_awal_keperawatan_igd.sg_anak4,penilaian_awal_keperawatan_igd.nilai_sg_anak4,penilaian_awal_keperawatan_igd.total_nilai_anak,penilaian_awal_keperawatan_igd.sg_dewasa1,penilaian_awal_keperawatan_igd.nilai_sg_dewasa1,penilaian_awal_keperawatan_igd.sg_dewasa2,penilaian_awal_keperawatan_igd.nilai_sg_dewasa2,penilaian_awal_keperawatan_igd.sg_dewasa3,penilaian_awal_keperawatan_igd.nilai_sg_dewasa3,penilaian_awal_keperawatan_igd.nilai_total_dewasa,penilaian_awal_keperawatan_igd.informasi_perencanaan_pulang,"
                         + "penilaian_awal_keperawatan_igd.tanggal_pulang,penilaian_awal_keperawatan_igd.kondisi_saat_pulang,penilaian_awal_keperawatan_igd.perawatan_lanjutan,penilaian_awal_keperawatan_igd.lama_ratarata,penilaian_awal_keperawatan_igd.tanggal_pulang,penilaian_awal_keperawatan_igd.kondisi_saat_pulang,penilaian_awal_keperawatan_igd.perawatan_lanjutan,"
                         + "penilaian_awal_keperawatan_igd.cara_transportasi,penilaian_awal_keperawatan_igd.transportasi_digunakan,"
                         + "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.status_rawat,penilaian_awal_keperawatan_igd.indikasi_rujuk,penilaian_awal_keperawatan_igd.meninggal_jam,penilaian_awal_keperawatan_igd.status_pelayanan,penilaian_awal_keperawatan_igd.dpjp,penilaian_awal_keperawatan_igd.pendidikan_kesehatan,dokter.nm_dokter,penilaian_awal_keperawatan_igd.status_pulang,penilaian_awal_keperawatan_igd.transportasi_pulang,penilaian_awal_keperawatan_igd.nip,petugas.nama "
@@ -6619,12 +6811,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         + "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "
                         + "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "
                         + "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "
-                        + "inner join dokter on penilaian_awal_keperawatan_igd.dpjp=dokter.kd_dokter "
+                        + "left join dokter on penilaian_awal_keperawatan_igd.dpjp=dokter.kd_dokter "
                         + "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where "
-                        +  "penilaian_awal_keperawatan_igd.tanggal between ? and ? and "+
-                        "(reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
-                        "penilaian_awal_keperawatan_igd.nip like ? or petugas.nama like ?) "+
-                        "order by penilaian_awal_keperawatan_igd.tanggal");
+                        + "penilaian_awal_keperawatan_igd.tanggal between ? and ? and "
+                        + "(reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "
+                        + "penilaian_awal_keperawatan_igd.nip like ? or petugas.nama like ?) "
+                        + "order by penilaian_awal_keperawatan_igd.tanggal");
             }
 
             try {
@@ -6645,17 +6837,17 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rawat"), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"), rs.getString("jk"), rs.getString("agama"), rs.getString("nama_bahasa"), rs.getString("nama_cacat"),
                         rs.getString("tgl_lahir"), rs.getString("tanggal"), rs.getString("informasi"), rs.getString("keluhan_utama"), rs.getString("rpd"), rs.getString("rpo"), rs.getString("status_kehamilan"), rs.getString("gravida"),
-                        rs.getString("para"), rs.getString("abortus"), rs.getString("hpht"),rs.getString("kesadaran"),rs.getString("gcs"),rs.getString("td"),rs.getString("rr"),rs.getString("suhu"),rs.getString("nadi"),rs.getString("gda") ,rs.getString("tekanan"), rs.getString("pupil"), rs.getString("neurosensorik"), rs.getString("integumen"), rs.getString("turgor"),
+                        rs.getString("para"), rs.getString("abortus"), rs.getString("hpht"), rs.getString("kesadaran"), rs.getString("gcs"), rs.getString("td"), rs.getString("rr"), rs.getString("suhu"), rs.getString("nadi"), rs.getString("gda"), rs.getString("spo"), rs.getString("tekanan"), rs.getString("pupil"), rs.getString("neurosensorik"), rs.getString("integumen"), rs.getString("turgor"),
                         rs.getString("edema"), rs.getString("mukosa"), rs.getString("perdarahan"), rs.getString("jumlah_perdarahan"), rs.getString("warna_perdarahan"), rs.getString("intoksikasi"), rs.getString("bab"), rs.getString("xbab"), rs.getString("kbab"),
                         rs.getString("wbab"), rs.getString("bak"), rs.getString("xbak"), rs.getString("wbak"), rs.getString("lbak"), rs.getString("psikologis"), rs.getString("jiwa"), rs.getString("perilaku"), rs.getString("dilaporkan"),
                         rs.getString("sebutkan"), rs.getString("hubungan"), rs.getString("stts_nikah"), rs.getString("tinggal_dengan"), rs.getString("ket_tinggal"), rs.getString("pekerjaan"), rs.getString("png_jawab"), rs.getString("budaya"), rs.getString("ket_budaya"), rs.getString("pnd"), rs.getString("pendidikan_pj"), rs.getString("ket_pendidikan_pj"), rs.getString("edukasi"),
-                        rs.getString("ket_edukasi"), rs.getString("kemampuan_baca_tulis"),rs.getString("butuh_penerjemah"),rs.getString("keterangan_butuh_penerjemah"),
-                        rs.getString("terdapat_hambatan_belajar"),rs.getString("hambatan_belajar"),rs.getString("keterangan_hambatan_belajar"),rs.getString("hambatan_cara_bicara"),rs.getString("hambatan_bahasa_isyarat"),
-                        rs.getString("cara_belajar_disukai"),rs.getString("kesediaan_menerima_informasi"),rs.getString("ket_kesediaan_menerima_informasi"),rs.getString("pemahaman_nutrisi"),rs.getString("pemahaman_penyakit"),
-                        rs.getString("pemahaman_pengobatan"),rs.getString("pemahaman_perawatan"),rs.getString("keyakinan_nilai"),rs.getString("keterbatasan_fisik"),rs.getString("hambatan_emosional"),rs.getString("motivasi"),rs.getString("kemampuan"), rs.getString("aktifitas"), rs.getString("alat_bantu"), rs.getString("ket_bantu"), rs.getString("nyeri"), rs.getString("provokes"), rs.getString("ket_provokes"), rs.getString("quality"), rs.getString("ket_quality"),
+                        rs.getString("ket_edukasi"), rs.getString("kemampuan_baca_tulis"), rs.getString("butuh_penerjemah"), rs.getString("keterangan_butuh_penerjemah"),
+                        rs.getString("terdapat_hambatan_belajar"), rs.getString("hambatan_belajar"), rs.getString("keterangan_hambatan_belajar"), rs.getString("hambatan_cara_bicara"), rs.getString("hambatan_bahasa_isyarat"),
+                        rs.getString("cara_belajar_disukai"), rs.getString("kesediaan_menerima_informasi"), rs.getString("ket_kesediaan_menerima_informasi"), rs.getString("pemahaman_nutrisi"), rs.getString("pemahaman_penyakit"),
+                        rs.getString("pemahaman_pengobatan"), rs.getString("pemahaman_perawatan"), rs.getString("keyakinan_nilai"), rs.getString("keterbatasan_fisik"), rs.getString("hambatan_emosional"), rs.getString("motivasi"), rs.getString("kemampuan"), rs.getString("aktifitas"), rs.getString("alat_bantu"), rs.getString("ket_bantu"), rs.getString("nyeri"), rs.getString("provokes"), rs.getString("ket_provokes"), rs.getString("quality"), rs.getString("ket_quality"),
                         rs.getString("lokasi"), rs.getString("menyebar"), rs.getString("skala_nyeri"), rs.getString("durasi"), rs.getString("nyeri_hilang"), rs.getString("ket_nyeri"), rs.getString("pada_dokter"), rs.getString("ket_dokter"),
-                        rs.getString("berjalan_a"), rs.getString("berjalan_b"), rs.getString("berjalan_c"), rs.getString("hasil"), rs.getString("lapor"), rs.getString("ket_lapor"),rs.getString("sg_anak1"),rs.getString("nilai_sg_anak1"),rs.getString("sg_anak2"),rs.getString("nilai_sg_anak2"),rs.getString("sg_anak3"),rs.getString("nilai_sg_anak3"),rs.getString("sg_anak4"),rs.getString("nilai_sg_anak3"),rs.getString("total_nilai_anak"),rs.getString("sg_dewasa1"),rs.getString("nilai_sg_dewasa1"),rs.getString("sg_dewasa2"),rs.getString("nilai_sg_dewasa2"),rs.getString("nilai_total_dewasa"),rs.getString("informasi_perencanaan_pulang"),rs.getString("lama_ratarata"),rs.getString("tanggal_pulang"),rs.getString("kondisi_saat_pulang"),
-                        rs.getString("perawatan_lanjutan"),rs.getString("cara_transportasi"),rs.getString("transportasi_digunakan"),rs.getString("rencana"),rs.getString("status_rawat"),rs.getString("indikasi_rujuk"),rs.getString("meninggal_jam"),rs.getString("status_pelayanan"),rs.getString("dpjp"),rs.getString("nm_dokter"),rs.getString("pendidikan_kesehatan"),rs.getString("status_pulang"),rs.getString("transportasi_pulang"),rs.getString("nip"), rs.getString("nama")
+                        rs.getString("berjalan_a"), rs.getString("berjalan_b"), rs.getString("berjalan_c"), rs.getString("hasil"), rs.getString("lapor"), rs.getString("ket_lapor"), rs.getString("sg_anak1"), rs.getString("nilai_sg_anak1"), rs.getString("sg_anak2"), rs.getString("nilai_sg_anak2"), rs.getString("sg_anak3"), rs.getString("nilai_sg_anak3"), rs.getString("sg_anak4"), rs.getString("nilai_sg_anak4"), rs.getString("total_nilai_anak"), rs.getString("sg_dewasa1"), rs.getString("nilai_sg_dewasa1"), rs.getString("sg_dewasa2"), rs.getString("nilai_sg_dewasa2"), rs.getString("sg_dewasa3"), rs.getString("nilai_sg_dewasa3"), rs.getString("nilai_total_dewasa"), rs.getString("informasi_perencanaan_pulang"), rs.getString("lama_ratarata"), rs.getString("tanggal_pulang"), rs.getString("kondisi_saat_pulang"),
+                        rs.getString("perawatan_lanjutan"), rs.getString("cara_transportasi"), rs.getString("transportasi_digunakan"), rs.getString("rencana"), rs.getString("status_rawat"), rs.getString("indikasi_rujuk"), rs.getString("meninggal_jam"), rs.getString("status_pelayanan"), rs.getString("dpjp"), rs.getString("nm_dokter"), rs.getString("pendidikan_kesehatan"), rs.getString("status_pulang"), rs.getString("transportasi_pulang"), rs.getString("nip"), rs.getString("nama")
                     });
                 }
             } catch (Exception e) {
@@ -6692,6 +6884,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         RR.setText("");
         Suhu.setText("");
         Nadi.setText("");
+        GDA.setText("");
+        SPO.setText("");
         Tekanan.setSelectedIndex(0);
         Pupil.setSelectedIndex(0);
         Neurosensorik.setSelectedIndex(0);
@@ -6727,6 +6921,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         KetEdukasi.setText("");
         KemampuanBacaTulis.setSelectedIndex(0);
         ButuhPenerjemah.setSelectedIndex(0);
+        KeteranganButuhPenerjemah.setText("");
         TerdapatHambatanBelajar.setSelectedIndex(0);
         HambatanBelajar.setSelectedIndex(0);
         KeteranganHambatanBelajar.setText("");
@@ -6766,12 +6961,65 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Hasil.setSelectedIndex(0);
         Lapor.setSelectedIndex(0);
         KetLapor.setText("");
+        SG1Anak.setSelectedIndex(0);
+        Nilai1Anak.setText("0");
+        SG2Anak.setSelectedIndex(0);
+        Nilai2Anak.setText("0");
+        SG3Anak.setSelectedIndex(0);
+        Nilai3Anak.setText("0");
+        SG4Anak.setSelectedIndex(0);
+        Nilai4Anak.setText("0");
+        TotalHasilAnak.setText("0");
+        LabelSkrining.setText("Risiko Rendah");
+        SG5Dewasa.setSelectedIndex(0);
+        Nilai5Dewasa.setSelectedIndex(0);
+        SG6Dewasa.setSelectedIndex(0);
+        Nilai6Dewasa.setSelectedIndex(0);
+        TotalHasilDewasa.setText("0");
+        InformasiPerencanaanPulang.setSelectedIndex(0);
+        LamaRatarata.setText("");
+        TanggalPulang.setDate(new Date());
+        KondisiPulang.setText("");
+        PerawatanLanjutan.setText("");
+        CaraTransportasiPulang.setSelectedIndex(0);
+        TransportasiYangDigunakan.setSelectedIndex(0);
         Rencana.setText("");
+        StatusRawat.setSelectedIndex(0);
+        IndikasiRujuk.setText("");
+        MeninggalJam.setText("");
+        StatusPelayanan.setSelectedIndex(0);
+        KdDPJP.setText("");
+        Dokter.setText("");
+        PendidikanKesehatan.setText("");
+        StatusPulang.setSelectedIndex(0);
+        TransportasiPulang.setSelectedIndex(0);
+        TanggalRegistrasi.setText("");
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false, i, 0);
         }
+        for (i = 0; i < tabModeRencana.getRowCount(); i++) {
+            tabModeRencana.setValueAt(false, i, 0);
+        }
+        for (i = 0; i < tabModeKebutuhanEdukasi.getRowCount(); i++) {
+            tabModeKebutuhanEdukasi.setValueAt(false, i, 0);
+        }
+        for (i = 0; i < tabModeRencanaEdukasi.getRowCount(); i++) {
+            tabModeRencanaEdukasi.setValueAt(false, i, 0);
+        }
         TabRawat.setSelectedIndex(0);
         Informasi.requestFocus();
+    }
+
+    private void setTanggalSafe(widget.Tanggal komponen, String nilai) {
+        if (nilai != null && nilai.length() >= 10) {
+            try {
+                Valid.SetTgl2(komponen, nilai.substring(0, 10));
+            } catch (Exception e) {
+                komponen.setDate(new Date());
+            }
+        } else {
+            komponen.setDate(new Date());
+        }
     }
 
     private void getData() {
@@ -6779,6 +7027,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString());
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 1).toString());
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 2).toString());
+            setTanggalSafe(TanggalPulang, tbObat.getValueAt(tbObat.getSelectedRow(), 123).toString());
             Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 3).toString());
             Agama.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 4).toString());
             Bahasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 5).toString());
@@ -6800,116 +7049,118 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             Suhu.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 22).toString());
             Nadi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 23).toString());
             GDA.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 24).toString());
-            Tekanan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 25).toString());
-            Pupil.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 26).toString());
-            Neurosensorik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 27).toString());
-            Integumen.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 28).toString());
-            Turgor.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 29).toString());
-            Edema.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 30).toString());
-            Mukosa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 31).toString());
-            Perdarahan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 32).toString());
-            JumlahPerdarahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 33).toString());
-            WarnaPerdarahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 34).toString());
-            Intoksikasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 35).toString());
-            BAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 36).toString());
-            XBAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 37).toString());
-            KBAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 38).toString());
-            WBAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 39).toString());
-            BAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 40).toString());
-            XBAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 41).toString());
-            WBAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 42).toString());
-            LBAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 43).toString());
-            Psikologis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 44).toString());
-            Jiwa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 45).toString());
-            Perilaku.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 46).toString());
-            Dilaporkan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 47).toString());
-            Sebutkan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 48).toString());
-            Hubungan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 49).toString());
-            StatusPernikahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 50).toString());
-            TinggalDengan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 51).toString());
-            KetTinggal.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 52).toString());
-            Pekerjaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 53).toString());
-            Pembayaran.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 54).toString());
-            StatusBudaya.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 55).toString());
-            KetBudaya.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 56).toString());
-            PendidikanPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 57).toString());
-            PendidikanPJ.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 58).toString());
-            KetPendidikanPJ.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 59).toString());
-            Edukasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 60).toString());
-            KetEdukasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 61).toString());
-            KemampuanBacaTulis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 62).toString());
-            ButuhPenerjemah.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 63).toString());
-            KeteranganButuhPenerjemah.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 64).toString());
-            TerdapatHambatanBelajar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 65).toString());
-            HambatanBelajar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 66).toString());
-            KeteranganHambatanBelajar.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 67).toString());
-            HambatanCaraBicara.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 68).toString());
-            HambatanBahasaIsyarat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 69).toString());
-            CaraBelajarDisukai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 70).toString());
-            KesediaanMenerimaInformasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 71).toString());
-            KeteranganKesediaanMenerimaInformasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 72).toString());
-            PemahamanNutrisi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 73).toString());
-            PemahamanPenyakit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 74).toString());
-            PemahamanPengobatan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 75).toString());
-            PemahamanPerawatan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 76).toString());
-            KeyakinanNilai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 77).toString());
-            KeterbatasanFisik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 78).toString());
-            HambatanEmosional.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 79).toString());
-            Motivasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 80).toString());
-            ADL.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 81).toString());
-            Aktifitas.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 82).toString());
-            AlatBantu.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 83).toString());
-            KetAlatBantu.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 84).toString());
-            Nyeri.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 85).toString());
-            Provokes.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 86).toString());
-            KetProvokes.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 87).toString());
-            Quality.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 88).toString());
-            KetQuality.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 89).toString());
-            Lokasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 90).toString());
-            Menyebar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 91).toString());
-            SkalaNyeri.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 92).toString());
-            Durasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 93).toString());
-            NyeriHilang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 94).toString());
-            KetNyeri.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 95).toString());
-            PadaDokter.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 96).toString());
-            KetDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 97).toString());
-            ATS.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 98).toString());
-            BJM.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 99).toString());
-            MSA.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 100).toString());
-            Hasil.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 101).toString());
-            Lapor.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 102).toString());
-            KetLapor.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 103).toString());
-            SG1Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 104).toString());
-            Nilai1Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 105).toString());
-            SG2Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 106).toString());
-            Nilai2Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 107).toString());
-            SG3Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 108).toString());
-            Nilai3Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 109).toString());
-            SG4Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 110).toString());
-            Nilai4Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 111).toString());
-            TotalHasilAnak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 112).toString());
-            SG5Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 113).toString());
-            Nilai5Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 114).toString());
-            SG6Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 115).toString());
-            Nilai6Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 116).toString());
-            TotalHasilDewasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 117).toString());
-            InformasiPerencanaanPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 118).toString());
-            LamaRatarata.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 119).toString());
-            Valid.SetTgl2(TanggalPulang, tbObat.getValueAt(tbObat.getSelectedRow(), 120).toString());
-            KondisiPulang.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 121).toString());
-            PerawatanLanjutan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 122).toString());
-            CaraTransportasiPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 123).toString());
-            TransportasiYangDigunakan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 124).toString());
-            Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 125).toString());
-            StatusRawat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 126).toString());
-            IndikasiRujuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 127).toString());
-            MeninggalJam.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 128).toString());
-            StatusPelayanan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 129).toString());
-            KdDPJP.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 130).toString());
-            Dokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 131).toString());
-            PendidikanKesehatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 132).toString());
-            StatusPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 133).toString());
-            TransportasiPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 134).toString());
+            SPO.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 25).toString());
+            Tekanan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 26).toString());
+            Pupil.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 27).toString());
+            Neurosensorik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 28).toString());
+            Integumen.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 29).toString());
+            Turgor.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 30).toString());
+            Edema.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 31).toString());
+            Mukosa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 32).toString());
+            Perdarahan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 33).toString());
+            JumlahPerdarahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 34).toString());
+            WarnaPerdarahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 35).toString());
+            Intoksikasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 36).toString());
+            BAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 37).toString());
+            XBAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 38).toString());
+            KBAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 39).toString());
+            WBAB.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 40).toString());
+            BAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 41).toString());
+            XBAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 42).toString());
+            WBAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 43).toString());
+            LBAK.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 44).toString());
+            Psikologis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 45).toString());
+            Jiwa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 46).toString());
+            Perilaku.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 47).toString());
+            Dilaporkan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 48).toString());
+            Sebutkan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 49).toString());
+            Hubungan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 50).toString());
+            StatusPernikahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 51).toString());
+            TinggalDengan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 52).toString());
+            KetTinggal.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 53).toString());
+            Pekerjaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 54).toString());
+            Pembayaran.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 55).toString());
+            StatusBudaya.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 56).toString());
+            KetBudaya.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 57).toString());
+            PendidikanPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 58).toString());
+            PendidikanPJ.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 59).toString());
+            KetPendidikanPJ.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 60).toString());
+            Edukasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 61).toString());
+            KetEdukasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 62).toString());
+            KemampuanBacaTulis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 63).toString());
+            ButuhPenerjemah.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 64).toString());
+            KeteranganButuhPenerjemah.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 65).toString());
+            TerdapatHambatanBelajar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 66).toString());
+            HambatanBelajar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 67).toString());
+            KeteranganHambatanBelajar.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 68).toString());
+            HambatanCaraBicara.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 69).toString());
+            HambatanBahasaIsyarat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 70).toString());
+            CaraBelajarDisukai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 71).toString());
+            KesediaanMenerimaInformasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 72).toString());
+            KeteranganKesediaanMenerimaInformasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 73).toString());
+            PemahamanNutrisi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 74).toString());
+            PemahamanPenyakit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 75).toString());
+            PemahamanPengobatan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 76).toString());
+            PemahamanPerawatan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 77).toString());
+            KeyakinanNilai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 78).toString());
+            KeterbatasanFisik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 79).toString());
+            HambatanEmosional.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 80).toString());
+            Motivasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 81).toString());
+            ADL.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 82).toString());
+            Aktifitas.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 83).toString());
+            AlatBantu.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 84).toString());
+            KetAlatBantu.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 85).toString());
+            Nyeri.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 86).toString());
+            Provokes.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 87).toString());
+            KetProvokes.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 88).toString());
+            Quality.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 89).toString());
+            KetQuality.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 90).toString());
+            Lokasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 91).toString());
+            Menyebar.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 92).toString());
+            SkalaNyeri.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 93).toString());
+            Durasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 94).toString());
+            NyeriHilang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 95).toString());
+            KetNyeri.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 96).toString());
+            PadaDokter.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 97).toString());
+            KetDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 98).toString());
+            ATS.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 99).toString());
+            BJM.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 100).toString());
+            MSA.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 101).toString());
+            Hasil.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 102).toString());
+            Lapor.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 103).toString());
+            KetLapor.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 104).toString());
+            SG1Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 105).toString());
+            Nilai1Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 106).toString());
+            SG2Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 107).toString());
+            Nilai2Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 108).toString());
+            SG3Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 109).toString());
+            Nilai3Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 110).toString());
+            SG4Anak.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 111).toString());
+            Nilai4Anak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 112).toString());
+            TotalHasilAnak.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 113).toString());
+            SG5Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 114).toString());
+            Nilai5Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 115).toString());
+            SG6Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 116).toString());
+            Nilai6Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 117).toString());
+            SG7Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 118).toString());
+            Nilai7Dewasa.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 119).toString());
+            TotalHasilDewasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 120).toString());
+            InformasiPerencanaanPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 121).toString());
+            LamaRatarata.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 122).toString());
+            KondisiPulang.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 124).toString());
+            PerawatanLanjutan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 125).toString());
+            CaraTransportasiPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 126).toString());
+            TransportasiYangDigunakan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 127).toString());
+            Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 128).toString());
+            StatusRawat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 129).toString());
+            IndikasiRujuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 130).toString());
+            MeninggalJam.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 131).toString());
+            StatusPelayanan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 132).toString());
+            KdDPJP.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 133).toString());
+            Dokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 134).toString());
+            PendidikanKesehatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(), 135).toString());
+            StatusPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 136).toString());
+            TransportasiPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(), 137).toString());
             Valid.tabelKosong(tabModeMasalah);
             Valid.tabelKosong(tabModeRencana);
             Valid.tabelKosong(tabModeKebutuhanEdukasi);
@@ -7533,16 +7784,16 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         }
     }
 
-    private void ganti() {
+   private void ganti() {
         if (Sequel.mengedittf("penilaian_awal_keperawatan_igd", "no_rawat=?", "no_rawat=?,tanggal=?,Informasi=?,keluhan_utama=?,rpd=?,rpo=?,status_kehamilan=?,gravida=?,"
-                + "para=?,abortus=?,hpht=?,kesadaran=?,gcs=?,td=?,rr=?,suhu=?,nadi=?,gda=?,tekanan=?,pupil=?,neurosensorik=?,integumen=?,turgor=?,edema=?,mukosa=?,perdarahan=?,jumlah_perdarahan=?,warna_perdarahan=?,"
+                + "para=?,abortus=?,hpht=?,kesadaran=?,gcs=?,td=?,rr=?,suhu=?,nadi=?,gda=?,spo=?,tekanan=?,pupil=?,neurosensorik=?,integumen=?,turgor=?,edema=?,mukosa=?,perdarahan=?,jumlah_perdarahan=?,warna_perdarahan=?,"
                 + "intoksikasi=?,bab=?,xbab=?,kbab=?,wbab=?,bak=?,xbak=?,wbak=?,lbak=?,psikologis=?,jiwa=?,perilaku=?,dilaporkan=?,sebutkan=?,hubungan=?,tinggal_dengan=?,"
                 + "ket_tinggal=?,budaya=?,ket_budaya=?,pendidikan_pj=?,ket_pendidikan_pj=?,edukasi=?,ket_edukasi=?,kemampuan_baca_tulis=?,butuh_penerjemah=?,keterangan_butuh_penerjemah=?,"
                 + "terdapat_hambatan_belajar=?,hambatan_belajar=?,keterangan_hambatan_belajar=?,hambatan_cara_bicara=?,hambatan_bahasa_isyarat=?,cara_belajar_disukai=?,kesediaan_menerima_informasi=?,ket_kesediaan_menerima_informasi=?,pemahaman_nutrisi=?,pemahaman_penyakit=?,pemahaman_pengobatan=?,pemahaman_perawatan=?,keyakinan_nilai=?,keterbatasan_fisik=?,hambatan_emosional=?,motivasi=?,kemampuan=?,aktifitas=?,alat_bantu=?,ket_bantu=?,nyeri=?,"
                 + "provokes=?,ket_provokes=?,quality=?,ket_quality=?,lokasi=?,menyebar=?,skala_nyeri=?,durasi=?,nyeri_hilang=?,ket_nyeri=?,pada_dokter=?,ket_dokter=?,"
-                + "berjalan_a=?,berjalan_b=?,berjalan_c=?,hasil=?,lapor=?,ket_lapor=?,sg_anak1=?,nilai_sg_anak1=?,sg_anak2=?,nilai_sg_anak2=?,sg_anak3=?,nilai_sg_anak3=?,sg_anak4=?,nilai_sg_anak4=?,total_nilai_anak=?,sg_dewasa1=?,nilai_sg_dewasa1=?,sg_dewasa2=?,nilai_sg_dewasa2=?,nilai_total_dewasa=?,informasi_perencanaan_pulang=?,lama_ratarata=?,tanggal_pulang=?,kondisi_saat_pulang=?,perawatan_lanjutan=?,cara_transportasi=?,transportasi_digunakan=?,status_rawat=?,indikasi_rujuk=?,meninggal_jam=?,status_pelayanan=?,dpjp=?,pendidikan_kesehatan=?,status_pulang=?,transportasi_pulang=?,rencana=?,nip=?", 125, new String[]{
-                    TNoRw.getText(), Valid.SetTgl(TglAsuhan.getSelectedItem() + "") + " " + TglAsuhan.getSelectedItem().toString().substring(11, 19),Informasi.getSelectedItem().toString() ,KeluhanUtama.getText(), RPD.getText(), RPO.getText(), StatusKehamilan.getSelectedItem().toString(),
-                    Gravida.getText(), Para.getText(), Abortus.getText(), HPHT.getText(),Kesadaran.getSelectedItem().toString(),GCS.getText(),TD.getText(),RR.getText(),Suhu.getText(),Nadi.getText(),GDA.getText() ,Tekanan.getSelectedItem().toString(), Pupil.getSelectedItem().toString(), Neurosensorik.getSelectedItem().toString(), Integumen.getSelectedItem().toString(),
+                + "berjalan_a=?,berjalan_b=?,berjalan_c=?,hasil=?,lapor=?,ket_lapor=?,sg_anak1=?,nilai_sg_anak1=?,sg_anak2=?,nilai_sg_anak2=?,sg_anak3=?,nilai_sg_anak3=?,sg_anak4=?,nilai_sg_anak4=?,total_nilai_anak=?,sg_dewasa1=?,nilai_sg_dewasa1=?,sg_dewasa2=?,nilai_sg_dewasa2=?,sg_dewasa3=?,nilai_sg_dewasa3=?,nilai_total_dewasa=?,informasi_perencanaan_pulang=?,lama_ratarata=?,tanggal_pulang=?,kondisi_saat_pulang=?,perawatan_lanjutan=?,cara_transportasi=?,transportasi_digunakan=?,status_rawat=?,indikasi_rujuk=?,meninggal_jam=?,status_pelayanan=?,dpjp=?,pendidikan_kesehatan=?,status_pulang=?,transportasi_pulang=?,rencana=?,nip=?", 128, new String[]{
+                    TNoRw.getText(), Valid.SetTgl(TglAsuhan.getSelectedItem() + "") + " " + TglAsuhan.getSelectedItem().toString().substring(11, 19), Informasi.getSelectedItem().toString(), KeluhanUtama.getText(), RPD.getText(), RPO.getText(), StatusKehamilan.getSelectedItem().toString(),
+                    Gravida.getText(), Para.getText(), Abortus.getText(), HPHT.getText(), Kesadaran.getSelectedItem().toString(), GCS.getText(), TD.getText(), RR.getText(), Suhu.getText(), Nadi.getText(), GDA.getText(), SPO.getText(), Tekanan.getSelectedItem().toString(), Pupil.getSelectedItem().toString(), Neurosensorik.getSelectedItem().toString(), Integumen.getSelectedItem().toString(),
                     Turgor.getSelectedItem().toString(), Edema.getSelectedItem().toString(), Mukosa.getSelectedItem().toString(), Perdarahan.getSelectedItem().toString(), JumlahPerdarahan.getText(),
                     WarnaPerdarahan.getText(), Intoksikasi.getSelectedItem().toString(), BAB.getText(), XBAB.getText(), KBAB.getText(), WBAB.getText(), BAK.getText(), XBAK.getText(), WBAK.getText(), LBAK.getText(), Psikologis.getSelectedItem().toString(),
                     Jiwa.getSelectedItem().toString(), Perilaku.getSelectedItem().toString(), Dilaporkan.getText(), Sebutkan.getText(), Hubungan.getSelectedItem().toString(), TinggalDengan.getSelectedItem().toString(), KetTinggal.getText(),
@@ -7553,10 +7804,10 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                     Aktifitas.getSelectedItem().toString(), AlatBantu.getSelectedItem().toString(), KetAlatBantu.getText(), Nyeri.getSelectedItem().toString(), Provokes.getSelectedItem().toString(), KetProvokes.getText(), Quality.getSelectedItem().toString(),
                     KetQuality.getText(), Lokasi.getText(), Menyebar.getSelectedItem().toString(), SkalaNyeri.getSelectedItem().toString(), Durasi.getText(), NyeriHilang.getSelectedItem().toString(), KetNyeri.getText(), PadaDokter.getSelectedItem().toString(),
                     KetDokter.getText(), ATS.getSelectedItem().toString(), BJM.getSelectedItem().toString(), MSA.getSelectedItem().toString(), Hasil.getSelectedItem().toString(), Lapor.getSelectedItem().toString(), KetLapor.getText(),
-                    SG1Anak.getSelectedItem().toString(),Nilai1Anak.getText(),SG2Anak.getSelectedItem().toString(),Nilai2Anak.getText(),SG3Anak.getSelectedItem().toString(),Nilai3Anak.getText(),SG4Anak.getSelectedItem().toString(),Nilai4Anak.getText(),TotalHasilAnak.getText(),
-                    SG5Dewasa.getSelectedItem().toString(),Nilai5Dewasa.getSelectedItem().toString(),SG6Dewasa.getSelectedItem().toString(),Nilai6Dewasa.getSelectedItem().toString(),TotalHasilDewasa.getText(),InformasiPerencanaanPulang.getSelectedItem().toString(), LamaRatarata.getText(), Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), KondisiPulang.getText(), PerawatanLanjutan.getText(),
+                    SG1Anak.getSelectedItem().toString(), Nilai1Anak.getText(), SG2Anak.getSelectedItem().toString(), Nilai2Anak.getText(), SG3Anak.getSelectedItem().toString(), Nilai3Anak.getText(), SG4Anak.getSelectedItem().toString(), Nilai4Anak.getText(), TotalHasilAnak.getText(),
+                    SG5Dewasa.getSelectedItem().toString(), Nilai5Dewasa.getSelectedItem().toString(), SG6Dewasa.getSelectedItem().toString(), Nilai6Dewasa.getSelectedItem().toString(), SG7Dewasa.getSelectedItem().toString(), Nilai7Dewasa.getSelectedItem().toString(), TotalHasilDewasa.getText(), InformasiPerencanaanPulang.getSelectedItem().toString(), LamaRatarata.getText(), Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), KondisiPulang.getText(), PerawatanLanjutan.getText(),
                     CaraTransportasiPulang.getSelectedItem().toString(), TransportasiYangDigunakan.getSelectedItem().toString(),
-                    StatusRawat.getSelectedItem().toString(),IndikasiRujuk.getText(),MeninggalJam.getText(),StatusPelayanan.getSelectedItem().toString(),KdDPJP.getText(),PendidikanKesehatan.getText(),StatusPulang.getSelectedItem().toString(),TransportasiPulang.getSelectedItem().toString(),Rencana.getText(),KdPetugas.getText(),tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString()
+                    StatusRawat.getSelectedItem().toString(), IndikasiRujuk.getText(), MeninggalJam.getText(), StatusPelayanan.getSelectedItem().toString(), KdDPJP.getText(), PendidikanKesehatan.getText(), StatusPulang.getSelectedItem().toString(), TransportasiPulang.getSelectedItem().toString(), Rencana.getText(), KdPetugas.getText(), tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString()
 
                 }) == true) {
             tbObat.setValueAt(TNoRw.getText(), tbObat.getSelectedRow(), 0);
@@ -7584,118 +7835,121 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             tbObat.setValueAt(Suhu.getText(), tbObat.getSelectedRow(), 22);
             tbObat.setValueAt(Nadi.getText(), tbObat.getSelectedRow(), 23);
             tbObat.setValueAt(GDA.getText(), tbObat.getSelectedRow(), 24);
-            tbObat.setValueAt(Tekanan.getSelectedItem(), tbObat.getSelectedRow(), 25);
-            tbObat.setValueAt(Pupil.getSelectedItem().toString(), tbObat.getSelectedRow(), 26);
-            tbObat.setValueAt(Neurosensorik.getSelectedItem().toString(), tbObat.getSelectedRow(), 27);
-            tbObat.setValueAt(Integumen.getSelectedItem().toString(), tbObat.getSelectedRow(), 28);
-            tbObat.setValueAt(Turgor.getSelectedItem().toString(), tbObat.getSelectedRow(), 29);
-            tbObat.setValueAt(Edema.getSelectedItem().toString(), tbObat.getSelectedRow(), 30);
-            tbObat.setValueAt(Mukosa.getSelectedItem().toString(), tbObat.getSelectedRow(), 31);
-            tbObat.setValueAt(Perdarahan.getSelectedItem().toString(), tbObat.getSelectedRow(), 32);
-            tbObat.setValueAt(JumlahPerdarahan.getText(), tbObat.getSelectedRow(), 33);
-            tbObat.setValueAt(WarnaPerdarahan.getText(), tbObat.getSelectedRow(), 34);
-            tbObat.setValueAt(Intoksikasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 35);
-            tbObat.setValueAt(BAB.getText(), tbObat.getSelectedRow(), 36);
-            tbObat.setValueAt(XBAB.getText(), tbObat.getSelectedRow(), 37);
-            tbObat.setValueAt(KBAB.getText(), tbObat.getSelectedRow(), 38);
-            tbObat.setValueAt(WBAB.getText(), tbObat.getSelectedRow(), 39);
-            tbObat.setValueAt(BAK.getText(), tbObat.getSelectedRow(), 40);
-            tbObat.setValueAt(XBAK.getText(), tbObat.getSelectedRow(), 41);
-            tbObat.setValueAt(WBAK.getText(), tbObat.getSelectedRow(), 42);
-            tbObat.setValueAt(LBAK.getText(), tbObat.getSelectedRow(), 43);
-            tbObat.setValueAt(Psikologis.getSelectedItem().toString(), tbObat.getSelectedRow(), 44);
-            tbObat.setValueAt(Jiwa.getSelectedItem().toString(), tbObat.getSelectedRow(), 45);
-            tbObat.setValueAt(Perilaku.getSelectedItem().toString(), tbObat.getSelectedRow(), 46);
-            tbObat.setValueAt(Dilaporkan.getText(), tbObat.getSelectedRow(), 47);
-            tbObat.setValueAt(Sebutkan.getText(), tbObat.getSelectedRow(), 48);
-            tbObat.setValueAt(Hubungan.getSelectedItem().toString(), tbObat.getSelectedRow(), 49);
-            tbObat.setValueAt(StatusPernikahan.getText(), tbObat.getSelectedRow(), 50);
-            tbObat.setValueAt(TinggalDengan.getSelectedItem().toString(), tbObat.getSelectedRow(), 51);
-            tbObat.setValueAt(KetTinggal.getText(), tbObat.getSelectedRow(), 52);
-            tbObat.setValueAt(Pekerjaan.getText(), tbObat.getSelectedRow(), 53);
-            tbObat.setValueAt(Pembayaran.getText(), tbObat.getSelectedRow(), 54);
-            tbObat.setValueAt(StatusBudaya.getSelectedItem().toString(), tbObat.getSelectedRow(), 55);
-            tbObat.setValueAt(KetBudaya.getText(), tbObat.getSelectedRow(), 56);
-            tbObat.setValueAt(PendidikanPasien.getText(), tbObat.getSelectedRow(), 57);
-            tbObat.setValueAt(PendidikanPJ.getSelectedItem().toString(), tbObat.getSelectedRow(), 58);
-            tbObat.setValueAt(KetPendidikanPJ.getText(), tbObat.getSelectedRow(), 59);
-            tbObat.setValueAt(Edukasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 60);
-            tbObat.setValueAt(KetEdukasi.getText(), tbObat.getSelectedRow(), 61);
-            tbObat.setValueAt(KemampuanBacaTulis.getSelectedItem().toString(), tbObat.getSelectedRow(),62);
-            tbObat.setValueAt(ButuhPenerjemah.getSelectedItem().toString(), tbObat.getSelectedRow(), 63);
-            tbObat.setValueAt(KeteranganButuhPenerjemah.getText(), tbObat.getSelectedRow(), 64);
-            tbObat.setValueAt(TerdapatHambatanBelajar.getSelectedItem().toString(), tbObat.getSelectedRow(), 65);
-            tbObat.setValueAt(HambatanBelajar.getSelectedItem().toString(), tbObat.getSelectedRow(), 66);
-            tbObat.setValueAt(KeteranganHambatanBelajar.getText(), tbObat.getSelectedRow(), 67);
-            tbObat.setValueAt(HambatanCaraBicara.getSelectedItem().toString(), tbObat.getSelectedRow(), 68);
-            tbObat.setValueAt(HambatanBahasaIsyarat.getSelectedItem().toString(), tbObat.getSelectedRow(), 69);
-            tbObat.setValueAt(CaraBelajarDisukai.getSelectedItem().toString(), tbObat.getSelectedRow(), 70);
-            tbObat.setValueAt(KesediaanMenerimaInformasi.getSelectedItem().toString(), tbObat.getSelectedRow(),71);
-            tbObat.setValueAt(KeteranganKesediaanMenerimaInformasi.getText(), tbObat.getSelectedRow(), 72);
-            tbObat.setValueAt(PemahamanNutrisi.getSelectedItem().toString(), tbObat.getSelectedRow(), 73);
-            tbObat.setValueAt(PemahamanPenyakit.getSelectedItem().toString(), tbObat.getSelectedRow(), 74);
-            tbObat.setValueAt(PemahamanPengobatan.getSelectedItem().toString(), tbObat.getSelectedRow(), 75);
-            tbObat.setValueAt(PemahamanPerawatan.getSelectedItem().toString(), tbObat.getSelectedRow(), 76);
-            tbObat.setValueAt(KeyakinanNilai.getSelectedItem().toString(), tbObat.getSelectedRow(), 77);
-            tbObat.setValueAt(KeterbatasanFisik.getSelectedItem().toString(), tbObat.getSelectedRow(), 78);
-            tbObat.setValueAt(HambatanEmosional.getSelectedItem().toString(), tbObat.getSelectedRow(), 79);
-            tbObat.setValueAt(Motivasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 80);
-            tbObat.setValueAt(ADL.getSelectedItem().toString(), tbObat.getSelectedRow(), 81);
-            tbObat.setValueAt(Aktifitas.getSelectedItem().toString(), tbObat.getSelectedRow(), 82);
-            tbObat.setValueAt(AlatBantu.getSelectedItem().toString(), tbObat.getSelectedRow(), 83);
-            tbObat.setValueAt(KetAlatBantu.getText(), tbObat.getSelectedRow(), 84);
-            tbObat.setValueAt(Nyeri.getSelectedItem().toString(), tbObat.getSelectedRow(), 85);
-            tbObat.setValueAt(Provokes.getSelectedItem().toString(), tbObat.getSelectedRow(), 86);
-            tbObat.setValueAt(KetProvokes.getText(), tbObat.getSelectedRow(),87);
-            tbObat.setValueAt(Quality.getSelectedItem().toString(), tbObat.getSelectedRow(), 88);
-            tbObat.setValueAt(KetQuality.getText(), tbObat.getSelectedRow(), 89);
-            tbObat.setValueAt(Lokasi.getText(), tbObat.getSelectedRow(), 90);
-            tbObat.setValueAt(Menyebar.getSelectedItem().toString(), tbObat.getSelectedRow(), 91);
-            tbObat.setValueAt(SkalaNyeri.getSelectedItem().toString(), tbObat.getSelectedRow(),92);
-            tbObat.setValueAt(Durasi.getText(), tbObat.getSelectedRow(), 93);
-            tbObat.setValueAt(NyeriHilang.getSelectedItem().toString(), tbObat.getSelectedRow(), 94);
-            tbObat.setValueAt(KetNyeri.getText(), tbObat.getSelectedRow(), 95);
-            tbObat.setValueAt(PadaDokter.getSelectedItem().toString(), tbObat.getSelectedRow(), 96);
-            tbObat.setValueAt(KetDokter.getText(), tbObat.getSelectedRow(), 97);
-            tbObat.setValueAt(ATS.getSelectedItem().toString(), tbObat.getSelectedRow(), 98);
-            tbObat.setValueAt(BJM.getSelectedItem().toString(), tbObat.getSelectedRow(), 99);
-            tbObat.setValueAt(MSA.getSelectedItem().toString(), tbObat.getSelectedRow(), 100);
-            tbObat.setValueAt(Hasil.getSelectedItem().toString(), tbObat.getSelectedRow(),101);
-            tbObat.setValueAt(Lapor.getSelectedItem().toString(), tbObat.getSelectedRow(), 102);
-            tbObat.setValueAt(KetLapor.getText(), tbObat.getSelectedRow(), 103);
-            tbObat.setValueAt(SG1Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 104);
-            tbObat.setValueAt(Nilai1Anak.getText(), tbObat.getSelectedRow(), 105);
-            tbObat.setValueAt(SG2Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 106);
-            tbObat.setValueAt(Nilai2Anak.getText(), tbObat.getSelectedRow(), 107);
-            tbObat.setValueAt(SG3Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 108);
-            tbObat.setValueAt(Nilai3Anak.getText(), tbObat.getSelectedRow(), 109);
-            tbObat.setValueAt(SG4Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 110);
-            tbObat.setValueAt(Nilai4Anak.getText(), tbObat.getSelectedRow(), 111);
-            tbObat.setValueAt(TotalHasilAnak.getText(), tbObat.getSelectedRow(), 112);
-            tbObat.setValueAt(SG5Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 113);
-            tbObat.setValueAt(Nilai5Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 114);
-            tbObat.setValueAt(SG6Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 115);
-            tbObat.setValueAt(Nilai6Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 116);
-            tbObat.setValueAt(TotalHasilDewasa.getText(), tbObat.getSelectedRow(), 117);
-            tbObat.setValueAt(InformasiPerencanaanPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 118);
-            tbObat.setValueAt(LamaRatarata.getText(), tbObat.getSelectedRow(), 119);
-            tbObat.setValueAt(Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), tbObat.getSelectedRow(), 120);
-            tbObat.setValueAt(KondisiPulang.getText(), tbObat.getSelectedRow(), 121);
-            tbObat.setValueAt(PerawatanLanjutan.getText(), tbObat.getSelectedRow(), 122);
-            tbObat.setValueAt(CaraTransportasiPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 123);
-            tbObat.setValueAt(TransportasiYangDigunakan.getSelectedItem().toString(), tbObat.getSelectedRow(), 124);
-            tbObat.setValueAt(Rencana.getText(), tbObat.getSelectedRow(), 125);
-            tbObat.setValueAt(StatusRawat.getSelectedItem().toString(), tbObat.getSelectedRow(), 126);
-            tbObat.setValueAt(IndikasiRujuk.getText(), tbObat.getSelectedRow(), 127);
-            tbObat.setValueAt(MeninggalJam.getText(), tbObat.getSelectedRow(), 128);
-            tbObat.setValueAt(StatusPelayanan.getSelectedItem().toString(), tbObat.getSelectedRow(), 129);
-            tbObat.setValueAt(KdDPJP.getText(), tbObat.getSelectedRow(), 130);
-            tbObat.setValueAt(Dokter.getText(), tbObat.getSelectedRow(), 131);
-            tbObat.setValueAt(PendidikanKesehatan.getText(), tbObat.getSelectedRow(), 132);
-            tbObat.setValueAt(StatusPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 133);
-            tbObat.setValueAt(TransportasiPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 134);
-            tbObat.setValueAt(KdPetugas.getText(), tbObat.getSelectedRow(), 135);
-            tbObat.setValueAt(NmPetugas.getText(), tbObat.getSelectedRow(), 136);
+            tbObat.setValueAt(SPO.getText(), tbObat.getSelectedRow(), 25);
+            tbObat.setValueAt(Tekanan.getSelectedItem(), tbObat.getSelectedRow(), 26);
+            tbObat.setValueAt(Pupil.getSelectedItem().toString(), tbObat.getSelectedRow(), 27);
+            tbObat.setValueAt(Neurosensorik.getSelectedItem().toString(), tbObat.getSelectedRow(), 28);
+            tbObat.setValueAt(Integumen.getSelectedItem().toString(), tbObat.getSelectedRow(), 29);
+            tbObat.setValueAt(Turgor.getSelectedItem().toString(), tbObat.getSelectedRow(), 30);
+            tbObat.setValueAt(Edema.getSelectedItem().toString(), tbObat.getSelectedRow(), 31);
+            tbObat.setValueAt(Mukosa.getSelectedItem().toString(), tbObat.getSelectedRow(), 32);
+            tbObat.setValueAt(Perdarahan.getSelectedItem().toString(), tbObat.getSelectedRow(), 33);
+            tbObat.setValueAt(JumlahPerdarahan.getText(), tbObat.getSelectedRow(), 34);
+            tbObat.setValueAt(WarnaPerdarahan.getText(), tbObat.getSelectedRow(), 35);
+            tbObat.setValueAt(Intoksikasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 36);
+            tbObat.setValueAt(BAB.getText(), tbObat.getSelectedRow(), 37);
+            tbObat.setValueAt(XBAB.getText(), tbObat.getSelectedRow(), 38);
+            tbObat.setValueAt(KBAB.getText(), tbObat.getSelectedRow(), 39);
+            tbObat.setValueAt(WBAB.getText(), tbObat.getSelectedRow(), 40);
+            tbObat.setValueAt(BAK.getText(), tbObat.getSelectedRow(), 41);
+            tbObat.setValueAt(XBAK.getText(), tbObat.getSelectedRow(), 42);
+            tbObat.setValueAt(WBAK.getText(), tbObat.getSelectedRow(), 43);
+            tbObat.setValueAt(LBAK.getText(), tbObat.getSelectedRow(), 44);
+            tbObat.setValueAt(Psikologis.getSelectedItem().toString(), tbObat.getSelectedRow(), 45);
+            tbObat.setValueAt(Jiwa.getSelectedItem().toString(), tbObat.getSelectedRow(), 46);
+            tbObat.setValueAt(Perilaku.getSelectedItem().toString(), tbObat.getSelectedRow(), 47);
+            tbObat.setValueAt(Dilaporkan.getText(), tbObat.getSelectedRow(), 48);
+            tbObat.setValueAt(Sebutkan.getText(), tbObat.getSelectedRow(), 49);
+            tbObat.setValueAt(Hubungan.getSelectedItem().toString(), tbObat.getSelectedRow(), 50);
+            tbObat.setValueAt(StatusPernikahan.getText(), tbObat.getSelectedRow(), 51);
+            tbObat.setValueAt(TinggalDengan.getSelectedItem().toString(), tbObat.getSelectedRow(), 52);
+            tbObat.setValueAt(KetTinggal.getText(), tbObat.getSelectedRow(), 53);
+            tbObat.setValueAt(Pekerjaan.getText(), tbObat.getSelectedRow(), 54);
+            tbObat.setValueAt(Pembayaran.getText(), tbObat.getSelectedRow(), 55);
+            tbObat.setValueAt(StatusBudaya.getSelectedItem().toString(), tbObat.getSelectedRow(), 56);
+            tbObat.setValueAt(KetBudaya.getText(), tbObat.getSelectedRow(), 57);
+            tbObat.setValueAt(PendidikanPasien.getText(), tbObat.getSelectedRow(), 58);
+            tbObat.setValueAt(PendidikanPJ.getSelectedItem().toString(), tbObat.getSelectedRow(), 59);
+            tbObat.setValueAt(KetPendidikanPJ.getText(), tbObat.getSelectedRow(), 60);
+            tbObat.setValueAt(Edukasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 61);
+            tbObat.setValueAt(KetEdukasi.getText(), tbObat.getSelectedRow(), 62);
+            tbObat.setValueAt(KemampuanBacaTulis.getSelectedItem().toString(), tbObat.getSelectedRow(), 63);
+            tbObat.setValueAt(ButuhPenerjemah.getSelectedItem().toString(), tbObat.getSelectedRow(), 64);
+            tbObat.setValueAt(KeteranganButuhPenerjemah.getText(), tbObat.getSelectedRow(), 65);
+            tbObat.setValueAt(TerdapatHambatanBelajar.getSelectedItem().toString(), tbObat.getSelectedRow(), 66);
+            tbObat.setValueAt(HambatanBelajar.getSelectedItem().toString(), tbObat.getSelectedRow(), 67);
+            tbObat.setValueAt(KeteranganHambatanBelajar.getText(), tbObat.getSelectedRow(), 68);
+            tbObat.setValueAt(HambatanCaraBicara.getSelectedItem().toString(), tbObat.getSelectedRow(), 69);
+            tbObat.setValueAt(HambatanBahasaIsyarat.getSelectedItem().toString(), tbObat.getSelectedRow(), 70);
+            tbObat.setValueAt(CaraBelajarDisukai.getSelectedItem().toString(), tbObat.getSelectedRow(), 71);
+            tbObat.setValueAt(KesediaanMenerimaInformasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 72);
+            tbObat.setValueAt(KeteranganKesediaanMenerimaInformasi.getText(), tbObat.getSelectedRow(), 73);
+            tbObat.setValueAt(PemahamanNutrisi.getSelectedItem().toString(), tbObat.getSelectedRow(), 74);
+            tbObat.setValueAt(PemahamanPenyakit.getSelectedItem().toString(), tbObat.getSelectedRow(), 75);
+            tbObat.setValueAt(PemahamanPengobatan.getSelectedItem().toString(), tbObat.getSelectedRow(), 76);
+            tbObat.setValueAt(PemahamanPerawatan.getSelectedItem().toString(), tbObat.getSelectedRow(), 77);
+            tbObat.setValueAt(KeyakinanNilai.getSelectedItem().toString(), tbObat.getSelectedRow(), 78);
+            tbObat.setValueAt(KeterbatasanFisik.getSelectedItem().toString(), tbObat.getSelectedRow(), 79);
+            tbObat.setValueAt(HambatanEmosional.getSelectedItem().toString(), tbObat.getSelectedRow(), 80);
+            tbObat.setValueAt(Motivasi.getSelectedItem().toString(), tbObat.getSelectedRow(), 81);
+            tbObat.setValueAt(ADL.getSelectedItem().toString(), tbObat.getSelectedRow(), 82);
+            tbObat.setValueAt(Aktifitas.getSelectedItem().toString(), tbObat.getSelectedRow(), 83);
+            tbObat.setValueAt(AlatBantu.getSelectedItem().toString(), tbObat.getSelectedRow(), 84);
+            tbObat.setValueAt(KetAlatBantu.getText(), tbObat.getSelectedRow(), 85);
+            tbObat.setValueAt(Nyeri.getSelectedItem().toString(), tbObat.getSelectedRow(), 86);
+            tbObat.setValueAt(Provokes.getSelectedItem().toString(), tbObat.getSelectedRow(), 87);
+            tbObat.setValueAt(KetProvokes.getText(), tbObat.getSelectedRow(), 88);
+            tbObat.setValueAt(Quality.getSelectedItem().toString(), tbObat.getSelectedRow(), 89);
+            tbObat.setValueAt(KetQuality.getText(), tbObat.getSelectedRow(), 90);
+            tbObat.setValueAt(Lokasi.getText(), tbObat.getSelectedRow(), 91);
+            tbObat.setValueAt(Menyebar.getSelectedItem().toString(), tbObat.getSelectedRow(), 92);
+            tbObat.setValueAt(SkalaNyeri.getSelectedItem().toString(), tbObat.getSelectedRow(), 93);
+            tbObat.setValueAt(Durasi.getText(), tbObat.getSelectedRow(), 94);
+            tbObat.setValueAt(NyeriHilang.getSelectedItem().toString(), tbObat.getSelectedRow(), 95);
+            tbObat.setValueAt(KetNyeri.getText(), tbObat.getSelectedRow(), 96);
+            tbObat.setValueAt(PadaDokter.getSelectedItem().toString(), tbObat.getSelectedRow(), 97);
+            tbObat.setValueAt(KetDokter.getText(), tbObat.getSelectedRow(), 98);
+            tbObat.setValueAt(ATS.getSelectedItem().toString(), tbObat.getSelectedRow(), 99);
+            tbObat.setValueAt(BJM.getSelectedItem().toString(), tbObat.getSelectedRow(), 100);
+            tbObat.setValueAt(MSA.getSelectedItem().toString(), tbObat.getSelectedRow(), 101);
+            tbObat.setValueAt(Hasil.getSelectedItem().toString(), tbObat.getSelectedRow(), 102);
+            tbObat.setValueAt(Lapor.getSelectedItem().toString(), tbObat.getSelectedRow(), 103);
+            tbObat.setValueAt(KetLapor.getText(), tbObat.getSelectedRow(), 104);
+            tbObat.setValueAt(SG1Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 105);
+            tbObat.setValueAt(Nilai1Anak.getText(), tbObat.getSelectedRow(), 106);
+            tbObat.setValueAt(SG2Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 107);
+            tbObat.setValueAt(Nilai2Anak.getText(), tbObat.getSelectedRow(), 108);
+            tbObat.setValueAt(SG3Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 109);
+            tbObat.setValueAt(Nilai3Anak.getText(), tbObat.getSelectedRow(), 110);
+            tbObat.setValueAt(SG4Anak.getSelectedItem().toString(), tbObat.getSelectedRow(), 111);
+            tbObat.setValueAt(Nilai4Anak.getText(), tbObat.getSelectedRow(), 112);
+            tbObat.setValueAt(TotalHasilAnak.getText(), tbObat.getSelectedRow(), 113);
+            tbObat.setValueAt(SG5Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 114);
+            tbObat.setValueAt(Nilai5Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 115);
+            tbObat.setValueAt(SG6Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 116);
+            tbObat.setValueAt(Nilai6Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 117);
+            tbObat.setValueAt(SG7Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 118);
+            tbObat.setValueAt(Nilai7Dewasa.getSelectedItem().toString(), tbObat.getSelectedRow(), 119);
+            tbObat.setValueAt(TotalHasilDewasa.getText(), tbObat.getSelectedRow(), 120);
+            tbObat.setValueAt(InformasiPerencanaanPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 121);
+            tbObat.setValueAt(LamaRatarata.getText(), tbObat.getSelectedRow(), 122);
+            tbObat.setValueAt(Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), tbObat.getSelectedRow(), 123);
+            tbObat.setValueAt(KondisiPulang.getText(), tbObat.getSelectedRow(), 124);
+            tbObat.setValueAt(PerawatanLanjutan.getText(), tbObat.getSelectedRow(), 125);
+            tbObat.setValueAt(CaraTransportasiPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 126);
+            tbObat.setValueAt(TransportasiYangDigunakan.getSelectedItem().toString(), tbObat.getSelectedRow(), 127);
+            tbObat.setValueAt(Rencana.getText(), tbObat.getSelectedRow(), 128);
+            tbObat.setValueAt(StatusRawat.getSelectedItem().toString(), tbObat.getSelectedRow(), 129);
+            tbObat.setValueAt(IndikasiRujuk.getText(), tbObat.getSelectedRow(), 130);
+            tbObat.setValueAt(MeninggalJam.getText(), tbObat.getSelectedRow(), 131);
+            tbObat.setValueAt(StatusPelayanan.getSelectedItem().toString(), tbObat.getSelectedRow(), 132);
+            tbObat.setValueAt(KdDPJP.getText(), tbObat.getSelectedRow(), 133);
+            tbObat.setValueAt(Dokter.getText(), tbObat.getSelectedRow(), 134);
+            tbObat.setValueAt(PendidikanKesehatan.getText(), tbObat.getSelectedRow(), 135);
+            tbObat.setValueAt(StatusPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 136);
+            tbObat.setValueAt(TransportasiPulang.getSelectedItem().toString(), tbObat.getSelectedRow(), 137);
+            tbObat.setValueAt(KdPetugas.getText(), tbObat.getSelectedRow(), 138);
+            tbObat.setValueAt(NmPetugas.getText(), tbObat.getSelectedRow(), 139);
             Sequel.meghapus("penilaian_awal_keperawatan_igd_masalah", "no_rawat", tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString());
             Sequel.meghapus("penilaian_awal_keperawatan_ralan_rencana_igd", "no_rawat", tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString());
             Sequel.meghapus("penilaian_awal_keperawatan_igd_kebutuhan_edukasi", "no_rawat", tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString());
@@ -7703,7 +7957,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             Valid.tabelKosong(tabModeDetailMasalah);
             Valid.tabelKosong(tabModeDetailRencana);
             Valid.tabelKosong(tabModeDetailKebutuhanEdukasi);
-            Valid.tabelKosong(tabModeDetailRencanaEdukasi);           
+            Valid.tabelKosong(tabModeDetailRencanaEdukasi);
             for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                 if (tbMasalahKeperawatan.getValueAt(i, 0).toString().equals("true")) {
                     if (Sequel.menyimpantf2("penilaian_awal_keperawatan_igd_masalah", "?,?", 2, new String[]{TNoRw.getText(), tbMasalahKeperawatan.getValueAt(i, 1).toString()}) == true) {
@@ -7723,23 +7977,23 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 }
             }
             for (i = 0; i < tbKebutuhanEdukasi.getRowCount(); i++) {
-                    if(tbKebutuhanEdukasi.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_igd_kebutuhan_edukasi","?,?",2,new String[]{TNoRw.getText(),tbKebutuhanEdukasi.getValueAt(i,1).toString()})==true){
-                            tabModeDetailKebutuhanEdukasi.addRow(new Object[]{
-                                tbKebutuhanEdukasi.getValueAt(i,1).toString(),tbKebutuhanEdukasi.getValueAt(i,2).toString()
-                            });
-                        }
+                if (tbKebutuhanEdukasi.getValueAt(i, 0).toString().equals("true")) {
+                    if (Sequel.menyimpantf2("penilaian_awal_keperawatan_igd_kebutuhan_edukasi", "?,?", 2, new String[]{TNoRw.getText(), tbKebutuhanEdukasi.getValueAt(i, 1).toString()}) == true) {
+                        tabModeDetailKebutuhanEdukasi.addRow(new Object[]{
+                            tbKebutuhanEdukasi.getValueAt(i, 1).toString(), tbKebutuhanEdukasi.getValueAt(i, 2).toString()
+                        });
                     }
                 }
-                for (i = 0; i < tbRencanaEdukasi.getRowCount(); i++) {
-                    if(tbRencanaEdukasi.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_igd_rencana_edukasi","?,?",2,new String[]{TNoRw.getText(),tbRencanaEdukasi.getValueAt(i,1).toString()})==true){
-                            tabModeDetailRencanaEdukasi.addRow(new Object[]{
-                                tbRencanaEdukasi.getValueAt(i,1).toString(),tbRencanaEdukasi.getValueAt(i,2).toString()
-                            });
-                        }
+            }
+            for (i = 0; i < tbRencanaEdukasi.getRowCount(); i++) {
+                if (tbRencanaEdukasi.getValueAt(i, 0).toString().equals("true")) {
+                    if (Sequel.menyimpantf2("penilaian_awal_keperawatan_igd_rencana_edukasi", "?,?", 2, new String[]{TNoRw.getText(), tbRencanaEdukasi.getValueAt(i, 1).toString()}) == true) {
+                        tabModeDetailRencanaEdukasi.addRow(new Object[]{
+                            tbRencanaEdukasi.getValueAt(i, 1).toString(), tbRencanaEdukasi.getValueAt(i, 2).toString()
+                        });
                     }
                 }
+            }
             DetailRencana.setText(Rencana.getText());
             TNoRM1.setText(TNoRM.getText());
             TPasien1.setText(TPasien.getText());
@@ -7767,9 +8021,9 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if (Sequel.menyimpantf("penilaian_awal_keperawatan_igd", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 124, new String[]{
+        if (Sequel.menyimpantf("penilaian_awal_keperawatan_igd", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 127, new String[]{
             TNoRw.getText(), Valid.SetTgl(TglAsuhan.getSelectedItem() + "") + " " + TglAsuhan.getSelectedItem().toString().substring(11, 19), Informasi.getSelectedItem().toString(), KeluhanUtama.getText(), RPD.getText(), RPO.getText(), StatusKehamilan.getSelectedItem().toString(),
-            Gravida.getText(), Para.getText(), Abortus.getText(), HPHT.getText(),Kesadaran.getSelectedItem().toString(),GCS.getText(),TD.getText(),RR.getText(),Suhu.getText(),Nadi.getText(),GDA.getText() ,Tekanan.getSelectedItem().toString(), Pupil.getSelectedItem().toString(), Neurosensorik.getSelectedItem().toString(), Integumen.getSelectedItem().toString(),
+            Gravida.getText(), Para.getText(), Abortus.getText(), HPHT.getText(), Kesadaran.getSelectedItem().toString(), GCS.getText(), TD.getText(), RR.getText(), Suhu.getText(), Nadi.getText(), GDA.getText(), SPO.getText(), Tekanan.getSelectedItem().toString(), Pupil.getSelectedItem().toString(), Neurosensorik.getSelectedItem().toString(), Integumen.getSelectedItem().toString(),
             Turgor.getSelectedItem().toString(), Edema.getSelectedItem().toString(), Mukosa.getSelectedItem().toString(), Perdarahan.getSelectedItem().toString(), JumlahPerdarahan.getText(),
             WarnaPerdarahan.getText(), Intoksikasi.getSelectedItem().toString(), BAB.getText(), XBAB.getText(), KBAB.getText(), WBAB.getText(), BAK.getText(), XBAK.getText(), WBAK.getText(), LBAK.getText(), Psikologis.getSelectedItem().toString(),
             Jiwa.getSelectedItem().toString(), Perilaku.getSelectedItem().toString(), Dilaporkan.getText(), Sebutkan.getText(), Hubungan.getSelectedItem().toString(), TinggalDengan.getSelectedItem().toString(), KetTinggal.getText(),
@@ -7780,13 +8034,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             Aktifitas.getSelectedItem().toString(), AlatBantu.getSelectedItem().toString(), KetAlatBantu.getText(), Nyeri.getSelectedItem().toString(), Provokes.getSelectedItem().toString(), KetProvokes.getText(), Quality.getSelectedItem().toString(),
             KetQuality.getText(), Lokasi.getText(), Menyebar.getSelectedItem().toString(), SkalaNyeri.getSelectedItem().toString(), Durasi.getText(), NyeriHilang.getSelectedItem().toString(), KetNyeri.getText(), PadaDokter.getSelectedItem().toString(),
             KetDokter.getText(), ATS.getSelectedItem().toString(), BJM.getSelectedItem().toString(), MSA.getSelectedItem().toString(), Hasil.getSelectedItem().toString(), Lapor.getSelectedItem().toString(), KetLapor.getText(),
-            SG1Anak.getSelectedItem().toString(),Nilai1Anak.getText(),SG2Anak.getSelectedItem().toString(),Nilai2Anak.getText(),SG3Anak.getSelectedItem().toString(),Nilai3Anak.getText(),SG4Anak.getSelectedItem().toString(),Nilai4Anak.getText(),TotalHasilAnak.getText(),SG5Dewasa.getSelectedItem().toString(),Nilai5Dewasa.getSelectedItem().toString(),SG6Dewasa.getSelectedItem().toString(),Nilai6Dewasa.getSelectedItem().toString(),TotalHasilDewasa.getText(),
-            InformasiPerencanaanPulang.getSelectedItem().toString(), LamaRatarata.getText(), Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), KondisiPulang.getText(), PerawatanLanjutan.getText(), CaraTransportasiPulang.getSelectedItem().toString(), TransportasiYangDigunakan.getSelectedItem().toString(), 
-            StatusRawat.getSelectedItem().toString(),IndikasiRujuk.getText(),MeninggalJam.getText(),StatusPelayanan.getSelectedItem().toString(),KdDPJP.getText(),PendidikanKesehatan.getText(),StatusPulang.getSelectedItem().toString(),TransportasiPulang.getSelectedItem().toString(),Rencana.getText(), KdPetugas.getText()
+            SG1Anak.getSelectedItem().toString(), Nilai1Anak.getText(), SG2Anak.getSelectedItem().toString(), Nilai2Anak.getText(), SG3Anak.getSelectedItem().toString(), Nilai3Anak.getText(), SG4Anak.getSelectedItem().toString(), Nilai4Anak.getText(), TotalHasilAnak.getText(), SG5Dewasa.getSelectedItem().toString(), Nilai5Dewasa.getSelectedItem().toString(), SG6Dewasa.getSelectedItem().toString(), Nilai6Dewasa.getSelectedItem().toString(), SG7Dewasa.getSelectedItem().toString(), Nilai7Dewasa.getSelectedItem().toString(), TotalHasilDewasa.getText(),
+            InformasiPerencanaanPulang.getSelectedItem().toString(), LamaRatarata.getText(), Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), KondisiPulang.getText(), PerawatanLanjutan.getText(), CaraTransportasiPulang.getSelectedItem().toString(), TransportasiYangDigunakan.getSelectedItem().toString(),
+            StatusRawat.getSelectedItem().toString(), IndikasiRujuk.getText(), MeninggalJam.getText(), StatusPelayanan.getSelectedItem().toString(), KdDPJP.getText(), PendidikanKesehatan.getText(), StatusPulang.getSelectedItem().toString(), TransportasiPulang.getSelectedItem().toString(), Rencana.getText(), KdPetugas.getText()
         }) == true) {
             tabMode.addRow(new Object[]{
                 TNoRw.getText(), TNoRM.getText(), TPasien.getText(), Jk.getText(), Agama.getText(), Bahasa.getText(), CacatFisik.getText(), TglLahir.getText(), Valid.SetTgl(TglAsuhan.getSelectedItem() + "") + " " + TglAsuhan.getSelectedItem().toString().substring(11, 19), Informasi.getSelectedItem().toString(),
-                KeluhanUtama.getText(), RPD.getText(), RPO.getText(), StatusKehamilan.getSelectedItem().toString(), Gravida.getText(), Para.getText(), Abortus.getText(), HPHT.getText(), Kesadaran.getSelectedItem().toString(),GCS.getText(),TD.getText(),RR.getText(),Suhu.getText(),Nadi.getText(),GDA.getText() ,Tekanan.getSelectedItem().toString(), Pupil.getSelectedItem().toString(), Neurosensorik.getSelectedItem().toString(),
+                KeluhanUtama.getText(), RPD.getText(), RPO.getText(), StatusKehamilan.getSelectedItem().toString(), Gravida.getText(), Para.getText(), Abortus.getText(), HPHT.getText(), Kesadaran.getSelectedItem().toString(), GCS.getText(), TD.getText(), RR.getText(), Suhu.getText(), Nadi.getText(), GDA.getText(), SPO.getText(), Tekanan.getSelectedItem().toString(), Pupil.getSelectedItem().toString(), Neurosensorik.getSelectedItem().toString(),
                 Integumen.getSelectedItem().toString(), Turgor.getSelectedItem().toString(), Edema.getSelectedItem().toString(), Mukosa.getSelectedItem().toString(), Perdarahan.getSelectedItem().toString(), JumlahPerdarahan.getText(), WarnaPerdarahan.getText(), Intoksikasi.getSelectedItem().toString(),
                 BAB.getText(), XBAB.getText(), KBAB.getText(), WBAB.getText(), BAK.getText(), XBAK.getText(), WBAK.getText(), LBAK.getText(), Psikologis.getSelectedItem().toString(), Jiwa.getSelectedItem().toString(), Perilaku.getSelectedItem().toString(), Dilaporkan.getText(), Sebutkan.getText(),
                 Hubungan.getSelectedItem().toString(), StatusPernikahan.getText(), TinggalDengan.getSelectedItem().toString(), KetTinggal.getText(), Pekerjaan.getText(), Pembayaran.getText(), StatusBudaya.getSelectedItem().toString(), KetBudaya.getText(), PendidikanPasien.getText(),
@@ -7797,9 +8051,9 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 Nyeri.getSelectedItem().toString(), Provokes.getSelectedItem().toString(), KetProvokes.getText(), Quality.getSelectedItem().toString(), KetQuality.getText(), Lokasi.getText(), Menyebar.getSelectedItem().toString(), SkalaNyeri.getSelectedItem().toString(), Durasi.getText(),
                 NyeriHilang.getSelectedItem().toString(), KetNyeri.getText(), PadaDokter.getSelectedItem().toString(), KetDokter.getText(), ATS.getSelectedItem().toString(), BJM.getSelectedItem().toString(), MSA.getSelectedItem().toString(), Hasil.getSelectedItem().toString(),
                 Lapor.getSelectedItem().toString(), KetLapor.getText(),
-                SG1Anak.getSelectedItem().toString(),Nilai1Anak.getText(),SG2Anak.getSelectedItem().toString(),Nilai2Anak.getText(),SG3Anak.getSelectedItem().toString(),Nilai3Anak.getText(),SG4Anak.getSelectedItem().toString(),Nilai4Anak.getText(),TotalHasilAnak.getText(),SG5Dewasa.getSelectedItem().toString(),Nilai5Dewasa.getSelectedItem().toString(),SG6Dewasa.getSelectedItem().toString(),Nilai6Dewasa.getSelectedItem().toString(),TotalHasilDewasa.getText(),
-                InformasiPerencanaanPulang.getSelectedItem().toString(), LamaRatarata.getText(), Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), KondisiPulang.getText(), PerawatanLanjutan.getText(), CaraTransportasiPulang.getSelectedItem().toString(), TransportasiYangDigunakan.getSelectedItem().toString(), 
-                StatusRawat.getSelectedItem().toString(),IndikasiRujuk.getText(),MeninggalJam.getText(),StatusPelayanan.getSelectedItem().toString(),KdDPJP.getText(),PendidikanKesehatan.getText(),StatusPulang.getSelectedItem().toString(),TransportasiPulang.getSelectedItem().toString(),Rencana.getText(), KdPetugas.getText()
+                SG1Anak.getSelectedItem().toString(), Nilai1Anak.getText(), SG2Anak.getSelectedItem().toString(), Nilai2Anak.getText(), SG3Anak.getSelectedItem().toString(), Nilai3Anak.getText(), SG4Anak.getSelectedItem().toString(), Nilai4Anak.getText(), TotalHasilAnak.getText(), SG5Dewasa.getSelectedItem().toString(), Nilai5Dewasa.getSelectedItem().toString(), SG6Dewasa.getSelectedItem().toString(), Nilai6Dewasa.getSelectedItem().toString(), SG7Dewasa.getSelectedItem().toString(), Nilai7Dewasa.getSelectedItem().toString(), TotalHasilDewasa.getText(),
+                InformasiPerencanaanPulang.getSelectedItem().toString(), LamaRatarata.getText(), Valid.SetTgl(TanggalPulang.getSelectedItem() + ""), KondisiPulang.getText(), PerawatanLanjutan.getText(), CaraTransportasiPulang.getSelectedItem().toString(), TransportasiYangDigunakan.getSelectedItem().toString(), Rencana.getText(),
+                StatusRawat.getSelectedItem().toString(), IndikasiRujuk.getText(), MeninggalJam.getText(), StatusPelayanan.getSelectedItem().toString(), KdDPJP.getText(), Dokter.getText(), PendidikanKesehatan.getText(), StatusPulang.getSelectedItem().toString(), TransportasiPulang.getSelectedItem().toString(), KdPetugas.getText(), NmPetugas.getText()
             });
             LCount.setText("" + tabMode.getRowCount());
             Valid.tabelKosong(tabModeDetailMasalah);
